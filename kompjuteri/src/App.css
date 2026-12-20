@@ -19,7 +19,8 @@ button { font: inherit; color: inherit; }
 
 .side { width: 200px; border-right: 1px solid var(--line); padding: 16px 10px; flex: none; }
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; padding: 0 8px 18px; }
-.logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--ac); display: grid; place-items: center; font-style: normal; color: #1a0d07; font-size: 15px; }
+/* Logoja: vetë ikona e PC-së, figura e bardhë mbi të zezë (AB, 20 dhjetor 2026). */
+.logo img { width: 30px; height: 30px; border-radius: 8px; flex: none; box-shadow: 0 0 0 1px var(--line); }
 .nav button { display: flex; width: 100%; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 8px; color: var(--mu); background: none; border: 0; margin-bottom: 2px; cursor: pointer; text-align: left; }
 .nav button:hover { color: var(--tx); }
 .nav button.on { background: var(--acs); color: var(--tx); }

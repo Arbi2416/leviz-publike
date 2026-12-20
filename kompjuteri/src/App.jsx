@@ -10,6 +10,7 @@ import MbaroveShpatulla from './MbaroveShpatulla.jsx';
 import ProgrametEMia from './ProgrametEMia.jsx';
 import Videot from './Videot.jsx';
 import ProgrametEGatshme from './ProgrametEGatshme.jsx';
+import ikona from '../build/ikona.png';
 import Iphone from './Iphone.jsx';
 import { perditesoProgramet } from '../../perbashket/bashkimi.js';
 import { ngaGjeneratori } from './gjen.js';
@@ -207,7 +208,7 @@ export default function App() {
     permbajtja = (
       <div className="trupi">
         <nav className="side">
-          <div className="logo"><i>↗</i>Lëviz</div>
+          <div className="logo"><img src={ikona} alt="" />Lëviz</div>
           <div className="nav">
             {NAV.map(([k, ik, emri]) => (
               <button key={k} className={ekrani === k ? 'on' : ''} onClick={() => setEkrani(k)}>

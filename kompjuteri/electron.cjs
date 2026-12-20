@@ -12,6 +12,9 @@ const { DatabaseSync } = require('node:sqlite');
 
 // LEVIZ_DATA_DIR: provat dhe pamjet përdorin një dosje tjetër, që të dhënat e AB-së të mos preken.
 if (process.env.LEVIZ_DATA_DIR) app.setPath('userData', path.resolve(process.env.LEVIZ_DATA_DIR));
+// E njëjta dosje për të dhënat, edhe nga `npm run electron:dev` edhe nga programi i instaluar («Lëviz» me ë).
+else app.setPath('userData', path.join(app.getPath('appData'), 'Leviz'));
+if (process.platform === 'win32') app.setAppUserModelId('al.leviz.kompjuteri');
 nativeTheme.themeSource = 'dark';
 
 // Videot e AB-së lexohen në vend, pa u kopjuar (ANALIZA.md §5): leviz-video://v/<uuid>.

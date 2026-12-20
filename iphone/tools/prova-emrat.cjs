@@ -87,6 +87,8 @@ for (const f of lista) {
       const t = zgjidh(f, n.source.value);
       if (!t) continue;
       if (t === 'mungon') { console.log('✗', path.relative(rrenja, f), 'importon skedar që s\'ekziston:', n.source.value); gabime++; continue; }
+      // Asete (figura, zëra): bundler-i jep vetëm «default», adresën e skedarit.
+      if (!/\.(m?js|jsx)$/.test(t)) continue;
       const ka = eksportet(t);
       for (const x of n.specifiers) {
         const emri = x.type === 'ImportDefaultSpecifier' ? 'default' : x.type === 'ImportSpecifier' ? (x.imported.name ?? x.imported.value) : x.type === 'ExportSpecifier' ? x.local.name : null;

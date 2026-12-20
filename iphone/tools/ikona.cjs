@@ -11,7 +11,11 @@ const RRENJA = path.join(__dirname, '..', '..');
 const burimi = fs.readFileSync(path.join(__dirname, 'ikona-burim.jpg')).toString('base64');
 
 // Sa e mbush figura ikonën (pjesa më e gjatë e figurës / ana e ikonës).
+// iPhone-i e rrumbullakos vetë ikonën; te PC-ja cepat i rrumbullakosim ne (pjesa jashtë tejdukshme)
+// dhe figura bëhet më e madhe, sidomos te madhësitë e vogla të shiritit të Windows-it.
 const MBUSHJA = 0.7;
+const MBUSHJA_PC = (m) => (m <= 32 ? 0.96 : 0.88);
+const CEPI_PC = 0.24; // rrezja e cepit / ana
 
 app.disableHardwareAcceleration();
 app.whenReady().then(async () => {
@@ -29,25 +33,33 @@ app.whenReady().then(async () => {
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       if (d0[(y * W + x) * 4] > 110) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; }
     }
-    const cx = (a + c) / 2, cy = (b + d) / 2, ana = Math.max(c - a, d - b) / ${MBUSHJA};
-    const vizato = (m) => {
+    const cx = (a + c) / 2, cy = (b + d) / 2;
+    const vizato = (m, pc) => {
       const k = document.createElement('canvas'); k.width = m; k.height = m;
       const g = k.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, m, m);
       g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+      const ana = Math.max(c - a, d - b) / (pc ? (${MBUSHJA_PC.toString()})(m) : ${MBUSHJA});
       g.drawImage(img, cx - ana / 2, cy - ana / 2, ana, ana, 0, 0, m, m);
       // Skajet: zbutja e JPEG-ut hiqet me një kurbë të fortë; mbetet vetëm i bardhë/i zi me skaj të lëmuar.
       const id = g.getImageData(0, 0, m, m), p = id.data;
       const fort = m >= 128 ? 9 : 5;
+      // Te madhësitë e vogla vijat e holla trashen pak (pragu më poshtë), që figura të mos zhduket.
+      const pragu = !pc || m >= 64 ? 0.5 : m >= 32 ? 0.32 : 0.22;
       for (let i = 0; i < p.length; i += 4) {
         const l = (p[i] + p[i + 1] + p[i + 2]) / 765;
-        const v = 1 / (1 + Math.exp(-fort * 2 * (l - 0.5)));
+        const v = 1 / (1 + Math.exp(-fort * 2 * (l - pragu)));
         const n = Math.round(255 * Math.min(1, Math.max(0, (v - 0.0067) / 0.9866)));
         p[i] = p[i + 1] = p[i + 2] = n; p[i + 3] = 255;
       }
       g.putImageData(id, 0, 0);
+      if (pc) {
+        // Cepat e rrumbullakët: gjithçka jashtë katrorit me cepa bëhet e tejdukshme.
+        g.globalCompositeOperation = 'destination-in';
+        g.beginPath(); g.roundRect(0, 0, m, m, m * ${CEPI_PC}); g.fill();
+      }
       return k.toDataURL('image/png');
     };
-    return { kufijte: [a, b, c, d], pngt: ${JSON.stringify(madhesite)}.map(vizato) };
+    return { kufijte: [a, b, c, d], pngt: ${JSON.stringify(madhesite)}.map((m, i) => vizato(m, i > 0)) };
   })()`);
   console.log('figura te burimi:', pngt.kufijte.join(', '));
   const buf = pngt.pngt.map((u) => nativeImage.createFromDataURL(u).toPNG());

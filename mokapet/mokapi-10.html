@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Lëviz — mokapi 10: logoja brenda aplikacionit</title>
+<style>
+  :root {
+    --bg: #0a0c10; --app: #101318; --p1: #171b22; --line: #2a303b;
+    --tx: #e8ebf0; --mu: #8a93a2; --mu2: #626b7a; --ac: #ff7a50; --acs: rgba(255, 122, 80, .14);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 14px/1.4 "Segoe UI", system-ui, sans-serif; padding: 28px 32px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .nen { color: var(--mu); margin: 0 0 22px; max-width: 920px; }
+  .rrjeta { display: flex; gap: 18px; flex-wrap: wrap; }
+  .varianti { width: 252px; }
+  .koka { font-weight: 700; margin-bottom: 4px; }
+  .koka b { color: var(--ac); margin-right: 6px; }
+  .pershkrim { color: var(--mu); font-size: 12.5px; min-height: 52px; margin-bottom: 10px; }
+  .dritarja { background: var(--app); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .dritarja.rek { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac); }
+  .tb { height: 30px; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--mu); font-size: 12px; }
+  .side { padding: 16px 10px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; padding: 0 8px 18px; }
+  .nav div { display: flex; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 8px; color: var(--mu); margin-bottom: 2px; }
+  .nav div.on { background: var(--acs); color: var(--tx); }
+  .nav span { width: 18px; text-align: center; }
+  /* figura e ikonës si formë (maskë), që të marrë çdo ngjyrë */
+  .fig { display: inline-block; background: currentColor; -webkit-mask: url(../kompjuteri/build/ikona.png) center / 150% no-repeat; mask: url(../kompjuteri/build/ikona.png) center / 150% no-repeat; mask-mode: luminance; }
+  .e-sotmja i { width: 26px; height: 26px; border-radius: 8px; background: var(--ac); display: grid; place-items: center; font-style: normal; color: #1a0d07; font-size: 15px; }
+  .vendimi { margin-top: 26px; background: var(--p1); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; max-width: 980px; }
+  .vendimi b { color: var(--ac); }
+</style>
+</head>
+<body>
+<h1>Mokapi 10 · Logoja lart majtas, brenda aplikacionit të PC-së</h1>
+<p class="nen">Sot aty del shigjeta portokalli «↗». Propozimet e zëvendësojnë me figurën e ikonës së re. Pjesa tjetër e aplikacionit (ngjyra portokalli e butonave, menyja) mbetet siç është. iPhone-i s'ka logo brenda aplikacionit, ndaj s'ndryshon gjë atje.</p>
+
+<div class="rrjeta" id="rrjeta"></div>
+
+<div class="vendimi">
+  <b>Rekomandimi im: B · «Figura e bardhë».</b> E njëjta figurë si ikona, pa kuti, ndaj duket e pastër mbi sfondin e errët dhe s'konkurron me portokallinë e butonave.<br>
+  Alternativa: <b>A · «Ikona e plotë»</b>, që të jetë njësoj me ikonën te shiriti i Windows-it.<br>
+  <span style="color:var(--mu)">Zgjidh një shkronjë.</span>
+</div>
+
+<script>
+  const NAV = [['◉', 'Sot', true], ['✚', 'Shpatulla e djathtë'], ['▦', 'Programet e gatshme'], ['✎', 'Programet e mia'], ['▶', 'Videot e mia']];
+  const VARIANTET = [
+    ['0', 'Sot (e vjetra)', 'Shigjeta portokalli, për krahasim.', '<span class="e-sotmja"><i>↗</i></span>'],
+    ['A', 'Ikona e plotë', 'Katrori i zi me figurën e bardhë, njësoj si ikona te shiriti i Windows-it.', '<img src="../kompjuteri/build/ikona.png" width="30" height="30" style="border-radius:8px;box-shadow:0 0 0 1px #2a303b">'],
+    ['B', 'Figura e bardhë', 'Vetëm figura, pa kuti, pak më e madhe. E pastër dhe e qetë.', '<span class="fig" style="width:34px;height:34px;color:#f4f6f8;margin:-4px -2px -4px -6px"></span>'],
+    ['C', 'Figura portokalli', 'Vetëm figura, me ngjyrën portokalli të aplikacionit.', '<span class="fig" style="width:34px;height:34px;color:var(--ac);margin:-4px -2px -4px -6px"></span>'],
+    ['D', 'Figura në kuti portokalli', 'Si sot (kutia portokalli), por me figurën e errët në vend të shigjetës.', '<span style="width:28px;height:28px;border-radius:8px;background:var(--ac);display:grid;place-items:center"><span class="fig" style="width:30px;height:30px;color:#1a0d07"></span></span>'],
+  ];
+  document.getElementById('rrjeta').innerHTML = VARIANTET.map(([id, emri, p, logo]) => `
+    <div class="varianti">
+      <div class="koka"><b>${id}</b>${emri}</div>
+      <div class="pershkrim">${p}</div>
+      <div class="dritarja${id === 'B' ? ' rek' : ''}">
+        <div class="tb">Lëviz</div>
+        <div class="side">
+          <div class="logo">${logo}Lëviz</div>
+          <div class="nav">${NAV.map(([s, t, on]) => `<div class="${on ? 'on' : ''}"><span>${s}</span>${t}</div>`).join('')}</div>
+        </div>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>

@@ -7,7 +7,8 @@
   "scripts": {
     "build": "vite build",
     "electron": "electron .",
-    "electron:dev": "vite build && electron ."
+    "electron:dev": "vite build && electron .",
+    "dist": "vite build && node ../../libraria/node_modules/electron-builder/cli.js --win nsis"
   },
   "dependencies": {
     "react": "19.2.8",
@@ -17,5 +18,46 @@
     "@vitejs/plugin-react": "6.1.1",
     "electron": "44.11.5",
     "vite": "8.3.8"
+  },
+  "build": {
+    "appId": "al.leviz.kompjuteri",
+    "productName": "Lëviz",
+    "directories": {
+      "output": "release"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "dist/**/*",
+      "*.cjs",
+      "*.mjs",
+      "build/ikona.ico",
+      "build/ikona.png",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../perbashket",
+        "to": "perbashket",
+        "filter": [
+          "**/*.js"
+        ]
+      },
+      {
+        "from": "../package.json",
+        "to": "perbashket/package.json"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/ikona.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Lëviz",
+      "artifactName": "Leviz-Setup-${version}.exe"
+    }
   }
 }
