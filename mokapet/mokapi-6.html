@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Lëviz — mokapi 6: ikona</title>
+<style>
+  :root { --bg: #0a0c10; --p1: #171b22; --p2: #1e232c; --line: #2a303b; --tx: #e8ecf2; --mu: #8b95a5; --ac: #ff7a50; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; padding: 28px 32px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .nen { color: var(--mu); margin: 0 0 22px; max-width: 900px; }
+  .rrjeta { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .karta { background: var(--p1); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px 14px; display: flex; flex-direction: column; align-items: center; }
+  .karta.rek { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac) inset; }
+  .shkronja { align-self: flex-start; font-weight: 700; color: var(--ac); font-size: 13px; letter-spacing: .5px; }
+  .emri { font-weight: 700; font-size: 15px; margin-top: 2px; align-self: flex-start; }
+  .pershkrim { color: var(--mu); font-size: 12.5px; align-self: flex-start; min-height: 56px; margin: 2px 0 12px; }
+  .ikona { border-radius: 22.37%; overflow: hidden; display: block; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .madhesite { display: flex; align-items: flex-end; gap: 12px; margin-top: 14px; color: var(--mu); font-size: 11px; }
+  .madhesite div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rek-etiketa { margin-top: 10px; font-size: 12px; color: var(--ac); font-weight: 600; min-height: 18px; }
+  h2 { font-size: 16px; margin: 30px 0 10px; }
+  .ekrani { display: flex; gap: 22px; flex-wrap: wrap; }
+  .telefoni { width: 300px; border-radius: 34px; padding: 26px 22px 30px; background: radial-gradient(circle at 30% 20%, #3a2a4a, #141a2c 55%, #0b0f18); border: 1px solid var(--line); }
+  .telefoni .titull { color: rgba(255,255,255,.75); font-size: 12px; text-align: center; margin-bottom: 16px; }
+  .rreshti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; justify-items: center; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  .app img, .app svg { width: 58px; height: 58px; border-radius: 22.37%; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+  .bosh { width: 58px; height: 58px; border-radius: 22.37%; background: rgba(255,255,255,.08); }
+  .pc { background: #1b1f26; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; width: 330px; }
+  .shiriti { display: flex; gap: 10px; align-items: center; background: #0f1216; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+  .shiriti .cel { width: 40px; height: 40px; border-radius: 6px; display: grid; place-items: center; }
+  .shiriti .cel.aktiv { background: rgba(255,255,255,.08); box-shadow: inset 0 -2px 0 var(--ac); }
+  .shenim { color: var(--mu); font-size: 12.5px; margin-top: 10px; max-width: 900px; }
+  .vendimi { margin-top: 26px; background: var(--p1); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; max-width: 980px; }
+  .vendimi b { color: var(--ac); }
+</style>
+</head>
+<body>
+<h1>Mokapi 6 · Ikona e Lëvizit</h1>
+<p class="nen">Pesë propozime. Ikona del te iPhone-i (pranë Muzikës dhe Bollëkut), te shiriti i Windows-it dhe te Cilësimet, ku është shumë e vogël. Prandaj secila tregohet edhe me 58, 32 dhe 16 piksel. Të gjitha janë origjinale: s'ngjajnë me ikonat e aplikacioneve të njohura të stërvitjes.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- A · Shigjeta (e sotmja) -->
+    <symbol id="A" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#ff7a50"/>
+      <g fill="none" stroke="#1a0d07" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(19 19) scale(.62)">
+        <path d="M22 78 L76 24"/><path d="M38 22 H78 V62"/>
+      </g>
+    </symbol>
+
+    <!-- B · Hapi: figura në vrap, si figurat e aplikacionit -->
+    <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9466"/><stop offset=".55" stop-color="#f26a3f"/><stop offset="1" stop-color="#c2421f"/></linearGradient>
+    <radialGradient id="hB" cx=".3" cy=".22" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="sB" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#5a1a06" flood-opacity=".55"/></filter>
+    <symbol id="B" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#gB)"/>
+      <rect width="100" height="100" fill="url(#hB)"/>
+      <g stroke="#fff1e6" stroke-linecap="round" stroke-opacity=".5" stroke-width="4">
+        <path d="M13 41 H25"/><path d="M9 51 H23"/><path d="M14 61 H24"/>
+      </g>
+      <g filter="url(#sB)" fill="none" stroke="#fff4ea" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M55 33 L47 56"/>
+        <path d="M53 38 L41 45 L37 55"/>
+        <path d="M53 38 L65 43 L72 35"/>
+        <path d="M47 56 L61 64 L59 80"/>
+        <path d="M47 56 L39 69 L27 72"/>
+        <circle cx="59" cy="22" r="7" fill="#fff4ea" stroke="none"/>
+      </g>
+    </symbol>
+
+    <!-- C · L-ja që ngrihet: monogram me shigjetë, bakër mbi kafe të errët -->
+    <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2116"/><stop offset="1" stop-color="#140b07"/></linearGradient>
+    <linearGradient id="vC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc59a"/><stop offset=".5" stop-color="#ff8a55"/><stop offset="1" stop-color="#d0522a"/></linearGradient>
+    <symbol id="C" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#gC)"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M33 20 V72 H56 L77 47" stroke="#0b0604" stroke-width="15"/>
+        <path d="M33 20 V72 H56 L77 47" stroke="url(#vC)" stroke-width="11"/>
+        <path d="M31 22 V70" stroke="#ffe2c8" stroke-opacity=".55" stroke-width="2.2"/>
+        <path d="M64 44 H78 V58" stroke="#0b0604" stroke-width="15"/>
+        <path d="M64 44 H78 V58" stroke="url(#vC)" stroke-width="11"/>
+      </g>
+    </symbol>
+
+    <!-- D · Pulsi: vija e zemrës që ngrihet në shigjetë, me shkëlqim -->
+    <radialGradient id="gD" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#2e1c16"/><stop offset="1" stop-color="#0b0806"/></radialGradient>
+    <linearGradient id="vD" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6a3a"/><stop offset="1" stop-color="#ffc06a"/></linearGradient>
+    <filter id="sD" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <symbol id="D" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#gD)"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 62 H30 L38 46 L48 74 L58 34 L66 54 L84 28" stroke="#ff7a40" stroke-width="9" opacity=".7" filter="url(#sD)"/>
+        <path d="M12 62 H30 L38 46 L48 74 L58 34 L66 54 L84 28" stroke="url(#vD)" stroke-width="6.5"/>
+        <path d="M72 27 H85 V40" stroke="url(#vD)" stroke-width="6.5"/>
+      </g>
+    </symbol>
+
+    <!-- E · Krahu lart: figura që ngre krahun, brenda një harku që rritet -->
+    <linearGradient id="vE" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6a3a"/><stop offset="1" stop-color="#ffb06a"/></linearGradient>
+    <symbol id="E" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#171b22"/>
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#2a303b" stroke-width="6"/>
+      <path d="M26 74 A34 34 0 1 1 74 26" fill="none" stroke="url(#vE)" stroke-width="6.5" stroke-linecap="round"/>
+      <circle cx="74" cy="26" r="5" fill="#ffc890"/>
+      <g fill="none" stroke="#f3f5f8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 40 V60"/>
+        <path d="M50 44 L58 34 L60 23"/>
+        <path d="M50 44 L41 52"/>
+        <path d="M50 60 L44 73"/>
+        <path d="M50 60 L56 73"/>
+      </g>
+      <circle cx="48" cy="31" r="5.2" fill="#f3f5f8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="rrjeta" id="rrjeta"></div>
+
+<h2>Te iPhone-i, pranë Muzikës dhe Bollëkut</h2>
+<div class="ekrani" id="telefonat"></div>
+
+<h2>Te PC-ja: shiriti i Windows-it (32 px) dhe dritarja (16 px)</h2>
+<div class="ekrani" id="pc"></div>
+<p class="shenim">Te 16 px (cepi i dritares) mbijetojnë vetëm format e thjeshta. Figura e B-së dhe e E-së humbet detajet, por mbetet e dallueshme nga ngjyra.</p>
+
+<div class="vendimi">
+  <b>Rekomandimi im: B · «Hapi».</b> Thotë menjëherë «stërvitje», ka të njëjtën figurë si brenda aplikacionit, dhe ngjyra portokalli e dallon qartë nga Muzika (blu) dhe Bollëku (jeshil). Te 16 px figura bëhet e vockël, prandaj te shiriti i Windows-it mund të përdoret e njëjta figurë pa vijat e lëvizjes.<br>
+  Alternativa: <b>C · «L-ja që ngrihet»</b>, më e pastër te madhësitë e vogla dhe në familje me runën e Bollëkut, por s'flet aq qartë për stërvitjen.<br>
+  <span style="color:var(--mu)">Zgjidh një shkronjë (ose kombinim, p.sh. «B, por me sfondin e C-së») dhe e bëj ikonën përfundimtare për iPhone-in dhe PC-në.</span>
+</div>
+
+<script>
+  const IKONAT = [
+    ['A', 'Shigjeta (e sotmja)', 'Shigjeta «↗» e PC-së mbi portokalli. E thjeshtë, por e sheshtë pranë dy ikonave të tjera.'],
+    ['B', 'Hapi', 'Figura në vrap, si figurat e ushtrimeve brenda aplikacionit, me tri vija lëvizjeje.'],
+    ['C', 'L-ja që ngrihet', 'Shkronja «L» që mbaron në shigjetë lart: lëvizje dhe përparim. Bakër mbi kafe të errët.'],
+    ['D', 'Pulsi', 'Vija e zemrës që ngrihet dhe bëhet shigjetë. Shkëlqen mbi sfond të errët, si Muzika.'],
+    ['E', 'Krahu lart', 'Figura që ngre krahun (shpatulla), brenda një harku që rritet: java pas jave.'],
+  ];
+  const svg = (id, m) => `<svg class="ikona" width="${m}" height="${m}" viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
+  document.getElementById('rrjeta').innerHTML = IKONAT.map(([id, emri, p]) => `
+    <div class="karta${id === 'B' ? ' rek' : ''}">
+      <div class="shkronja">${id}</div><div class="emri">${emri}</div><div class="pershkrim">${p}</div>
+      ${svg(id, 150)}
+      <div class="madhesite">
+        <div>${svg(id, 58)}58</div><div>${svg(id, 32)}32</div><div>${svg(id, 16)}16</div>
+      </div>
+      <div class="rek-etiketa">${id === 'B' ? '★ rekomandimi' : ''}</div>
+    </div>`).join('');
+
+  const muzika = '../../muzika/iphone/assets/icon.png';
+  const bolleku = '../../lekët/iphone/assets/icon.png';
+  document.getElementById('telefonat').innerHTML = ['B', 'C', 'D'].map((id) => `
+    <div class="telefoni">
+      <div class="titull">${id} · ${IKONAT.find((x) => x[0] === id)[1]}</div>
+      <div class="rreshti">
+        <div class="app"><img src="${bolleku}" alt="">Bollëku</div>
+        <div class="app"><img src="${muzika}" alt="">Muzika</div>
+        <div class="app"><svg viewBox="0 0 100 100"><use href="#${id}"/></svg>Lëviz</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('pc').innerHTML = IKONAT.map(([id, emri]) => `
+    <div class="pc" style="width:180px">
+      <div style="font-size:12px;color:var(--mu)">${id} · ${emri}</div>
+      <div class="shiriti">
+        <div class="cel"><img src="${muzika}" width="26" height="26" style="border-radius:6px"></div>
+        <div class="cel aktiv">${svg(id, 26)}</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;margin-left:6px">${svg(id, 16)} Lëviz</div>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>

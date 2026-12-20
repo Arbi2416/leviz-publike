@@ -229,6 +229,7 @@ function hapDritaren() {
   const w = new BrowserWindow({
     width: 1280, height: 800, minWidth: 1000, minHeight: 680,
     backgroundColor: '#101318', title: 'Lëviz', autoHideMenuBar: true,
+    icon: path.join(__dirname, 'build', process.platform === 'win32' ? 'ikona.ico' : 'ikona.png'),
     titleBarStyle: 'hidden',
     titleBarOverlay: { color: '#101318', symbolColor: '#8a93a2', height: 34 },
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false },

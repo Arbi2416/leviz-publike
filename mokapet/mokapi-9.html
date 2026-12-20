@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Lëviz — mokapi 9: ikona, figura me penel mbi të zezë</title>
+<style>
+  :root { --bg: #0a0c10; --p1: #171b22; --line: #2a303b; --tx: #e8ecf2; --mu: #8b95a5; --ac: #5bb8f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; padding: 28px 32px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .nen { color: var(--mu); margin: 0 0 22px; max-width: 940px; }
+  .rrjeta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .karta { background: var(--p1); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px 14px; display: flex; flex-direction: column; align-items: center; }
+  .karta.rek { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac) inset; }
+  .shkronja { align-self: flex-start; font-weight: 700; color: var(--ac); font-size: 13px; }
+  .emri { font-weight: 700; font-size: 15px; margin-top: 2px; align-self: flex-start; }
+  .pershkrim { color: var(--mu); font-size: 12.5px; align-self: flex-start; min-height: 40px; margin: 2px 0 12px; }
+  .ikona { border-radius: 22.37%; overflow: hidden; display: block; box-shadow: 0 6px 18px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06); }
+  .madhesite { display: flex; align-items: flex-end; gap: 12px; margin-top: 14px; color: var(--mu); font-size: 11px; }
+  .madhesite div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rek-etiketa { margin-top: 10px; font-size: 12px; color: var(--ac); font-weight: 600; min-height: 18px; }
+  h2 { font-size: 16px; margin: 30px 0 10px; }
+  .ekrani { display: flex; gap: 22px; flex-wrap: wrap; }
+  .telefoni { width: 300px; border-radius: 34px; padding: 26px 22px 30px; background: radial-gradient(circle at 30% 20%, #3a2a4a, #141a2c 55%, #0b0f18); border: 1px solid var(--line); }
+  .telefoni .titull { color: rgba(255,255,255,.75); font-size: 12px; text-align: center; margin-bottom: 16px; }
+  .rreshti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; justify-items: center; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  .app img, .app svg { width: 58px; height: 58px; border-radius: 22.37%; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+  .pc { background: #1b1f26; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; width: 200px; }
+  .shiriti { display: flex; gap: 10px; align-items: center; background: #0f1216; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+  .shiriti .cel { width: 40px; height: 40px; border-radius: 6px; display: grid; place-items: center; }
+  .shiriti .cel.aktiv { background: rgba(255,255,255,.08); box-shadow: inset 0 -2px 0 var(--ac); }
+  .vendimi { margin-top: 26px; background: var(--p1); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; max-width: 980px; }
+  .vendimi b { color: var(--ac); }
+</style>
+</head>
+<body>
+<h1>Mokapi 9 · Ikona: figura me penel, mbi të zezë</h1>
+<p class="nen">Në stilin e figurës që dërgove: trup në lëvizje, i bardhë mbi të zezë, me vija që hollohen si me penel. Figurat janë vizatuar nga e para, me poza të tjera, që Lëvizi të ketë ikonën e vet.</p>
+
+<svg width="0" height="0" style="position:absolute"><defs id="defs">
+  <radialGradient id="zi" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#15181c"/><stop offset=".7" stop-color="#050506"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <linearGradient id="ag" gradientUnits="userSpaceOnUse" x1="20" y1="12" x2="82" y2="90">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d5dbe1"/><stop offset=".52" stop-color="#909aa5"/>
+    <stop offset=".68" stop-color="#f1f4f7"/><stop offset=".86" stop-color="#9ea7b1"/><stop offset="1" stop-color="#6d7681"/></linearGradient>
+  <linearGradient id="qi" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f8fdb"/><stop offset="1" stop-color="#9ad8ff"/></linearGradient>
+</defs></svg>
+
+<div class="rrjeta" id="rrjeta"></div>
+
+<h2>Te iPhone-i, pranë Muzikës dhe Bollëkut</h2>
+<div class="ekrani" id="telefonat"></div>
+
+<h2>Te PC-ja: shiriti i Windows-it (32 px) dhe dritarja (16 px)</h2>
+<div class="ekrani" id="pc"></div>
+
+<div class="vendimi">
+  <b>G · Figura jote</b> mund të përdoret, sepse e ke krijuar vetë. E rivizatoj si vektor me të njëjtën pozë.<br>
+  Nga të miat: <b>B · «Kërcimi në gërshërë»</b> njihet më mirë te 32 px; <b>A · «Vrapi»</b> është më e thjeshta për «lëviz».<br>
+  <span style="color:var(--mu)">Zgjidh një shkronjë. Mund ta zgjedhësh edhe me ngjyrë: e bardhë, argjend, ose me harkun bojëqielli të F-së.</span>
+</div>
+
+<script>
+  // Vijë penel: kurbë Bézier me trashësi që ndryshon (w0 → wm → w1), kthehet në formë të mbushur.
+  function penel([x0, y0, a, b, c, d, x1, y1], w0, wm, w1) {
+    const N = 48, majtas = [], djathtas = [];
+    const pika = (t) => {
+      const u = 1 - t;
+      return [u*u*u*x0 + 3*u*u*t*a + 3*u*t*t*c + t*t*t*x1, u*u*u*y0 + 3*u*u*t*b + 3*u*t*t*d + t*t*t*y1];
+    };
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, p = pika(t), q = pika(Math.min(1, t + 0.01)), r = pika(Math.max(0, t - 0.01));
+      let dx = q[0] - r[0], dy = q[1] - r[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+      const w = t < 0.5 ? w0 + (wm - w0) * Math.sin(Math.PI * t) : w1 + (wm - w1) * Math.sin(Math.PI * t);
+      majtas.push([p[0] - dy * w / 2, p[1] + dx * w / 2]); djathtas.push([p[0] + dy * w / 2, p[1] - dx * w / 2]);
+    }
+    const pts = majtas.concat(djathtas.reverse());
+    return 'M' + pts.map((p) => p[0].toFixed(2) + ' ' + p[1].toFixed(2)).join(' L') + ' Z';
+  }
+
+  // Pozat: koka [x, y, r] + vijat [kurba, w0, wm, w1]
+  const POZAT = {
+    vrapi: { koka: [63, 22, 5.2], vija: [
+      [[58, 31, 56, 40, 52, 49, 47, 56], 2.5, 7, 4],
+      [[47, 56, 42, 63, 31, 71, 17, 85], 5, 3.6, 0.3],
+      [[48, 55, 58, 55, 70, 62, 62, 78], 5, 4, 0.5],
+      [[57, 35, 66, 33, 72, 28, 79, 17], 3, 2.4, 0.3],
+      [[55, 35, 47, 38, 41, 42, 32, 35], 3, 2.2, 0.3],
+    ] },
+    gershera: { koka: [51, 23, 5.2], vija: [
+      [[51, 31, 50, 38, 51, 45, 48, 53], 2.5, 7, 4],
+      [[49, 52, 60, 53, 72, 45, 87, 38], 5, 3.4, 0.3],
+      [[48, 53, 38, 58, 26, 60, 12, 62], 5, 3.4, 0.3],
+      [[50, 35, 42, 30, 38, 22, 33, 10], 3, 2.4, 0.3],
+      [[52, 35, 60, 30, 64, 23, 70, 12], 3, 2.4, 0.3],
+    ] },
+    arabesk: { koka: [34, 31, 5.2], vija: [
+      [[40, 37, 46, 41, 51, 46, 56, 52], 2.5, 7, 4],
+      [[56, 52, 58, 64, 54, 76, 52, 89], 5, 4, 0.4],
+      [[57, 51, 67, 47, 78, 39, 89, 27], 5, 3.4, 0.3],
+      [[41, 40, 32, 42, 22, 40, 11, 36], 3, 2.4, 0.3],
+      [[45, 40, 50, 33, 52, 25, 56, 14], 3, 2.4, 0.3],
+    ] },
+    lsit: { koka: [36, 26, 5.4], vija: [
+      [[37, 34, 38, 42, 39, 51, 39, 60], 3, 7.5, 5.5],
+      [[39, 60, 52, 61, 66, 61, 86, 57], 6.5, 5, 0.4],
+      [[42, 37, 44, 47, 44, 57, 43, 68], 3, 2.6, 1.4],
+    ], baza: [[28, 71, 36, 70, 48, 70, 58, 71], 0.4, 2.6, 0.4] },
+    lunge: { koka: [59, 24, 5.2], vija: [
+      [[56, 32, 54, 40, 52, 47, 50, 53], 2.5, 7, 4],
+      [[51, 52, 60, 52, 69, 59, 69, 78], 5, 4, 0.4],
+      [[49, 53, 41, 62, 30, 71, 13, 80], 5, 3.4, 0.3],
+      [[58, 35, 66, 35, 76, 33, 88, 30], 3, 2.4, 0.3],
+      [[54, 36, 47, 40, 41, 37, 36, 30], 3, 2.2, 0.3],
+    ] },
+  };
+
+  const VARIANTET = [
+    ['A', 'Vrapi', 'Vrapues i përkulur përpara: këmba pas zgjatet dhe hollohet si gjurmë.', 'vrapi', '#fff'],
+    ['B', 'Kërcimi në gërshërë', 'Këmbët hapur në ajër, krahët lart në V: energji dhe lirshmëri.', 'gershera', '#fff'],
+    ['C', 'Shtrirja', 'Mbi një këmbë, krahu përpara dhe këmba pas: ekuilibër dhe forcë.', 'arabesk', '#fff'],
+    ['D', 'L-sit me penel', 'Zgjedhja jote e mëparshme, por në këtë stil: trupi dhe këmbët bëjnë L-në.', 'lsit', '#fff'],
+    ['E', 'Hapi i madh', 'Hap i thellë përpara me grusht të shtrirë: shpejtësi dhe vendosmëri.', 'lunge', '#fff'],
+    ['F', 'Gërshërë, argjend + hark', 'Figura B prej argjendi, me një hark bojëqielli poshtë, si lëvizje që vazhdon.', 'gershera', 'url(#ag)', true],
+  ];
+
+  document.getElementById('defs').insertAdjacentHTML('beforeend', VARIANTET.map(([id, , , poza, ngj, hark]) => {
+    const P = POZAT[poza];
+    const vijat = P.vija.map((v) => `<path d="${penel(...v)}"/>`).join('');
+    const baza = P.baza ? `<path d="${penel(...P.baza)}" fill="#5bb8f0"/>` : '';
+    const h = hark ? '<path d="M14 74 Q50 98 88 64" fill="none" stroke="url(#qi)" stroke-width="3.2" stroke-linecap="round"/>' : '';
+    return `<symbol id="${id}" viewBox="0 0 100 100"><rect width="100" height="100" fill="url(#zi)"/>${h}${baza}
+      <g fill="${ngj}">${vijat}<circle cx="${P.koka[0]}" cy="${P.koka[1]}" r="${P.koka[2]}"/></g></symbol>`;
+  }).join(''));
+
+  const REK = '';
+  const svg = (id, m) => `<svg class="ikona" width="${m}" height="${m}" viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
+  const imja = (m) => `<img class="ikona" src="ikona-chatgpt.jpg" width="${m}" height="${m}" style="object-fit:cover">`;
+  document.getElementById('rrjeta').insertAdjacentHTML('beforebegin', `
+    <div class="karta rek" style="max-width:440px;margin-bottom:14px;align-items:center">
+      <div class="shkronja">G</div><div class="emri">Figura jote (ChatGPT)</div>
+      <div class="pershkrim">Ashtu siç e dërgove. Imazhi është 500 px; ikona përfundimtare (1024 px) do vizatohet si vektor me të njëjtën pozë, që të dalë e mprehtë.</div>
+      ${imja(160)}
+      <div class="madhesite"><div>${imja(58)}58</div><div>${imja(32)}32</div><div>${imja(16)}16</div></div>
+    </div>`);
+  document.getElementById('rrjeta').innerHTML = VARIANTET.map(([id, emri, p]) => `
+    <div class="karta${id === REK ? ' rek' : ''}">
+      <div class="shkronja">${id}</div><div class="emri">${emri}</div><div class="pershkrim">${p}</div>
+      ${svg(id, 160)}
+      <div class="madhesite"><div>${svg(id, 58)}58</div><div>${svg(id, 32)}32</div><div>${svg(id, 16)}16</div></div>
+      <div class="rek-etiketa">${id === REK ? '★ rekomandimi' : ''}</div>
+    </div>`).join('');
+
+  const muzika = '../../muzika/iphone/assets/icon.png';
+  const bolleku = '../../lekët/iphone/assets/icon.png';
+  const telefoni = (ids) => `
+    <div class="telefoni"><div class="titull">${ids.join(' · ')}</div>
+      <div class="rreshti">
+        <div class="app"><img src="${bolleku}" alt="">Bollëku</div>
+        <div class="app"><img src="${muzika}" alt="">Muzika</div>
+        ${ids.map((id) => `<div class="app"><svg viewBox="0 0 100 100"><use href="#${id}"/></svg>Lëviz ${id}</div>`).join('')}
+      </div></div>`;
+  document.getElementById('telefonat').innerHTML = telefoni(['A', 'B']) + telefoni(['C', 'D']) + telefoni(['E', 'F']);
+
+  document.getElementById('pc').innerHTML = VARIANTET.map(([id, emri]) => `
+    <div class="pc"><div style="font-size:12px;color:var(--mu)">${id} · ${emri}</div>
+      <div class="shiriti">
+        <div class="cel"><img src="${muzika}" width="26" height="26" style="border-radius:6px"></div>
+        <div class="cel aktiv">${svg(id, 26)}</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;margin-left:6px">${svg(id, 16)} Lëviz</div>
+      </div></div>`).join('');
+</script>
+</body>
+</html>

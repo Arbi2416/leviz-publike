@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Lëviz — mokapi 7: ikona me Davidin</title>
+<style>
+  :root { --bg: #0a0c10; --p1: #171b22; --line: #2a303b; --tx: #e8ecf2; --mu: #8b95a5; --ac: #5bb8f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; padding: 28px 32px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .nen { color: var(--mu); margin: 0 0 22px; max-width: 920px; }
+  .rrjeta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .karta { background: var(--p1); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px 14px; display: flex; flex-direction: column; align-items: center; }
+  .karta.rek { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac) inset; }
+  .shkronja { align-self: flex-start; font-weight: 700; color: var(--ac); font-size: 13px; }
+  .emri { font-weight: 700; font-size: 15px; margin-top: 2px; align-self: flex-start; }
+  .pershkrim { color: var(--mu); font-size: 12.5px; align-self: flex-start; min-height: 56px; margin: 2px 0 12px; }
+  .ikona { border-radius: 22.37%; overflow: hidden; display: block; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .madhesite { display: flex; align-items: flex-end; gap: 12px; margin-top: 14px; color: var(--mu); font-size: 11px; }
+  .madhesite div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rek-etiketa { margin-top: 10px; font-size: 12px; color: var(--ac); font-weight: 600; min-height: 18px; }
+  h2 { font-size: 16px; margin: 30px 0 10px; }
+  .ekrani { display: flex; gap: 22px; flex-wrap: wrap; }
+  .telefoni { width: 300px; border-radius: 34px; padding: 26px 22px 30px; background: radial-gradient(circle at 30% 20%, #3a2a4a, #141a2c 55%, #0b0f18); border: 1px solid var(--line); }
+  .telefoni .titull { color: rgba(255,255,255,.75); font-size: 12px; text-align: center; margin-bottom: 16px; }
+  .rreshti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; justify-items: center; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  .app img, .app svg { width: 58px; height: 58px; border-radius: 22.37%; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+  .bosh { width: 58px; height: 58px; border-radius: 22.37%; background: rgba(255,255,255,.08); }
+  .pc { background: #1b1f26; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .shiriti { display: flex; gap: 10px; align-items: center; background: #0f1216; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+  .shiriti .cel { width: 40px; height: 40px; border-radius: 6px; display: grid; place-items: center; }
+  .shiriti .cel.aktiv { background: rgba(255,255,255,.08); box-shadow: inset 0 -2px 0 var(--ac); }
+  .shenim { color: var(--mu); font-size: 12.5px; margin-top: 10px; max-width: 920px; }
+  .vendimi { margin-top: 26px; background: var(--p1); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; max-width: 980px; }
+  .vendimi b { color: var(--ac); }
+</style>
+</head>
+<body>
+<h1>Mokapi 7 · Ikona: Davidi i Mikelanxhelos</h1>
+<p class="nen">Katër propozime me skulpturën e Davidit (Mikelanxhelo, 1501–1504). Vepra është pronë publike, dhe figura këtu është e vizatuar nga e para, si siluetë e stilizuar, jo fotografi. Qëndrimi është ai i statujës: pesha mbi këmbën e djathtë, krahu i majtë me hobenë te supi, koka e kthyer majtas.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Figura: trupi pa ngjyrë, ngjyrën e jep <use fill stroke> -->
+    <g id="trupi">
+      <!-- kurrizi / bust -->
+      <path stroke-width="1.6" stroke-linejoin="round" d="M40 26.8 Q50 23.6 60.4 25 L60 31 Q57.8 38 57 43.5 L58.6 51.5 Q54.6 55.6 50 56.4 Q45.4 55 41.6 49.6 L42.8 43 Q41.4 35.5 40 31 Z"/>
+      <!-- qafa -->
+      <path fill="none" stroke-width="5.2" stroke-linecap="round" d="M51.6 19.5 L50.6 25"/>
+      <!-- koka dhe kaçurrelat -->
+      <circle cx="52.4" cy="14.6" r="5.4" stroke-width=".8"/>
+      <g stroke-width=".6">
+        <circle cx="48.4" cy="11.2" r="2.1"/><circle cx="51.2" cy="9.2" r="2.2"/><circle cx="54.4" cy="9.3" r="2.1"/>
+        <circle cx="56.8" cy="11.4" r="1.9"/><circle cx="47.6" cy="14.2" r="1.8"/>
+      </g>
+      <!-- këmba e djathtë (në të majtë të shikuesit): mban peshën, e drejtë -->
+      <path fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M45 51 L44 69"/>
+      <path fill="none" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" d="M44 69 L44.4 88.4 L40.6 90.6"/>
+      <!-- këmba e majtë: e përkulur, del përpara e jashtë -->
+      <path fill="none" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round" d="M55.4 52.6 L59.6 69.6"/>
+      <path fill="none" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" d="M59.6 69.6 L63 87 L67.2 89.4"/>
+      <!-- krahu i djathtë: varet, guri në dorë -->
+      <path fill="none" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" d="M40.8 28.4 L35.2 42.4"/>
+      <path fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" d="M35.2 42.4 L34.8 55.6"/>
+      <circle cx="34.9" cy="58" r="2.8" stroke-width=".6"/>
+      <!-- krahu i majtë: bërryli poshtë, dora te supi me hobenë -->
+      <path fill="none" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" d="M59.4 27.4 L67.2 37.8"/>
+      <path fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" d="M67.2 37.8 L62.6 25.6"/>
+      <circle cx="62" cy="23.8" r="2.5" stroke-width=".6"/>
+    </g>
+    <g id="muskujt" fill="none" stroke="#9fb0c0" stroke-width=".7" stroke-linecap="round" opacity=".85">
+      <path d="M43.2 31.6 Q47 34.8 50 32.8 Q53 34.8 57.2 31.2"/>
+      <path d="M50 35.6 V43.6"/><path d="M46.2 37.4 Q45.6 41.4 46.4 45"/><path d="M53.8 37.4 Q54.4 41.4 53.6 45"/>
+      <circle cx="50" cy="45.6" r=".5" fill="#9fb0c0" stroke="none"/>
+      <path d="M43.8 48.2 Q47 52.6 50 55"/><path d="M56.4 47.6 Q53 52.6 50 55"/>
+      <path d="M42.6 68.4 Q44 70.4 45.6 68.6"/><path d="M58.2 68.8 Q59.8 71 61.2 69"/>
+      <path d="M50.4 20.6 Q52 22 53.2 20.4"/>
+    </g>
+    <!-- shkëmbi poshtë këmbëve -->
+    <path id="baza" d="M31 90.5 Q50 87.8 71 90.2 L72 95 Q50 96.4 30 95 Z"/>
+
+    <!-- ngjyrat -->
+    <linearGradient id="qielli" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad8ff"/><stop offset=".6" stop-color="#5bb8f0"/><stop offset="1" stop-color="#3393d8"/></linearGradient>
+    <radialGradient id="drita" cx=".35" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mermeri" gradientUnits="userSpaceOnUse" x1="36" y1="10" x2="66" y2="92"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2f5"/><stop offset="1" stop-color="#c9d4de"/></linearGradient>
+    <filter id="hija" x="-30%" y="-20%" width="160%" height="140%"><feDropShadow dx="1.2" dy="2" stdDeviation="1.8" flood-color="#0b3e66" flood-opacity=".5"/></filter>
+    <linearGradient id="qielliHapur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f0ff"/><stop offset="1" stop-color="#9fd6fa"/></linearGradient>
+
+    <!-- A · Mermer mbi qiell: e gjithë figura -->
+    <symbol id="A" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#qielli)"/>
+      <rect width="100" height="100" fill="url(#drita)"/>
+      <use href="#baza" fill="#2a7fc0" opacity=".55"/>
+      <g filter="url(#hija)"><use href="#trupi" fill="url(#mermeri)" stroke="url(#mermeri)"/><use href="#muskujt"/></g>
+    </symbol>
+
+    <!-- B · Afër: nga koka te kofshët, figura më e madhe -->
+    <symbol id="B" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#qielli)"/>
+      <rect width="100" height="100" fill="url(#drita)"/>
+      <g transform="translate(-34 -2) scale(1.68)"><g filter="url(#hija)"><use href="#trupi" fill="url(#mermeri)" stroke="url(#mermeri)"/></g><use href="#muskujt"/></g>
+    </symbol>
+
+    <!-- C · Silueta blu e thellë mbi qiell të hapur, me diellin pas -->
+    <symbol id="C" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#qielliHapur)"/>
+      <circle cx="52" cy="40" r="30" fill="#ffffff" opacity=".7"/>
+      <use href="#baza" fill="#1d5f99"/>
+      <use href="#trupi" fill="#1d5f99" stroke="#1d5f99"/>
+    </symbol>
+
+    <!-- D · Në kamarë: harku i bardhë si në muze -->
+    <symbol id="D" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#qielli)"/>
+      <path d="M24 96 V40 A26 26 0 0 1 76 40 V96 Z" fill="#2f8bd0" opacity=".55"/>
+      <path d="M24 96 V40 A26 26 0 0 1 76 40 V96" fill="none" stroke="#e9f6ff" stroke-width="3"/>
+      <use href="#baza" fill="#e9f6ff" opacity=".9"/>
+      <g filter="url(#hija)"><use href="#trupi" fill="url(#mermeri)" stroke="url(#mermeri)"/><use href="#muskujt"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="rrjeta" id="rrjeta"></div>
+
+<h2>Ngjyra të tjera: «Afër» dhe «Mermer mbi qiell» me çdo sfond</h2>
+<p class="shenim" style="margin-top:0">Mbi ngjyrat, figura është mermer i bardhë. Mbi të zezën dhe grafitin, figura është argjend i lëmuar.</p>
+<div class="rrjeta" id="ngjyrat"></div>
+
+<h2>E zeza me argjend, pranë Muzikës dhe Bollëkut</h2>
+<div class="ekrani" id="telefonatEZeza"></div>
+
+<h2>Te iPhone-i, pranë Muzikës dhe Bollëkut</h2>
+<div class="ekrani" id="telefonat"></div>
+
+<h2>Te PC-ja: shiriti i Windows-it (32 px) dhe dritarja (16 px)</h2>
+<div class="ekrani" id="pc"></div>
+<p class="shenim">Kujdes: bojëqielli i hapur dhe Muzika (blu e errët) janë të dy blu. Te shiriti i Windows-it dallohen nga figura dhe nga ndriçimi.</p>
+
+<div class="vendimi">
+  <b>Për të zezën: K7 · «E zezë, argjend» ose K8 · «Skena».</b> Argjendi mbi të zezë duket si statujë metalike nën dritë, dhe dallohet më mirë se çdo ngjyrë tjetër nga Muzika dhe Bollëku. Te 16 px K8 mban më shumë kontrast.<br>
+  <b>Për ngjyrat: B · «Afër».</b> Figura është më e madhe, ndaj Davidi njihet edhe te 32 px. Mermeri i bardhë mbi bojëqielli del mirë pranë Muzikës dhe Bollëkut.<br>
+  Alternativa: <b>A · «Mermer mbi qiell»</b>, e gjithë statuja me shkëmbin, më e bukur e madhe, por te 16 px bëhet vijë e hollë.<br>
+  <span style="color:var(--mu)">Zgjidh një shkronjë ose kombinim. Nëse figura duhet më afër statujës (kaçurrelat, muskujt, kthimi i kokës), ma thuaj dhe e punoj më në detaj.</span>
+</div>
+
+<script>
+  const IKONAT = [
+    ['A', 'Mermer mbi qiell', 'E gjithë statuja, mermer i bardhë me hije të butë, mbi shkëmbin e saj. Qiell bojëqielli me dritë lart majtas.'],
+    ['B', 'Afër', 'E njëjta figurë, nga koka te kofshët. Më e madhe, ndaj lexohet edhe te madhësitë e vogla.'],
+    ['C', 'Silueta', 'Davidi si siluetë blu e thellë mbi qiell të hapur, me diellin e bardhë pas. Më e qarta te 16 px.'],
+    ['D', 'Në kamarë', 'Statuja në një hark të bardhë, si në muze. Më solemne, por harku ia merr pak vendin figurës.'],
+  ];
+  const REK = 'B';
+  const svg = (id, m) => `<svg class="ikona" width="${m}" height="${m}" viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
+  document.getElementById('rrjeta').innerHTML = IKONAT.map(([id, emri, p]) => `
+    <div class="karta${id === REK ? ' rek' : ''}">
+      <div class="shkronja">${id}</div><div class="emri">${emri}</div><div class="pershkrim">${p}</div>
+      ${svg(id, 180)}
+      <div class="madhesite">
+        <div>${svg(id, 58)}58</div><div>${svg(id, 32)}32</div><div>${svg(id, 16)}16</div>
+      </div>
+      <div class="rek-etiketa">${id === REK ? '★ rekomandimi' : ''}</div>
+    </div>`).join('');
+
+  const muzika = '../../muzika/iphone/assets/icon.png';
+  const bolleku = '../../lekët/iphone/assets/icon.png';
+  document.getElementById('telefonat').innerHTML = ['A', 'B', 'C'].map((id) => `
+    <div class="telefoni">
+      <div class="titull">${id} · ${IKONAT.find((x) => x[0] === id)[1]}</div>
+      <div class="rreshti">
+        <div class="app"><img src="${bolleku}" alt="">Bollëku</div>
+        <div class="app"><img src="${muzika}" alt="">Muzika</div>
+        <div class="app"><svg viewBox="0 0 100 100"><use href="#${id}"/></svg>Lëviz</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('pc').innerHTML = IKONAT.map(([id, emri]) => `
+    <div class="pc" style="width:200px">
+      <div style="font-size:12px;color:var(--mu)">${id} · ${emri}</div>
+      <div class="shiriti">
+        <div class="cel"><img src="${muzika}" width="26" height="26" style="border-radius:6px"></div>
+        <div class="cel aktiv">${svg(id, 26)}</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;margin-left:6px">${svg(id, 16)} Lëviz</div>
+      </div>
+    </div>`).join('');
+
+  // Ngjyrat e tjera
+  const NGJYRAT = [
+    ['K1', 'Bojëqielli', '#9ad8ff', '#3393d8', 'mermer'],
+    ['K2', 'Blu mbretërore', '#5b8cff', '#1c3aa6', 'mermer'],
+    ['K3', 'Gjelbër deti', '#5ee0c0', '#0e7f72', 'mermer'],
+    ['K4', 'Vjollcë', '#b39bff', '#4e33b8', 'mermer'],
+    ['K5', 'Terrakotë', '#ffb27a', '#c9502a', 'mermer'],
+    ['K6', 'Grafit, argjend', '#4a525e', '#1c2026', 'argjend'],
+    ['K7', 'E zezë, argjend', '#24272c', '#000000', 'argjend'],
+    ['K8', 'Skena: e zezë, argjend, dritë', '#000000', '#000000', 'argjend', true],
+  ];
+  const ns = 'http://www.w3.org/2000/svg';
+  const defs = NGJYRAT.map(([k, , a, b, lenda, skena]) => {
+    const fig = lenda === 'argjend' ? 'argjendi' : 'mermeri';
+    const musk = lenda === 'argjend' ? 'muskujtA' : 'muskujt';
+    const hija = lenda === 'argjend' ? 'hijaE' : 'hija';
+    const sfond = `<linearGradient id="s${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>
+      <rect width="100" height="100" fill="url(#s${k})"/>`;
+    const drita = skena ? '<rect width="100" height="100" fill="url(#spot)"/>' : (lenda === 'argjend' ? '<rect width="100" height="100" fill="url(#dritaE)"/>' : '<rect width="100" height="100" fill="url(#drita)"/>');
+    const fi = `<g filter="url(#${hija})"><use href="#trupi" fill="url(#${fig})" stroke="url(#${fig})"/></g><use href="#${musk}"/>`;
+    const bazaNg = lenda === 'argjend' ? '#3a4048' : b;
+    return `<symbol id="${k}B" viewBox="0 0 100 100">${sfond}${drita}<g transform="translate(-34 -2) scale(1.68)">${fi}</g></symbol>
+      <symbol id="${k}A" viewBox="0 0 100 100">${sfond}${drita}<use href="#baza" fill="${bazaNg}" opacity=".7"/>${fi}</symbol>`;
+  }).join('');
+  const svgNg = document.createElementNS(ns, 'svg');
+  svgNg.setAttribute('width', '0'); svgNg.setAttribute('height', '0'); svgNg.style.position = 'absolute';
+  svgNg.innerHTML = `<defs>
+    <linearGradient id="argjendi" gradientUnits="userSpaceOnUse" x1="34" y1="8" x2="68" y2="92">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#d4dae0"/><stop offset=".45" stop-color="#8e98a3"/>
+      <stop offset=".62" stop-color="#eef1f4"/><stop offset=".82" stop-color="#9aa3ad"/><stop offset="1" stop-color="#5f6873"/></linearGradient>
+    <radialGradient id="spot" cx=".5" cy=".3" r=".62"><stop offset="0" stop-color="#3a414b"/><stop offset=".6" stop-color="#14171b"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <radialGradient id="dritaE" cx=".35" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="hijaE" x="-30%" y="-20%" width="160%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="#cfe2ff" flood-opacity=".28"/></filter>
+    <g id="muskujtA" fill="none" stroke="#5a636e" stroke-width=".7" stroke-linecap="round" opacity=".9">
+      <path d="M43.2 31.6 Q47 34.8 50 32.8 Q53 34.8 57.2 31.2"/>
+      <path d="M50 35.6 V43.6"/><path d="M46.2 37.4 Q45.6 41.4 46.4 45"/><path d="M53.8 37.4 Q54.4 41.4 53.6 45"/>
+      <path d="M43.8 48.2 Q47 52.6 50 55"/><path d="M56.4 47.6 Q53 52.6 50 55"/>
+      <path d="M42.6 68.4 Q44 70.4 45.6 68.6"/><path d="M58.2 68.8 Q59.8 71 61.2 69"/>
+    </g>
+    ${defs}</defs>`;
+  document.body.appendChild(svgNg);
+  document.getElementById('ngjyrat').innerHTML = NGJYRAT.map(([k, emri]) => `
+    <div class="karta${k === 'K7' || k === 'K8' ? ' rek' : ''}">
+      <div class="shkronja">${k}</div><div class="emri">${emri}</div>
+      <div style="display:flex;gap:12px;margin-top:10px">${svg(k + 'B', 120)}${svg(k + 'A', 120)}</div>
+      <div class="madhesite">
+        <div>${svg(k + 'B', 58)}58</div><div>${svg(k + 'B', 32)}32</div><div>${svg(k + 'B', 16)}16</div>
+        <div>${svg(k + 'A', 32)}32</div><div>${svg(k + 'A', 16)}16</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('telefonatEZeza').innerHTML = ['K7B', 'K7A', 'K8B'].map((id) => `
+    <div class="telefoni">
+      <div class="titull">${id.slice(0, 2)} · ${id.endsWith('B') ? 'Afër' : 'Mermer mbi qiell'} · ${NGJYRAT.find((x) => x[0] === id.slice(0, 2))[1]}</div>
+      <div class="rreshti">
+        <div class="app"><img src="${bolleku}" alt="">Bollëku</div>
+        <div class="app"><img src="${muzika}" alt="">Muzika</div>
+        <div class="app"><svg viewBox="0 0 100 100"><use href="#${id}"/></svg>Lëviz</div>
+        <div class="app"><div class="bosh"></div>&nbsp;</div>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>

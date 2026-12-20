@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Lëviz — mokapi 8: ikona, «L» mbi të zezë</title>
+<style>
+  :root { --bg: #0a0c10; --p1: #171b22; --line: #2a303b; --tx: #e8ecf2; --mu: #8b95a5; --ac: #5bb8f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--tx); font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; padding: 28px 32px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .nen { color: var(--mu); margin: 0 0 22px; max-width: 940px; }
+  .rrjeta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .karta { background: var(--p1); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px 14px; display: flex; flex-direction: column; align-items: center; }
+  .karta.rek { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac) inset; }
+  .shkronja { align-self: flex-start; font-weight: 700; color: var(--ac); font-size: 13px; }
+  .emri { font-weight: 700; font-size: 15px; margin-top: 2px; align-self: flex-start; }
+  .pershkrim { color: var(--mu); font-size: 12.5px; align-self: flex-start; min-height: 40px; margin: 2px 0 12px; }
+  .ikona { border-radius: 22.37%; overflow: hidden; display: block; box-shadow: 0 6px 18px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06); }
+  .madhesite { display: flex; align-items: flex-end; gap: 12px; margin-top: 14px; color: var(--mu); font-size: 11px; }
+  .madhesite div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .rek-etiketa { margin-top: 10px; font-size: 12px; color: var(--ac); font-weight: 600; min-height: 18px; }
+  h2 { font-size: 16px; margin: 30px 0 10px; }
+  .ekrani { display: flex; gap: 22px; flex-wrap: wrap; }
+  .telefoni { width: 300px; border-radius: 34px; padding: 26px 22px 30px; background: radial-gradient(circle at 30% 20%, #3a2a4a, #141a2c 55%, #0b0f18); border: 1px solid var(--line); }
+  .telefoni .titull { color: rgba(255,255,255,.75); font-size: 12px; text-align: center; margin-bottom: 16px; }
+  .rreshti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; justify-items: center; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  .app img, .app svg { width: 58px; height: 58px; border-radius: 22.37%; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+  .pc { background: #1b1f26; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; width: 200px; }
+  .shiriti { display: flex; gap: 10px; align-items: center; background: #0f1216; border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+  .shiriti .cel { width: 40px; height: 40px; border-radius: 6px; display: grid; place-items: center; }
+  .shiriti .cel.aktiv { background: rgba(255,255,255,.08); box-shadow: inset 0 -2px 0 var(--ac); }
+  .vendimi { margin-top: 26px; background: var(--p1); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; max-width: 980px; }
+  .vendimi b { color: var(--ac); }
+</style>
+</head>
+<body>
+<h1>Mokapi 8 · Ikona: «L» me stil, mbi të zezë</h1>
+<p class="nen">Gjashtë ide ku shkronja «L» lidhet me stërvitjen ose lëvizjen. Sfondi është i zi, «L»-ja prej argjendi, dhe bojëqielli del vetëm si theks. Të gjitha janë vizatuar nga e para; nga aplikacionet e tjera është marrë vetëm ideja e përgjithshme (monogram, sfond i zi, një ngjyrë).</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="zi" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#1c2027"/><stop offset=".65" stop-color="#0a0b0d"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <linearGradient id="ag" gradientUnits="userSpaceOnUse" x1="20" y1="14" x2="80" y2="88">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#d3d9df"/><stop offset=".5" stop-color="#8c96a1"/>
+      <stop offset=".66" stop-color="#f1f4f7"/><stop offset=".85" stop-color="#9ba4ae"/><stop offset="1" stop-color="#6a737e"/></linearGradient>
+    <linearGradient id="qi" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f8fdb"/><stop offset="1" stop-color="#9ad8ff"/></linearGradient>
+    <filter id="shk" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter>
+    <filter id="hije" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".8"/></filter>
+
+    <!-- A · L-sit: ushtrimi që ka formën e L-së -->
+    <symbol id="A" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#zi)"/>
+      <g stroke="#5bb8f0" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M30 69 H54"/><path d="M34 69 L32 80"/><path d="M50 69 L52 80"/>
+      </g>
+      <g filter="url(#hije)">
+        <path d="M39 37 V61 H79" fill="none" stroke="#3b4148" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.2 1.6)"/>
+        <path d="M39 37 V61 H79" fill="none" stroke="url(#ag)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M44 40 L43.6 67" fill="none" stroke="url(#ag)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="40" cy="25" r="7" fill="url(#ag)"/>
+      </g>
+    </symbol>
+
+    <!-- B · L-shtanga: L-ja si shufër me disqe në të dy skajet -->
+    <symbol id="B" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#zi)"/>
+      <g filter="url(#hije)">
+        <path d="M37 26 V70 H72" fill="none" stroke="url(#ag)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="24" y="17" width="26" height="7" rx="2" fill="url(#qi)"/>
+        <rect x="27.5" y="25.5" width="19" height="5" rx="1.6" fill="url(#ag)"/>
+        <rect x="74" y="57" width="7" height="26" rx="2" fill="url(#qi)"/>
+        <rect x="66.5" y="60.5" width="5" height="19" rx="1.6" fill="url(#ag)"/>
+      </g>
+    </symbol>
+
+    <!-- C · L me shpejtësi: L e pjerrët që lë gjurmë pas -->
+    <symbol id="C" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#zi)"/>
+      <path d="M40 20 H54 L47.4 64 H76 L74 78 H31 Z" fill="#5bb8f0" opacity=".16" transform="translate(-14 0)"/>
+      <path d="M40 20 H54 L47.4 64 H76 L74 78 H31 Z" fill="#5bb8f0" opacity=".35" transform="translate(-7 0)"/>
+      <g stroke="#5bb8f0" stroke-width="2.4" stroke-linecap="round" opacity=".7">
+        <path d="M10 34 H26"/><path d="M8 46 H22"/><path d="M12 58 H24"/>
+      </g>
+      <g filter="url(#hije)">
+        <path d="M40 20 H54 L47.4 64 H76 L74 78 H31 Z" fill="url(#ag)"/>
+        <path d="M41.5 22 H52" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+      </g>
+    </symbol>
+
+    <!-- D · L-pulsi: L-ja vazhdon si rrahje zemre dhe ngrihet në shigjetë -->
+    <symbol id="D" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#zi)"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 18 V70 H46 L52 58 L58 80 L64 50 L69 64 L82 34" stroke="#5bb8f0" stroke-width="9" opacity=".55" filter="url(#shk)"/>
+        <path d="M30 18 V70 H46" stroke="url(#ag)" stroke-width="8"/>
+        <path d="M46 70 L52 58 L58 80 L64 50 L69 64 L82 34" stroke="url(#qi)" stroke-width="5.5"/>
+        <path d="M72 34 H83 V45" stroke="url(#qi)" stroke-width="5.5"/>
+      </g>
+    </symbol>
+
+    <!-- E · L brenda unazës së kohës: seanca që mbushet -->
+    <symbol id="E" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#zi)"/>
+      <circle cx="50" cy="50" r="35" fill="none" stroke="#22272e" stroke-width="7"/>
+      <path d="M50 15 A35 35 0 1 1 15 50" fill="none" stroke="#5bb8f0" stroke-width="9" opacity=".45" filter="url(#shk)"/>
+      <path d="M50 15 A35 35 0 1 1 15 50" fill="none" stroke="url(#qi)" stroke-width="7" stroke-linecap="round"/>
+      <g filter="url(#hije)">
+        <path d="M42 31 V66 H66" fill="none" stroke="url(#ag)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </symbol>
+
+    <!-- F · L-shigjeta 3D: argjend me trashësi, ngjitet lart -->
+    <symbol id="F" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="url(#zi)"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M33 20 V72 H55 L78 48" stroke="#2a2f35" stroke-width="12" transform="translate(2 2.6)"/>
+        <path d="M63 46 H79 V62" stroke="#2a2f35" stroke-width="12" transform="translate(2 2.6)"/>
+        <path d="M33 20 V72 H55 L78 48" stroke="url(#ag)" stroke-width="12"/>
+        <path d="M63 46 H79 V62" stroke="url(#ag)" stroke-width="12"/>
+        <path d="M30.6 23 V69" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="rrjeta" id="rrjeta"></div>
+
+<h2>Te iPhone-i, pranë Muzikës dhe Bollëkut</h2>
+<div class="ekrani" id="telefonat"></div>
+
+<h2>Te PC-ja: shiriti i Windows-it (32 px) dhe dritarja (16 px)</h2>
+<div class="ekrani" id="pc"></div>
+
+<div class="vendimi">
+  <b>Rekomandimi im: A · «L-sit».</b> Është shkronja «L» dhe njëkohësisht një ushtrim i vërtetë (qëndrimi në L mbi paralelet), ndaj lidhja me stërvitjen s'ka nevojë për shpjegim.<br>
+  Alternativa: <b>B · «L-shtanga»</b>, më e qarta te 16 px, dhe <b>E · «Unaza»</b>, që lidhet me minutat e seancës.<br>
+  <span style="color:var(--mu)">Zgjidh një shkronjë ose kombinim (p.sh. «C me unazën e E-së»).</span>
+</div>
+
+<script>
+  const IKONAT = [
+    ['A', 'L-sit', 'Figura në qëndrimin «L-sit» mbi paralele: trupi dhe këmbët bëjnë vetë shkronjën L.'],
+    ['B', 'L-shtanga', 'L-ja si shufër shtange, me disqe bojëqielli në të dy skajet.'],
+    ['C', 'L me shpejtësi', 'L e pjerrët prej argjendi, që lë pas gjurmë bojëqielli: lëvizje.'],
+    ['D', 'L-pulsi', 'L-ja vazhdon si rrahje zemre dhe ngrihet në shigjetë.'],
+    ['E', 'Unaza', 'L-ja brenda një unaze që mbushet, si minutat e seancës.'],
+    ['F', 'L-shigjeta 3D', 'L prej argjendi me trashësi, që mbaron në shigjetë lart: përparimi.'],
+  ];
+  const REK = 'A';
+  const svg = (id, m) => `<svg class="ikona" width="${m}" height="${m}" viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
+  document.getElementById('rrjeta').innerHTML = IKONAT.map(([id, emri, p]) => `
+    <div class="karta${id === REK ? ' rek' : ''}">
+      <div class="shkronja">${id}</div><div class="emri">${emri}</div><div class="pershkrim">${p}</div>
+      ${svg(id, 160)}
+      <div class="madhesite">
+        <div>${svg(id, 58)}58</div><div>${svg(id, 32)}32</div><div>${svg(id, 16)}16</div>
+      </div>
+      <div class="rek-etiketa">${id === REK ? '★ rekomandimi' : ''}</div>
+    </div>`).join('');
+
+  const muzika = '../../muzika/iphone/assets/icon.png';
+  const bolleku = '../../lekët/iphone/assets/icon.png';
+  const telefoni = (ids) => `
+    <div class="telefoni">
+      <div class="titull">${ids.join(' · ')}</div>
+      <div class="rreshti">
+        <div class="app"><img src="${bolleku}" alt="">Bollëku</div>
+        <div class="app"><img src="${muzika}" alt="">Muzika</div>
+        ${ids.map((id) => `<div class="app"><svg viewBox="0 0 100 100"><use href="#${id}"/></svg>Lëviz ${id}</div>`).join('')}
+      </div>
+    </div>`;
+  document.getElementById('telefonat').innerHTML = telefoni(['A', 'B']) + telefoni(['C', 'D']) + telefoni(['E', 'F']);
+
+  document.getElementById('pc').innerHTML = IKONAT.map(([id, emri]) => `
+    <div class="pc">
+      <div style="font-size:12px;color:var(--mu)">${id} · ${emri}</div>
+      <div class="shiriti">
+        <div class="cel"><img src="${muzika}" width="26" height="26" style="border-radius:6px"></div>
+        <div class="cel aktiv">${svg(id, 26)}</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;margin-left:6px">${svg(id, 16)} Lëviz</div>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>
