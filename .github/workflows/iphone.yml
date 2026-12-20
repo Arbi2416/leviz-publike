@@ -1,0 +1,117 @@
+# Ndërton Lëvizin për iPhone si IPA PA NËNSHKRIM, që Sideloadly ta nënshkruajë me Apple ID-në
+# falas te kompjuteri. Asnjë çelës, asnjë certifikatë këtu.
+#
+# Depoja `leviz-publike` është PUBLIKE: për depot publike makinat e zakonshme të GitHub-it
+# (edhe macOS) janë falas, pa kufi minutash. Te Muzika (depo private) minutat mbaruan.
+# Ndërtohet vetëm kur ndryshon iphone/ ose rregullat te perbashket/; i vjetri anulohet kur vjen një i ri.
+name: iPhone — IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      makina:
+        description: 'Mac-u (arm64 = macos-26; Intel = macos-26-intel)'
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-26-intel]
+  push:
+    branches: [main]
+    paths:
+      - 'iphone/**'
+      # iPhone-i i lexon rregullat nga perbashket/ drejtpërdrejt (metro.config.js).
+      - 'perbashket/**/*.js'
+      - '.github/workflows/iphone.yml'
+
+concurrency:
+  group: iphone-ipa
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    # Vetëm te depoja publike (makinat Mac falas). Te `leviz` private s'nis kurrë: atje minutat mbarojnë.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ${{ inputs.makina || 'macos-26' }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: iphone
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: iphone/package-lock.json
+
+      # Rrjeti drejt registry.npmjs.org ndonjëherë ngec (Muzika, 2 dhjetor 2026): tri prova.
+      - name: Paketat
+        run: |
+          for i in 1 2 3; do
+            npm ci --fetch-retries=4 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000 && exit 0
+            echo "::warning::npm ci dështoi (prova $i nga 3)"
+            if [ "$i" -lt 3 ]; then sleep 20; fi
+          done
+          exit 1
+
+      - name: Provat e rregullave (perbashket/)
+        working-directory: .
+        run: node --test "prova/*.test.mjs"
+
+      # Metro-ja s'i kap: emrat pa deklaruar (ReferenceError → Lëviz mbyllet) dhe importet që s'ekzistojnë.
+      - name: Emrat dhe importet
+        run: node tools/prova-emrat.cjs
+
+      - name: Projekti i Xcode-it (expo prebuild)
+        run: npx expo prebuild --platform ios --no-install
+        env:
+          CI: 1
+
+      - name: Pods nga ruajtja
+        uses: actions/cache@v6
+        with:
+          path: iphone/ios/Pods
+          key: pods-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('iphone/package-lock.json', 'iphone/app.json') }}
+
+      - name: pod install
+        working-directory: iphone/ios
+        run: pod install
+
+      - name: Ndërto (pa nënshkrim)
+        run: |
+          WS=$(ls -d ios/*.xcworkspace | head -1)
+          SKEMA=$(basename "$WS" .xcworkspace)
+          echo "Workspace: $WS · skema: $SKEMA"
+          xcodebuild -version
+          if ! xcodebuild -workspace "$WS" -scheme "$SKEMA" -configuration Release \
+                 -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+                 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+                 build > xcodebuild.log 2>&1; then
+            grep -E "error:|fatal|Error" xcodebuild.log | head -60
+            tail -120 xcodebuild.log
+            exit 1
+          fi
+          tail -5 xcodebuild.log
+
+      - name: Paketo si IPA
+        run: |
+          APP=$(ls -d build/Build/Products/Release-iphoneos/*.app | head -1)
+          echo "App: $APP"
+          test -f "$APP/main.jsbundle" || { echo "MUNGON main.jsbundle — kodi JS nuk hyri te aplikacioni"; exit 1; }
+          mkdir -p Payload && cp -R "$APP" Payload/
+          zip -qry Leviz.ipa Payload
+          ls -lh Leviz.ipa
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Leviz-ipa
+          path: iphone/Leviz.ipa
+          retention-days: 14
+
+      - name: Ditari i Xcode-it (vetëm kur dështon)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: xcodebuild-log
+          path: iphone/xcodebuild.log
+          retention-days: 7

@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Lëviz",
+    "slug": "leviz",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#101318",
+    "scheme": "leviz",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.leviz.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIFileSharingEnabled": true,
+        "LSSupportsOpeningDocumentsInPlace": true,
+        "NSLocalNetworkUsageDescription": "Lëviz lidhet me kompjuterin tënd në Wi-Fi-n e shtëpisë, vetëm kur shtyp «Sinkronizo tani».",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-sqlite",
+      "expo-video"
+    ]
+  }
+}

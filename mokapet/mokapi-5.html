@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Lëviz · mokapi 5 · iPhone-i</title>
+<style>
+:root{
+  --bg:#0a0c10; --app:#101318; --p1:#171b22; --p2:#1e232c; --line:#2a303b;
+  --tx:#e8ebf0; --mu:#8a93a2; --mu2:#626b7a;
+  --ac:#ff7a50; --acs:rgba(255,122,80,.14);
+  --ng:#5aa9ff; --pu:#ff7a50; --ps:#3fcf8e; --sh:#b68cff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 "Segoe UI",system-ui,sans-serif;padding:28px 32px 80px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 26px}
+.lbl{font-size:13px;color:var(--mu);margin:34px 0 10px;letter-spacing:.3px}
+.lbl b{color:var(--ac);font-size:15px;margin-right:6px}
+/* ---- dritarja e PC-së ---- */
+.win{width:1280px;height:760px;background:var(--app);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tb{height:34px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--line);color:var(--mu);font-size:12px;gap:8px;flex:none}
+.tb .sp{flex:1}
+.body{flex:1;display:flex;min-height:0}
+.side{width:200px;border-right:1px solid var(--line);padding:16px 10px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;padding:0 8px 18px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--ac);display:grid;place-items:center;font-style:normal;color:#1a0d07;font-size:15px}
+.nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:var(--mu);text-decoration:none;margin-bottom:2px}
+.nav a.on{background:var(--acs);color:var(--tx)}
+.nav a span{width:18px;text-align:center}
+.main{flex:1;padding:20px 24px;min-width:0;display:flex;gap:20px}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:16px}
+.h2{font-size:17px;font-weight:600;margin:0 0 12px}
+.h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mu);font-size:13px;background:var(--p2)}
+.chip.on{border-color:var(--ac);color:var(--tx);background:var(--acs)}
+.focus{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fc{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-size:12.5px;color:var(--mu)}
+.fc svg{width:36px;height:36px;display:block;margin:0 auto 1px}
+.fc.on{border-color:var(--ac);background:var(--acs);color:var(--tx)}
+.seg{display:flex;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg div{flex:1;text-align:center;padding:7px 0;border-radius:7px;color:var(--mu);font-size:13px}
+.seg div.on{background:var(--ac);color:#1a0d07;font-weight:600}
+.lvl-note{font-size:12px;color:var(--mu);margin-top:6px}
+.slider{position:relative;height:30px;margin-top:4px}
+.slider .tr{position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:var(--line)}
+.slider .fl{position:absolute;left:0;top:13px;height:4px;border-radius:2px;background:var(--ac)}
+.slider .kn{position:absolute;top:6px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ac);margin-left:-9px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mu2)}
+.big{font-size:30px;font-weight:700}
+.big small{font-size:14px;color:var(--mu);font-weight:400}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.tg:last-child{border:0}
+.sw{width:34px;height:20px;border-radius:10px;background:var(--line);position:relative}
+.sw::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#aab;top:3px;left:3px}
+.sw.on{background:var(--ac)} .sw.on::after{left:17px;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--tx);font-size:14px}
+.btn.pr{background:var(--ac);border-color:var(--ac);color:#1a0d07;font-weight:600}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.btn.gh{background:transparent}
+.tl{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0 4px}
+.tl div{height:100%}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--mu)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grp{margin-top:12px}
+.grp-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu);margin-bottom:6px}
+.grp-h .dot{width:8px;height:8px;border-radius:50%}
+.grp-h .sp{flex:1}
+.row{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;background:var(--p2);margin-bottom:4px;font-size:13.5px}
+.row svg{width:34px;height:34px;flex:none;background:#12161c;border-radius:6px}
+.row .nm{flex:1;min-width:0}
+.row .nm small{display:block;color:var(--mu);font-size:11.5px}
+.row .q{color:var(--tx);font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.row .ic{color:var(--mu);font-size:13px;padding:2px 6px;border:1px solid var(--line);border-radius:6px}
+.hint{font-size:12.5px;color:#ffc9b5;background:rgba(255,122,80,.08);border:1px dashed rgba(255,122,80,.4);border-radius:8px;padding:7px 10px;margin-top:10px}
+.mono{font-variant-numeric:tabular-nums}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--p1);border:1px solid var(--line);color:var(--mu)}
+/* ---- lojtari ---- */
+.segbar{display:flex;gap:3px;height:6px;margin-bottom:18px}
+.segbar div{flex:1;border-radius:3px;background:var(--line)}
+.ring{position:relative;width:250px;height:250px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .t b{font-size:64px;font-weight:700;line-height:1}
+.ring .t span{display:block;color:var(--mu);font-size:13px;margin-top:4px}
+.ctl{display:flex;gap:12px;align-items:center;justify-content:center}
+.cb{width:52px;height:52px;border-radius:50%;background:var(--p2);border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.cb.pl{width:70px;height:70px;background:var(--ac);border-color:var(--ac);color:#1a0d07;font-size:24px}
+/* ---- iPhone ---- */
+.phones{display:flex;gap:28px;flex-wrap:wrap}
+.ph{width:390px;height:844px;border-radius:52px;border:10px solid #22262e;background:var(--app);position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);flex:none}
+.ph .st{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-size:14px;font-weight:600}
+.ph .isl{position:absolute;top:10px;left:50%;margin-left:-62px;width:124px;height:34px;border-radius:20px;background:#000}
+.ph .pc{padding:8px 18px;height:calc(100% - 50px - 82px);overflow:hidden}
+.ph .tab{position:absolute;bottom:0;left:0;right:0;height:82px;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:9px;background:rgba(16,19,24,.96)}
+.ph .tab div{text-align:center;font-size:10.5px;color:var(--mu)}
+.ph .tab div b{display:block;font-size:20px;font-weight:400;margin-bottom:1px}
+.ph .tab div.on{color:var(--ac)}
+.pt{font-size:30px;font-weight:700;margin:4px 0 12px}
+.ph .focus{grid-template-columns:repeat(4,1fr);gap:6px}
+.ph .fc{font-size:11px;padding:6px 2px}
+.ph .fc svg{width:36px;height:36px}
+.cap{font-size:11px;color:var(--mu2);margin-top:8px;max-width:390px}
+.vthumb{border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(135deg,#243042,#151a22)}
+.vthumb .du{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.65);font-size:11px;padding:1px 6px;border-radius:5px}
+.vthumb .pl{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:rgba(255,255,255,.75)}
+.vthumb svg{position:absolute;inset:0;margin:auto;width:70%;height:70%;opacity:.55}
+.inp{background:var(--app);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:13px;color:var(--tx);display:inline-block;min-width:54px;text-align:center}
+.inp.hi{border-color:var(--ps);color:var(--ps)}
+.restline{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ps);padding:2px 0 6px 44px}
+.restline::before{content:"";width:2px;height:16px;background:var(--ps);opacity:.5;border-radius:1px}
+.note{max-width:1280px;color:var(--mu);font-size:12.5px;margin-top:8px}
+.note b{color:var(--tx)}
+</style>
+<body>
+<h1>Lëviz · mokapi 5 · iPhone-i</h1>
+<p class="sub">Mokapet 1 E dhe 2 J, të përditësuara me atë që mori PC-ja që atëherë: plani 12-javor i shpatullës, «Programet e gatshme», forma e detajuar, videot. Kodi i rregullave (`perbashket/`) është I NJËJTI si te PC-ja: vetëm pamja ndryshon.</p>
+<style>
+.ph .tab{justify-content:space-around}
+.mini{font-size:12px;color:var(--mu)}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mu);margin-right:4px}
+.pill.ac{color:var(--ac);border-color:rgba(255,122,80,.5)}
+.wk{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0 2px}
+.wk i{height:8px;border-radius:3px;background:var(--line)}
+.wk i.b{background:var(--ac)}.wk i.t{background:linear-gradient(90deg,var(--ac) 40%,var(--line) 0)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--p1);border-top-left-radius:22px;border-top-right-radius:22px;border-top:1px solid var(--line);padding:10px 18px 30px}
+.sheet .gr{width:40px;height:5px;border-radius:3px;background:#3a414d;margin:0 auto 12px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.pain{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
+.pain span{font-size:12px;text-align:center;padding:7px 0;border-radius:7px;background:var(--p2);border:1px solid var(--line)}
+.pain span.on{background:var(--ac);color:#1a0d07;font-weight:700;border-color:var(--ac)}
+.pain span.g{color:#7ee2b0}.pain span.y{color:#ffd166}.pain span.r{color:#ff8a8a}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kg{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--mu);position:relative}
+.kg b{display:block;color:var(--tx);font-size:13.5px;margin-bottom:2px;padding-right:18px}
+.kg em{position:absolute;right:8px;top:8px;font-style:normal;font-size:14px}
+.kg.on{border-color:var(--ac);background:var(--acs)}
+.okej{font-size:12px;color:#9be7c1;background:rgba(63,207,142,.08);border:1px solid rgba(63,207,142,.3);border-radius:9px;padding:7px 9px;margin-top:8px}
+.qr{width:150px;height:150px;margin:10px auto;background:
+  linear-gradient(90deg,#fff 10%,transparent 0 20%,#fff 0 30%,transparent 0 50%,#fff 0 60%,transparent 0 80%,#fff 0) 0 0/100% 12%,
+  linear-gradient(#fff 15%,transparent 0 35%,#fff 0 45%,transparent 0 70%,#fff 0 80%,transparent 0) 0 0/12% 100%;
+  background-color:#1a1f27;border:8px solid #fff;border-radius:8px}
+.lst{font-size:13px}.lst div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.lst div:last-child{border:0}.lst span{color:var(--mu)}
+.q{max-width:1280px;margin-top:16px;color:var(--mu);font-size:13px}.q b{color:var(--tx)}.q li{margin:6px 0}
+</style>
+
+<div class="lbl"><b>K</b>iPhone · skedat: Sot · Shpatulla · Programet · Videot · Historia (⚙ lart djathtas: cilësimet dhe sinkronizimi)</div>
+<div class="phones">
+
+  <!-- 1 Shpatulla -->
+  <div>
+  <div class="ph"><div class="isl"></div><div class="st"><span>9:41</span><span>▮▮▮ ◔</span></div>
+    <div class="pc">
+      <div class="pt" style="display:flex;justify-content:space-between;align-items:center">Shpatulla <span style="font-size:18px;color:var(--mu)">⚙</span></div>
+      <div class="card" style="padding:12px">
+        <div style="display:flex;justify-content:space-between"><b>Java 3 nga 12</b><span class="pill ac">Faza 2 · Forcim i lehtë</span></div>
+        <div class="wk"><i class="b"></i><i class="b"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mini">Dita 16 · 23 min · llastiku i lehtë</div>
+      </div>
+      <div class="h3">Seanca e sotme</div>
+      <div class="row"><svg data-fig="stretch" data-static="0.5"></svg><div class="nm">Rrotullim jashtë me llastik<small>3 × 12 · 30 s pushim · ushtrimi kyç</small></div><span class="ii">i</span></div>
+      <div class="row"><svg data-fig="stretch" data-static="0.8"></svg><div class="nm">Tërheqje me llastik, bërrylat poshtë<small>3 × 12</small></div><span class="ii">i</span></div>
+      <div class="row"><svg data-fig="stretch" data-static="0.4"></svg><div class="nm">Shtrëngim i tehut të shpatullës<small>3 × 10 · mbaje 3 s</small></div><span class="ii">i</span></div>
+      <div class="mini" style="text-align:center;margin:4px 0">+ 4 të tjera</div>
+      <div class="card" style="padding:10px 12px;margin-top:6px">
+        <div class="mini" style="margin-bottom:4px">Dhimbja, 14 ditët e fundit</div>
+        <svg viewBox="0 0 320 50" style="width:100%;height:50px"><rect x="0" y="0" width="320" height="17" fill="rgba(63,207,142,.07)"/><polyline points="0,20 25,24 50,18 75,28 100,22 125,20 150,30 175,26 200,32 225,30 250,35 275,33 300,38" fill="none" stroke="#ff7a50" stroke-width="2"/></svg>
+      </div>
+      <span class="btn pr" style="width:100%;margin-top:12px;padding:14px">▶ Nis seancën e sotme</span>
+    </div>
+    <div class="tab"><div><b>◉</b>Sot</div><div class="on"><b>✚</b>Shpatulla</div><div><b>▦</b>Programet</div><div><b>▶</b>Videot</div><div><b>⌁</b>Historia</div></div>
+  </div>
+  <div class="cap">Si te PC-ja: plani, seanca e ditës dhe grafiku i dhimbjes. Kriteret dhe kalimi i fazës janë poshtë (rrëshqit). Asnjë kalim pa pyetur.</div>
+  </div>
+
+  <!-- 2 Pyetja para -->
+  <div>
+  <div class="ph"><div class="isl"></div><div class="st"><span>9:41</span><span>▮▮▮ ◔</span></div>
+    <div class="pc" style="opacity:.35"><div class="pt">Shpatulla</div><div class="card" style="height:120px"></div></div>
+    <div class="dim"></div>
+    <div class="sheet">
+      <div class="gr"></div>
+      <div class="h2" style="font-size:19px">Para seancës</div>
+      <div class="h3">Sa të dhemb tani? (0–10)</div>
+      <div class="pain"><span class="g">0</span><span class="g on">1</span><span class="g">2</span><span class="g">3</span><span class="y">4</span><span class="y">5</span><span class="r">6</span><span class="r">7</span><span class="r">8</span><span class="r">9</span><span class="r">10</span></div>
+      <div class="h3" style="margin-top:14px">Mëngjesi pas seancës së djeshme</div>
+      <div class="seg"><div>Më mirë</div><div class="on">Njësoj</div><div>Më keq</div></div>
+      <div class="card" style="margin-top:14px;padding:10px 12px;font-size:12.5px;color:var(--mu)">
+        Ndalo dhe pyet mjekun po ke: mpirje që s'ikën, dobësi të re në dorë, dhimbje natën që të zgjon, ose ënjtje.
+      </div>
+      <div class="okej">0–3: vazhdo si është planifikuar.</div>
+      <span class="btn pr" style="width:100%;margin-top:14px;padding:14px">Fillo</span>
+    </div>
+  </div>
+  <div class="cap">Fletë nga poshtë, me gisht. Ngjyrat e dhimbjes: jeshile 0–3, e verdhë 4–5 (një seri më pak), e kuqe 6+ (vetëm lëvizje të lehta).</div>
+  </div>
+
+  <!-- 3 Lojtari -->
+  <div>
+  <div class="ph"><div class="isl"></div><div class="st"><span>9:41</span><span>▮▮▮ ◔</span></div>
+    <div class="pc" style="height:calc(100% - 50px)">
+      <div class="segbar" style="margin-bottom:8px"><div style="background:var(--ng)"></div><div style="background:var(--ac)"></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="vthumb" style="height:230px;border-radius:16px;background:var(--p1)"><svg data-fig="stretch" style="opacity:.9"></svg></div>
+      <div class="mini" style="color:var(--ac);font-weight:600;letter-spacing:1px;margin-top:10px">PUNË · SERIA 2 / 3</div>
+      <div style="font-size:24px;font-weight:700;margin:2px 0">Rrotullim jashtë me llastik</div>
+      <div class="mini">12 përsëritje · krahu i djathtë · ritëm 2–1–3</div>
+      <div style="display:flex;align-items:center;gap:14px;margin:12px 0 4px">
+        <div style="font-size:52px;font-weight:700;font-variant-numeric:tabular-nums">0:24</div>
+        <div class="okej" style="margin:0;flex:1">✓ 2–3 të fundit të vështira, forma e pastër, dhimbja ≤ 3.</div>
+      </div>
+      <div class="h3">Dhimbja tani</div>
+      <div class="pain" style="margin-bottom:12px"><span class="g">0</span><span class="g">1</span><span class="g on">2</span><span class="g">3</span><span class="y">4</span><span class="y">5</span><span class="r">6</span><span class="r">7</span><span class="r">8</span><span class="r">9</span><span class="r">10</span></div>
+      <div class="ctl"><span class="cb">⏮</span><span class="cb pl">❚❚</span><span class="cb">⏭</span></div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px"><span class="btn sm">ⓘ Forma</span><span class="btn sm">Mpirje</span><span class="btn sm">✕ Mbaro</span></div>
+    </div>
+  </div>
+  <div class="cap">Ekrani rri ndezur. Bip-e dhe dridhje te 3-2-1 dhe te ndërrimi. Kur del në sfond, koha llogaritet nga ora, s'humbet. Videoja jote zë vendin e figurës, si te PC-ja.</div>
+  </div>
+</div>
+
+<div class="phones" style="margin-top:28px">
+  <!-- 4 Programet -->
+  <div>
+  <div class="ph"><div class="isl"></div><div class="st"><span>9:41</span><span>▮▮▮ ◔</span></div>
+    <div class="pc">
+      <div class="pt">Programet</div>
+      <div class="seg" style="margin-bottom:12px"><div class="on">Të gatshme</div><div>Të mitë</div></div>
+      <div class="c2">
+        <div class="kg on"><em>⏱</em><b>Mëngjesi 10 min</b>5–15 min · pa kërcime</div>
+        <div class="kg"><em>🦵</em><b>Këmbë të forta</b>20–45 min · seri</div>
+        <div class="kg"><em>💪</em><b>Krahë & shpatulla</b>15–40 min · rrathë</div>
+        <div class="kg"><em>↔</em><b>Gjoks & shpinë</b>15–40 min · rrathë</div>
+        <div class="kg"><em>◎</em><b>Bark i fortë</b>10–25 min</div>
+        <div class="kg"><em>✦</em><b>Mix i gjithë trupit</b>20–45 min</div>
+        <div class="kg"><em>♥</em><b>Kardio pa kërcime</b>15–30 min</div>
+        <div class="kg"><em>⚡</em><b>Rrethi i shpejtë</b>12 × 30/10</div>
+        <div class="kg"><em>▥</em><b>Tabata</b>20/10 × 8</div>
+        <div class="kg"><em>⏲</em><b>Çdo minutë</b>10–30 min</div>
+      </div>
+    </div>
+    <div class="tab"><div><b>◉</b>Sot</div><div><b>✚</b>Shpatulla</div><div class="on"><b>▦</b>Programet</div><div><b>▶</b>Videot</div><div><b>⌁</b>Historia</div></div>
+  </div>
+  <div class="cap">Të 12 shabllonet, dy shtylla. «Të mitë» = programet e tua (vijnë edhe nga PC-ja me sinkronizim). Prekja hap fletën djathtas.</div>
+  </div>
+
+  <!-- 5 Fleta e shabllonit -->
+  <div>
+  <div class="ph"><div class="isl"></div><div class="st"><span>9:41</span><span>▮▮▮ ◔</span></div>
+    <div class="pc" style="opacity:.35"><div class="pt">Programet</div></div>
+    <div class="dim"></div>
+    <div class="sheet" style="top:120px">
+      <div class="gr"></div>
+      <div class="h2" style="font-size:19px">Mëngjesi 10 min</div>
+      <div class="mini">Lëvizshmëri + pak forcë. S'zëvendëson planin e shpatullës.</div>
+      <div class="h3">Vështirësia · E lehtë</div>
+      <div class="seg"><div>1</div><div class="on">2</div><div>3</div><div>4</div><div>5</div></div>
+      <div class="h3">Minutat</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:6px 10px">
+        <span class="cb" style="width:38px;height:38px">−</span><span class="big">10 <small>min</small></span><span class="cb" style="width:38px;height:38px">+</span>
+      </div>
+      <div class="h3">Sot del kështu · 10:00</div>
+      <div class="row">Squat i ngadaltë<small style="margin-left:auto;color:var(--mu)">30 s × 2</small></div>
+      <div class="row">Shtytje me duar në karrige<small style="margin-left:auto;color:var(--mu)">30 s × 2</small></div>
+      <div class="row">Bubullima e ngordhur (dead bug)<small style="margin-left:auto;color:var(--mu)">30 s</small></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><span class="btn pr" style="flex:1;padding:13px">▶ Fillo</span><span class="btn" style="padding:13px">🎲</span><span class="btn" style="padding:13px">☆</span></div>
+    </div>
+  </div>
+  <div class="cap">E njëjta logjikë si te PC-ja: Pallat dhe faza e shpatullës vijnë nga «Sot».</div>
+  </div>
+
+  <!-- 6 Sinkronizimi -->
+  <div>
+  <div class="ph"><div class="isl"></div><div class="st"><span>9:41</span><span>▮▮▮ ◔</span></div>
+    <div class="pc">
+      <div class="pt">Kompjuteri</div>
+      <div class="card" style="padding:12px;text-align:center">
+        <div style="font-size:13px">Te PC-ja: <b>iPhone-i › Lidhu</b>. Skano kodin me <b>Kamerën</b> e iPhone-it.</div>
+        <div class="qr"></div>
+        <div class="mini">Wi-Fi i shtëpisë · i fshehtëzuar (AES-GCM) · kodi vlen 2 min</div>
+      </div>
+      <div class="h3">Çfarë kalon</div>
+      <div class="card lst" style="padding:4px 12px">
+        <div>Seancat dhe historia<span>shtohen, s'fshihen</span></div>
+        <div>Shpatulla: faza, dhimbja<span>i fundit fiton</span></div>
+        <div>Programet e mia<span>i ndryshuari i fundit</span></div>
+        <div>Zgjedhjet, progresioni<span>i fundit fiton</span></div>
+        <div>Videot<span>jo (vendimi 6)</span></div>
+      </div>
+      <span class="btn pr" style="width:100%;margin-top:12px;padding:14px">⇄ Sinkronizo tani</span>
+      <div class="mini" style="text-align:center;margin-top:6px">E fundit: sot 08:12 · 3 seanca u shtuan</div>
+    </div>
+    <div class="tab"><div><b>◉</b>Sot</div><div><b>✚</b>Shpatulla</div><div><b>▦</b>Programet</div><div><b>▶</b>Videot</div><div><b>⌁</b>Historia</div></div>
+  </div>
+  <div class="cap">Protokolli i Bollëkut/Muzikës, me porta të veta. Vetëm kur shtyp «Sinkronizo tani» (si te Muzika që nga 4 dhjetori).</div>
+  </div>
+</div>
+
+<div class="q">
+  <b>Si ndërtohet</b>
+  <ul>
+    <li><b>Paketat:</b> Expo SDK 58: expo, expo-sqlite, expo-video, expo-audio, expo-keep-awake, expo-file-system, expo-status-bar, react-native-safe-area-context. Të gjitha janë te cache-i i Muzikës (të matura): instalohen <b>pa internet</b>, si te PC-ja. Dridhja me <code>Vibration</code> të React Native-it (expo-haptics s'është në cache, ndaj s'merret). QR-në e lexon Kamera e iPhone-it: pa expo-camera.</li>
+    <li><b>IPA-ja:</b> GitHub Actions te depoja <b>publike</b> <code>leviz-publike</code>. Për depot publike minutat e macOS janë falas (te Muzika mbaruan se depoja është private). Depon e krijon dhe push-in e bën AB-ja.</li>
+    <li><b>Instalimi:</b> Sideloadly, vendi i 3-të i Apple ID-së. Pa widget, pa extension.</li>
+    <li><b>Rendi:</b> 6a skeleti + Shpatulla + lojtari + historia (e përditshmja jote) → 6b Sot + Programet + fleta «i» → 6c Videot → 6d sinkronizimi.</li>
+  </ul>
+</div>
+<script>
+/* Figurat: poza nyjesh (0–100), interpolim i butë mes tyre. Kjo është edhe mënyra e propozuar për aplikacionin. */
+const S={h:[50,12],n:[50,20],p:[50,50],kL:[52,69],fL:[50,88],kR:[49,69],fR:[47,88],eL:[53,35],wL:[54,48],eR:[51,35],wR:[52,48]};
+const P={
+ squat:[S,{h:[61,33],n:[57,40],p:[36,62],kL:[56,66],fL:[50,88],kR:[54,67],fR:[48,88],eL:[70,43],wL:[84,42],eR:[69,45],wR:[83,44]}],
+ lunge:[{h:[48,12],n:[48,20],p:[48,50],kL:[50,69],fL:[48,88],kR:[47,69],fR:[45,88],eL:[50,35],wL:[50,48],eR:[47,35],wR:[47,48]},
+        {h:[48,24],n:[48,32],p:[47,61],kL:[64,65],fL:[64,88],kR:[42,82],fR:[26,87],eL:[50,46],wL:[51,59],eR:[46,46],wR:[45,59]}],
+ pushup:[{h:[80,50],n:[73,54],p:[42,70],kL:[26,78],fL:[10,86],kR:[28,78],fR:[12,86],eL:[73,71],wL:[73,88],eR:[71,71],wR:[71,88]},
+         {h:[80,74],n:[72,77],p:[42,81],kL:[26,83],fL:[10,86],kR:[28,83],fR:[12,86],eL:[60,79],wL:[73,88],eR:[58,79],wR:[71,88]}],
+ plank:[{h:[80,62],n:[73,66],p:[42,72],kL:[26,77],fL:[10,82],kR:[28,77],fR:[12,82],eL:[70,80],wL:[82,88],eR:[68,80],wR:[80,88]},
+        {h:[80,60],n:[73,64],p:[42,66],kL:[26,74],fL:[10,82],kR:[28,74],fR:[12,82],eL:[70,80],wL:[82,88],eR:[68,80],wR:[80,88]}],
+ bridge:[{h:[14,82],n:[22,84],p:[50,86],kL:[66,66],fL:[78,88],kR:[64,66],fR:[76,88],eL:[34,88],wL:[44,88],eR:[34,87],wR:[44,87]},
+         {h:[14,82],n:[22,82],p:[50,68],kL:[68,60],fL:[78,88],kR:[66,60],fR:[76,88],eL:[34,88],wL:[44,88],eR:[34,87],wR:[44,87]}],
+ jack:[{h:[50,12],n:[50,20],p:[50,50],kL:[47,69],fL:[46,88],kR:[53,69],fR:[54,88],eL:[44,34],wL:[42,48],eR:[56,34],wR:[58,48]},
+       {h:[50,10],n:[50,18],p:[50,48],kL:[40,67],fL:[32,86],kR:[60,67],fR:[68,86],eL:[38,10],wL:[34,0],eR:[62,10],wR:[66,0]}],
+ stretch:[{h:[50,12],n:[50,20],p:[50,50],kL:[52,69],fL:[50,88],kR:[49,69],fR:[47,88],eL:[50,6],wL:[50,-6],eR:[50,6],wR:[50,-6]},
+          {h:[64,46],n:[60,40],p:[44,52],kL:[50,70],fL:[50,88],kR:[48,70],fR:[48,88],eL:[66,58],wL:[60,76],eR:[64,58],wR:[58,76]}]
+};
+const NS="http://www.w3.org/2000/svg";
+function mk(svg){
+  svg.setAttribute("viewBox","-5 -10 110 104");
+  const g=document.createElementNS(NS,"g");
+  g.setAttribute("fill","none");g.setAttribute("stroke-linecap","round");g.setAttribute("stroke-linejoin","round");
+  const floor=document.createElementNS(NS,"line");floor.setAttribute("x1",0);floor.setAttribute("x2",100);floor.setAttribute("y1",90);floor.setAttribute("y2",90);floor.setAttribute("stroke","#2a303b");floor.setAttribute("stroke-width",1.5);
+  g.appendChild(floor);
+  const mkp=(c,w,o)=>{const e=document.createElementNS(NS,"polyline");e.setAttribute("stroke",c);e.setAttribute("stroke-width",w);e.setAttribute("opacity",o);g.appendChild(e);return e};
+  const far={leg:mkp("#8a93a2",5,.55),arm:mkp("#8a93a2",4.2,.55)};
+  const body=mkp("#e8ebf0",5.5,1);
+  const near={leg:mkp("#ff7a50",5.5,1),arm:mkp("#e8ebf0",4.6,1)};
+  const head=document.createElementNS(NS,"circle");head.setAttribute("r",6.2);head.setAttribute("fill","#e8ebf0");g.appendChild(head);
+  svg.appendChild(g);
+  return {far,body,near,head};
+}
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+function pose(A,B,t){const o={};for(const k in A)o[k]=lerp(A[k],B[k],t);return o}
+const pts=(...a)=>a.map(p=>p.join(",")).join(" ");
+function draw(f,q){
+  f.far.leg.setAttribute("points",pts(q.p,q.kR,q.fR));
+  f.far.arm.setAttribute("points",pts(q.n,q.eR,q.wR));
+  f.body.setAttribute("points",pts(q.n,q.p));
+  f.near.leg.setAttribute("points",pts(q.p,q.kL,q.fL));
+  f.near.arm.setAttribute("points",pts(q.n,q.eL,q.wL));
+  f.head.setAttribute("cx",q.h[0]);f.head.setAttribute("cy",q.h[1]);
+}
+const live=[];
+document.querySelectorAll("svg[data-fig]").forEach((s,i)=>{
+  const [A,B]=P[s.dataset.fig];const f=mk(s);
+  if(s.dataset.static!==undefined){draw(f,pose(A,B,parseFloat(s.dataset.static)));}
+  else live.push({f,A,B,off:i*0.37});
+});
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function tick(ms){
+  for(const L of live){
+    let ph=((ms/1000/2.4)+L.off)%1;           // 2,4 s për një përsëritje
+    let t=ph<.5?ph*2:2-ph*2;                    // poshtë e lart
+    draw(L.f,pose(L.A,L.B,ease(t)));
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

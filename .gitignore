@@ -1,0 +1,16 @@
+# Si te Muzika: dokumentet personale të projektit NUK ngjiten te GitHub-i, rrinë vetëm te kompjuteri.
+# VENDIMET.md dhe ANALIZA.md flasin për shëndetin e AB-së (tendiniti, mpirja).
+/CLAUDE.md
+/VENDIMET.md
+/ANALIZA.md
+
+# Çfarë ndërtohet, nuk ruhet
+node_modules/
+kompjuteri/dist/
+kompjuteri/release/
+.ndertimi-ios/
+iphone/.env
+iphone/build/
+iphone/Payload/
+*.ipa
+xcodebuild.log

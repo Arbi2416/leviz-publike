@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Lëviz — mokapi 2</title>
+<style>
+:root{
+  --bg:#0a0c10; --app:#101318; --p1:#171b22; --p2:#1e232c; --line:#2a303b;
+  --tx:#e8ebf0; --mu:#8a93a2; --mu2:#626b7a;
+  --ac:#ff7a50; --acs:rgba(255,122,80,.14);
+  --ng:#5aa9ff; --pu:#ff7a50; --ps:#3fcf8e; --sh:#b68cff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 "Segoe UI",system-ui,sans-serif;padding:28px 32px 80px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 26px}
+.lbl{font-size:13px;color:var(--mu);margin:34px 0 10px;letter-spacing:.3px}
+.lbl b{color:var(--ac);font-size:15px;margin-right:6px}
+/* ---- dritarja e PC-së ---- */
+.win{width:1280px;height:760px;background:var(--app);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tb{height:34px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--line);color:var(--mu);font-size:12px;gap:8px;flex:none}
+.tb .sp{flex:1}
+.body{flex:1;display:flex;min-height:0}
+.side{width:200px;border-right:1px solid var(--line);padding:16px 10px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;padding:0 8px 18px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--ac);display:grid;place-items:center;font-style:normal;color:#1a0d07;font-size:15px}
+.nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:var(--mu);text-decoration:none;margin-bottom:2px}
+.nav a.on{background:var(--acs);color:var(--tx)}
+.nav a span{width:18px;text-align:center}
+.main{flex:1;padding:20px 24px;min-width:0;display:flex;gap:20px}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:16px}
+.h2{font-size:17px;font-weight:600;margin:0 0 12px}
+.h3{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mu);font-size:13px;background:var(--p2)}
+.chip.on{border-color:var(--ac);color:var(--tx);background:var(--acs)}
+.focus{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fc{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-size:12.5px;color:var(--mu)}
+.fc svg{width:36px;height:36px;display:block;margin:0 auto 1px}
+.fc.on{border-color:var(--ac);background:var(--acs);color:var(--tx)}
+.seg{display:flex;background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg div{flex:1;text-align:center;padding:7px 0;border-radius:7px;color:var(--mu);font-size:13px}
+.seg div.on{background:var(--ac);color:#1a0d07;font-weight:600}
+.lvl-note{font-size:12px;color:var(--mu);margin-top:6px}
+.slider{position:relative;height:30px;margin-top:4px}
+.slider .tr{position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:var(--line)}
+.slider .fl{position:absolute;left:0;top:13px;height:4px;border-radius:2px;background:var(--ac)}
+.slider .kn{position:absolute;top:6px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ac);margin-left:-9px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mu2)}
+.big{font-size:30px;font-weight:700}
+.big small{font-size:14px;color:var(--mu);font-weight:400}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.tg:last-child{border:0}
+.sw{width:34px;height:20px;border-radius:10px;background:var(--line);position:relative}
+.sw::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#aab;top:3px;left:3px}
+.sw.on{background:var(--ac)} .sw.on::after{left:17px;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--tx);font-size:14px}
+.btn.pr{background:var(--ac);border-color:var(--ac);color:#1a0d07;font-weight:600}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.btn.gh{background:transparent}
+.tl{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0 4px}
+.tl div{height:100%}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--mu)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grp{margin-top:12px}
+.grp-h{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mu);margin-bottom:6px}
+.grp-h .dot{width:8px;height:8px;border-radius:50%}
+.grp-h .sp{flex:1}
+.row{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;background:var(--p2);margin-bottom:4px;font-size:13.5px}
+.row svg{width:34px;height:34px;flex:none;background:#12161c;border-radius:6px}
+.row .nm{flex:1;min-width:0}
+.row .nm small{display:block;color:var(--mu);font-size:11.5px}
+.row .q{color:var(--tx);font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.row .ic{color:var(--mu);font-size:13px;padding:2px 6px;border:1px solid var(--line);border-radius:6px}
+.hint{font-size:12.5px;color:#ffc9b5;background:rgba(255,122,80,.08);border:1px dashed rgba(255,122,80,.4);border-radius:8px;padding:7px 10px;margin-top:10px}
+.mono{font-variant-numeric:tabular-nums}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--p1);border:1px solid var(--line);color:var(--mu)}
+/* ---- lojtari ---- */
+.segbar{display:flex;gap:3px;height:6px;margin-bottom:18px}
+.segbar div{flex:1;border-radius:3px;background:var(--line)}
+.ring{position:relative;width:250px;height:250px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .t b{font-size:64px;font-weight:700;line-height:1}
+.ring .t span{display:block;color:var(--mu);font-size:13px;margin-top:4px}
+.ctl{display:flex;gap:12px;align-items:center;justify-content:center}
+.cb{width:52px;height:52px;border-radius:50%;background:var(--p2);border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.cb.pl{width:70px;height:70px;background:var(--ac);border-color:var(--ac);color:#1a0d07;font-size:24px}
+/* ---- iPhone ---- */
+.phones{display:flex;gap:28px;flex-wrap:wrap}
+.ph{width:390px;height:844px;border-radius:52px;border:10px solid #22262e;background:var(--app);position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);flex:none}
+.ph .st{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-size:14px;font-weight:600}
+.ph .isl{position:absolute;top:10px;left:50%;margin-left:-62px;width:124px;height:34px;border-radius:20px;background:#000}
+.ph .pc{padding:8px 18px;height:calc(100% - 50px - 82px);overflow:hidden}
+.ph .tab{position:absolute;bottom:0;left:0;right:0;height:82px;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:9px;background:rgba(16,19,24,.96)}
+.ph .tab div{text-align:center;font-size:10.5px;color:var(--mu)}
+.ph .tab div b{display:block;font-size:20px;font-weight:400;margin-bottom:1px}
+.ph .tab div.on{color:var(--ac)}
+.pt{font-size:30px;font-weight:700;margin:4px 0 12px}
+.ph .focus{grid-template-columns:repeat(4,1fr);gap:6px}
+.ph .fc{font-size:11px;padding:6px 2px}
+.ph .fc svg{width:36px;height:36px}
+.cap{font-size:11px;color:var(--mu2);margin-top:8px;max-width:390px}
+.vthumb{border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(135deg,#243042,#151a22)}
+.vthumb .du{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.65);font-size:11px;padding:1px 6px;border-radius:5px}
+.vthumb .pl{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:rgba(255,255,255,.75)}
+.vthumb svg{position:absolute;inset:0;margin:auto;width:70%;height:70%;opacity:.55}
+.inp{background:var(--app);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:13px;color:var(--tx);display:inline-block;min-width:54px;text-align:center}
+.inp.hi{border-color:var(--ps);color:var(--ps)}
+.restline{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ps);padding:2px 0 6px 44px}
+.restline::before{content:"";width:2px;height:16px;background:var(--ps);opacity:.5;border-radius:1px}
+.note{max-width:1280px;color:var(--mu);font-size:12.5px;margin-top:8px}
+.note b{color:var(--tx)}
+
+.pn{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:var(--p2);font-size:13px;color:var(--mu)}
+.pn.g.on{background:#3fcf8e;color:#06210f;border-color:#3fcf8e;font-weight:700}
+.pn.y.on{background:#ffd166;color:#2a1f00;border-color:#ffd166;font-weight:700}
+.pn.r.on{background:#ff6b6b;color:#2a0505;border-color:#ff6b6b;font-weight:700}
+.pn.g{border-color:rgba(63,207,142,.4)} .pn.y{border-color:rgba(255,209,102,.4)} .pn.r{border-color:rgba(255,107,107,.4)}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.ii{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ac);color:var(--ac);display:grid;place-items:center;font:italic 700 13px Georgia,serif;flex:none}
+.ih{font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin:12px 0 4px}
+.il{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}
+.il li{margin-bottom:3px}
+.ip{font-size:13.5px;line-height:1.5}
+.mu{color:var(--mu);font-size:12px}
+.ishp{font-size:12.5px;color:#cfe3ff;background:rgba(90,169,255,.09);border:1px solid rgba(90,169,255,.35);border-radius:8px;padding:8px 10px;margin-top:12px;line-height:1.45}
+.ph-step{flex:1;background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:10px 14px;position:relative}
+.ph-step b{display:block;font-size:14px} .ph-step span{font-size:12px;color:var(--mu);line-height:1.35;display:block;margin-top:2px}
+.ph-step i{position:absolute;right:12px;top:10px;font-style:normal;font-size:11.5px;color:var(--mu)}
+.ph-step.done{border-color:rgba(63,207,142,.5)} .ph-step.done i{color:#3fcf8e}
+.ph-step.on{border-color:var(--ac);background:var(--acs)} .ph-step.on i{color:var(--ac)}
+.rule{display:flex;align-items:center;gap:10px;font-size:13px;padding:5px 0}
+.rule .pn{min-width:44px;height:26px}
+.crit{font-size:13px;padding:4px 0;color:var(--mu)} .crit.ok{color:#3fcf8e}
+.kpi{flex:1;background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:26px} .kpi b small{font-size:13px;color:var(--mu);font-weight:400} .kpi span{font-size:12px;color:var(--mu)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .hd{font-size:11px;color:var(--mu2);text-align:center;padding-bottom:2px}
+.cal .d{height:62px;border-radius:9px;background:var(--p2);position:relative;padding:5px 7px;font-size:12px;color:var(--mu)}
+.cal.sm .d{height:42px;padding:3px 5px;font-size:11px;border-radius:7px}
+.cal .d.x{background:transparent}
+.cal .d b{position:absolute;left:7px;bottom:5px;font-size:12px;color:var(--tx);font-weight:600}
+.cal.sm .d b{font-size:10px;left:5px;bottom:3px}
+.cal .d.sot{outline:2px solid #fff}
+.cal .d .s{position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:#5aa9ff}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:6px}
+.bars div{flex:1;background:var(--ac);border-radius:4px 4px 0 0;position:relative}
+.bars div span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--mu2)}
+.bars div em{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:10px;color:var(--mu);font-style:normal}
+.dd{width:54px;font-size:12px;color:var(--mu);flex:none}
+</style>
+</head>
+<body>
+<h1>Lëviz — mokapi 2</h1>
+<p class="sub">Të dhënat janë shembuj (si do dukej pas ~4 javësh). Shtesat e AB-së, 19 dhjetor: butoni «i» (forma e saktë e ushtrimit), historia (ditët dhe minutat), programi «Shpatulla e djathtë», pajisja e re (llastiqe + litar) dhe «Pallat».</p>
+
+<!-- ================= F ================= -->
+<div class="lbl"><b>F</b>PC · butoni «i» gjatë stërvitjes → paneli me formën e saktë (hapet edhe nga çdo listë)</div>
+<div class="win">
+  <div class="tb">Lëviz — Shpatulla e djathtë · Faza 2<span class="sp"></span>—&nbsp;&nbsp;☐&nbsp;&nbsp;✕</div>
+  <div class="body">
+    <div style="flex:1;padding:22px 30px;display:flex;flex-direction:column;min-width:0">
+      <div class="segbar"><div style="background:var(--ng)"></div><div style="background:var(--pu)"></div><div style="background:var(--pu)"></div><div style="background:linear-gradient(90deg,var(--pu) 50%,var(--line) 50%)"></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div style="display:flex;gap:26px;flex:1;min-height:0">
+        <div class="card" style="width:330px;display:grid;place-items:center;padding:0"><svg data-fig="erband" style="width:300px;height:300px"></svg></div>
+        <div style="flex:1;display:flex;flex-direction:column">
+          <div style="color:var(--pu);font-weight:600;letter-spacing:1px;font-size:13px">SERIA 2 / 3 · USHTRIMI 3 / 6</div>
+          <div style="display:flex;align-items:center;gap:12px;margin:6px 0 2px">
+            <div style="font-size:32px;font-weight:700">Rrotullim i jashtëm me llastik</div>
+            <span style="width:34px;height:34px;border-radius:50%;border:2px solid var(--ac);color:var(--ac);display:grid;place-items:center;font:italic 700 18px Georgia,serif;background:var(--acs)">i</span>
+          </div>
+          <div style="color:var(--mu);font-size:15px">Krahu i djathtë · llastiku i lehtë · 12 përsëritje · tempo 2–1–3</div>
+          <div style="display:flex;align-items:center;gap:30px;margin:20px 0">
+            <div class="ring" style="width:190px;height:190px">
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#2a303b" stroke-width="6"/><circle cx="50" cy="50" r="45" fill="none" stroke="#ff7a50" stroke-width="6" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="118"/></svg>
+              <div class="t"><div><b style="font-size:54px">7</b><span>nga 12</span></div></div>
+            </div>
+            <div style="font-size:14px;color:var(--mu);line-height:1.8">
+              <div style="color:var(--tx);font-weight:600">Dhimbja tani?</div>
+              <div style="display:flex;gap:4px;margin-top:4px">
+                <span class="pn g">0</span><span class="pn g">1</span><span class="pn g on">2</span><span class="pn g">3</span><span class="pn y">4</span><span class="pn y">5</span><span class="pn r">6+</span>
+              </div>
+              <div style="font-size:12px;margin-top:4px">deri 3 = vazhdo · 4–5 = llastik më i lehtë · 6+ = ndalo ushtrimin</div>
+            </div>
+          </div>
+          <div class="ctl" style="justify-content:flex-start"><div class="cb">⏮</div><div class="cb pl">❚❚</div><div class="cb">⏭</div><span style="margin-left:16px" class="btn">✓ Seria mbaroi</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- paneli i informacionit -->
+    <div style="width:420px;border-left:1px solid var(--line);background:var(--p1);padding:18px 20px;overflow:hidden;flex:none">
+      <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;color:var(--mu);letter-spacing:.6px">FORMA E SAKTË</span><span style="color:var(--mu)">✕</span></div>
+      <div style="font-size:19px;font-weight:700;margin:4px 0 10px">Rrotullim i jashtëm me llastik</div>
+      <div class="chips" style="gap:6px;margin-bottom:10px"><span class="tag">manshetat rrotulluese (infraspinatus, teres minor)</span><span class="tag">deltoidi i pasmë</span></div>
+      <div class="ih">Pozicioni</div>
+      <ol class="il">
+        <li>Lidhe llastikun te dera, <b>në lartësinë e bërrylit</b>, nga ana e majtë jote.</li>
+        <li>Rri drejt, anash derës. Bërryli i djathtë ngjitur me trupin, i përkulur 90°. Mes bërrylit dhe brinjëve mbaj një peshqir të palosur.</li>
+        <li>Shpatullat poshtë e pak mbrapa, jo te veshët.</li>
+      </ol>
+      <div class="ih">Lëvizja</div>
+      <ol class="il">
+        <li>Rrotulloje parakrahun <b>jashtë</b>, si një derë që hapet. Bërryli s'lëviz nga peshqiri. <span class="mu">2 s</span></li>
+        <li>Mbaje te fundi, aty ku s'dhemb. <span class="mu">1 s</span></li>
+        <li>Ktheje <b>ngadalë</b>, duke i rezistuar llastikut. <span class="mu">3 s</span></li>
+      </ol>
+      <div class="ih">Frymëmarrja</div>
+      <div class="ip">Nxirre ajrin kur hapet krahu, merre kur kthehet.</div>
+      <div class="ih">Ku duhet ta ndjesh</div>
+      <div class="ip">Pas shpatullës, te tehu i shpatullës. <b>Jo</b> përpara shpatullës, as nën klavikulë.</div>
+      <div class="ih" style="color:#ff8f8f">Gabimet e shpeshta</div>
+      <ul class="il">
+        <li>Bërryli largohet nga trupi → lëvizja e bën shpatulla, jo manshetat.</li>
+        <li>Trupi rrotullohet bashkë me krahun.</li>
+        <li>Kyçi përkulet. Dora rri drejt, vazhdim i parakrahut.</li>
+      </ul>
+      <div class="ishp">⚠ <b>Shpatulla e djathtë:</b> mos e kalo pozicionin ku nis shtrëngimi përpara. Fundi i lëvizjes rritet vetë javë pas jave.</div>
+      <div style="display:flex;gap:8px;margin-top:10px"><span class="btn sm" style="flex:1">↓ Më lehtë: izometrik te muri</span><span class="btn sm" style="flex:1">↑ Më vështirë: krahu në 90°</span></div>
+    </div>
+  </div>
+</div>
+<p class="note">Teksti i çdo ushtrimi shkruhet nga ne, shqip. Ka të njëjtat seksione për të 120 ushtrimet: <b>pozicioni, lëvizja (me sekondat e tempos), frymëmarrja, ku ndjehet, gabimet, më lehtë/më vështirë</b>, dhe një shënim kur ushtrimi prek kufizimin e shpatullës. Te iPhone-i del si fletë nga poshtë (J1).</p>
+
+<!-- ================= G ================= -->
+<div class="lbl"><b>G</b>PC · «Shpatulla e djathtë»: program i veçantë me 4 faza, që ecën sipas dhimbjes</div>
+<div class="win">
+  <div class="tb">Lëviz<span class="sp"></span>—&nbsp;&nbsp;☐&nbsp;&nbsp;✕</div>
+  <div class="body">
+    <div class="side">
+      <div class="logo"><i>↗</i>Lëviz</div>
+      <div class="nav">
+        <a><span>◉</span>Sot</a><a class="on"><span>✚</span>Shpatulla e djathtë</a><a><span>▦</span>Programet e gatshme</a><a><span>✎</span>Programet e mia</a><a><span>▶</span>Videot e mia</a><a><span>⌁</span>Historia</a><a><span>⇄</span>iPhone-i</a><a><span>⚙</span>Cilësimet</a>
+      </div>
+    </div>
+    <div class="main" style="flex-direction:column;gap:14px">
+      <div style="display:flex;gap:10px">
+        <div class="ph-step done"><b>1 · Qetësim</b><span>izometrikë, lëvizshmëri<br>javët 1–2</span><i>✓ 9 dhj</i></div>
+        <div class="ph-step on"><b>2 · Forcim i lehtë</b><span>llastiku i lehtë<br>javët 3–5</span><i>java 2 nga 3</i></div>
+        <div class="ph-step"><b>3 · Forcim</b><span>llastiku i rëndë, 90°<br>javët 6–9</span><i>kriteret ↓</i></div>
+        <div class="ph-step"><b>4 · Kthim</b><span>mbi kokë, shtytje<br>javët 10+</span><i></i></div>
+      </div>
+      <div style="display:flex;gap:16px;flex:1;min-height:0">
+        <div class="card" style="flex:1;display:flex;flex-direction:column;min-width:0">
+          <div style="display:flex;align-items:center;gap:10px"><div class="h2" style="margin:0">Seanca e sotme · Faza 2</div><span class="tag">≈ 18 min · çdo ditë të dytë</span><span style="flex:1"></span><span class="btn sm">Ndrysho</span></div>
+          <div class="grp-h" style="margin-top:12px"><span class="dot" style="background:var(--ng)"></span>NGROHJA · 3 min<span class="sp"></span></div>
+          <div class="row"><svg data-fig="stretch" data-static="0"></svg><div class="nm">Mjekra brenda + rrathë shpatullash<small>lirimi i qafës dhe i shpatullave</small></div><span class="q">1:30</span><span class="ii">i</span></div>
+          <div class="row"><svg data-fig="stretch" data-static="0.3"></svg><div class="nm">Shtrirja e kraharorit mbi karrige<small>kurrizi i sipërm, pa e prekur shpatullën</small></div><span class="q">1:30</span><span class="ii">i</span></div>
+          <div class="grp-h" style="margin-top:10px"><span class="dot" style="background:var(--pu)"></span>FORCIMI · 3 seri · pushim 60 s · të dy krahët, i djathti i pari<span class="sp"></span></div>
+          <div class="row"><svg data-fig="row"></svg><div class="nm">Tërheqje me llastik (row)<small>tehu i shpatullës mbrapa e poshtë · llastiku i rëndë</small></div><span class="q">12</span><span class="ii">i</span></div>
+          <div class="row"><svg data-fig="erband"></svg><div class="nm">Rrotullim i jashtëm me llastik<small>bërryli te trupi · llastiku i lehtë</small></div><span class="q">12</span><span class="ii">i</span></div>
+          <div class="row"><svg data-fig="erband" data-static="0.2"></svg><div class="nm">Rrotullim i brendshëm me llastik<small>bërryli te trupi · llastiku i lehtë</small></div><span class="q">12</span><span class="ii">i</span></div>
+          <div class="row"><svg data-fig="pushup" data-static="0"></svg><div class="nm">Shtytje plus në mur<small>serratus · vetëm tehu i shpatullës lëviz</small></div><span class="q">10</span><span class="ii">i</span></div>
+          <div class="row"><svg data-fig="row" data-static="1"></svg><div class="nm">Hapje e llastikut, krahët poshtë<small>trapezi i mesëm · llastiku i lehtë</small></div><span class="q">15</span><span class="ii">i</span></div>
+          <div class="grp-h" style="margin-top:10px"><span class="dot" style="background:var(--sh)"></span>FUNDI · 3 min<span class="sp"></span></div>
+          <div class="row"><svg data-fig="stretch" data-static="0.15"></svg><div class="nm">Shtrirja e gjoksit te dera, krahu poshtë 90°<small>për muskujt nën klavikulë · e butë, 3 × 30 s</small></div><span class="q">1:30</span><span class="ii">i</span></div>
+          <span class="btn pr" style="margin-top:auto">▶ Fillo · do të pyes për dhimbjen para dhe pas</span>
+        </div>
+        <div style="width:380px;display:flex;flex-direction:column;gap:14px;flex:none">
+          <div class="card">
+            <div class="h2" style="font-size:15px">Dhimbja · 4 javët e fundit</div>
+            <svg viewBox="0 0 340 120" style="width:100%;height:120px">
+              <rect x="0" y="0" width="340" height="36" fill="rgba(255,107,107,.06)"/><rect x="0" y="36" width="340" height="24" fill="rgba(255,209,102,.06)"/>
+              <line x1="0" y1="60" x2="340" y2="60" stroke="#3fcf8e" stroke-dasharray="3 3" opacity=".5"/>
+              <text x="336" y="56" fill="#3fcf8e" font-size="9" text-anchor="end">kufiri 3</text>
+              <polyline fill="none" stroke="#ff7a50" stroke-width="2.5" points="10,36 40,42 70,36 100,48 130,54 160,48 190,60 220,66 250,60 280,72 310,72 330,78"/>
+              <polyline fill="none" stroke="#8a93a2" stroke-width="1.5" stroke-dasharray="4 3" points="10,48 40,48 70,54 100,54 130,60 160,66 190,66 220,72 250,72 280,78 310,84 330,84"/>
+              <text x="10" y="112" fill="#626b7a" font-size="10">22 nën</text><text x="300" y="112" fill="#626b7a" font-size="10">sot</text>
+            </svg>
+            <div class="legend"><span><i style="background:#ff7a50"></i>gjatë seancës (më e larta)</span><span><i style="background:#8a93a2"></i>mëngjesin pas</span></div>
+          </div>
+          <div class="card">
+            <div class="h2" style="font-size:15px">Rregulli i dhimbjes</div>
+            <div class="rule"><span class="pn g on">0–3</span>Në rregull. Vazhdo.</div>
+            <div class="rule"><span class="pn y on">4–5</span>Ule: llastik më i lehtë ose më pak lëvizje.</div>
+            <div class="rule"><span class="pn r on">6+</span>Ndalo ushtrimin. Seanca tjetër shkon një hap mbrapa.</div>
+            <div class="rule" style="color:var(--mu)">Mëngjesin pas: po s'është kthyer si më parë, seanca e radhës lehtësohet vetë.</div>
+          </div>
+          <div class="card" style="flex:1">
+            <div class="h2" style="font-size:15px">Për Fazën 3 duhen</div>
+            <div class="crit ok">✓ 2 javë në Fazën 2</div>
+            <div class="crit ok">✓ 4 seanca rresht me dhimbje ≤ 2</div>
+            <div class="crit">○ 3 × 15 rrotullime pa dhimbje me llastikun e lehtë</div>
+            <div class="crit">○ mëngjeset pa përkeqësim</div>
+            <div style="font-size:12px;color:var(--mu);margin-top:8px">Kur plotësohen, Lëviz <b style="color:var(--tx)">pyet</b>. Kalimi në fazën tjetër nuk bëhet kurrë vetë.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note"><b>Kur shpatulla është aktive</b>, edhe programet e tjera (Sot, Mix, Krahët…) nuk zgjedhin ushtrimet që e rëndojnë. Deri në Fazën 4 hiqen: lëvizjet mbi kokë (pike), dips, burpee, shtytjet e thella, shtrirjet e krahut prapa. Ato kthehen një nga një në Fazën 4.</p>
+
+<!-- ================= H ================= -->
+<div class="lbl"><b>H</b>PC · «Historia»: ditët e stërvitjes dhe minutat</div>
+<div class="win">
+  <div class="tb">Lëviz<span class="sp"></span>—&nbsp;&nbsp;☐&nbsp;&nbsp;✕</div>
+  <div class="body">
+    <div class="side">
+      <div class="logo"><i>↗</i>Lëviz</div>
+      <div class="nav">
+        <a><span>◉</span>Sot</a><a><span>✚</span>Shpatulla e djathtë</a><a><span>▦</span>Programet e gatshme</a><a><span>✎</span>Programet e mia</a><a><span>▶</span>Videot e mia</a><a class="on"><span>⌁</span>Historia</a><a><span>⇄</span>iPhone-i</a><a><span>⚙</span>Cilësimet</a>
+      </div>
+    </div>
+    <div class="main" style="flex-direction:column;gap:14px">
+      <div style="display:flex;gap:12px">
+        <div class="kpi"><b>4</b><span>seanca këtë javë</span></div>
+        <div class="kpi"><b>90 <small>min</small></b><span>këtë javë</span></div>
+        <div class="kpi"><b>12</b><span>seanca në dhjetor</span></div>
+        <div class="kpi"><b>5:05 <small>orë</small></b><span>në dhjetor</span></div>
+        <div class="kpi"><b>3 <small>javë</small></b><span>rresht me ≥ 3 seanca</span></div>
+      </div>
+      <div style="display:flex;gap:16px;flex:1;min-height:0">
+        <div class="card" style="width:470px;flex:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span style="color:var(--mu)">‹</span><div class="h2" style="margin:0">Dhjetor 2026</div><span style="color:var(--mu)">›</span></div>
+          <div class="cal" id="cal"></div>
+          <div class="legend" style="margin-top:10px"><span><i style="background:rgba(255,122,80,.25)"></i>≤ 20 min</span><span><i style="background:rgba(255,122,80,.55)"></i>20–40</span><span><i style="background:#ff7a50"></i>40+</span><span><i style="background:#5aa9ff;border-radius:50%"></i>shpatulla</span></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-width:0">
+          <div class="card">
+            <div class="h2" style="font-size:15px">Minutat për javë · 12 javët e fundit</div>
+            <div class="bars" id="bars"></div>
+          </div>
+          <div class="card" style="flex:1;overflow:hidden">
+            <div class="h2" style="font-size:15px">Seancat</div>
+            <div class="row"><span class="dd">Sht 19</span><div class="nm">Shpatulla e djathtë · Faza 2<small>dhimbja 2 → 2 · e lehtë</small></div><span class="q">18 min</span></div>
+            <div class="row"><span class="dd">Enj 17</span><div class="nm">Këmbët · Mesatare · pallat<small>«Siç duhej» · 20 ushtrime</small></div><span class="q">25 min</span></div>
+            <div class="row"><span class="dd">Mër 16</span><div class="nm">Shpatulla e djathtë · Faza 2<small>dhimbja 3 → 2</small></div><span class="q">17 min</span></div>
+            <div class="row"><span class="dd">Hën 14</span><div class="nm">Mix · E lehtë + litari 5 min<small>«Shumë e lehtë» → herën tjetër më e vështirë</small></div><span class="q">30 min</span></div>
+            <div class="row"><span class="dd">Sht 12</span><div class="nm">Mëngjesi im (i imi)<small>3 rrathë · 1 ushtrim i kapërcyer</small></div><span class="q">40 min</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">Minutat = koha e vërtetë nga «Fillo» te fundi. <b>Pauzat nuk numërohen.</b> Një seancë e ndërprerë ruhet si «e pambaruar», me minutat që u bënë. Historia nuk fshihet kurrë nga sinkronizimi.</p>
+
+<!-- ================= I ================= -->
+<div class="lbl"><b>I</b>PC · «Sot» me pajisjen e re dhe «Pallat»: kur zgjidhet, nuk del asnjë kërcim, as me litar</div>
+<div style="display:flex;gap:20px;align-items:flex-start">
+  <div class="card" style="width:430px">
+    <div class="h3" style="margin-top:0">Kufijtë</div>
+    <div class="tg"><span>Pallat <span style="color:var(--mu);font-size:12px">— pa kërcime, pa litar</span></span><div class="sw on"></div></div>
+    <div class="tg"><span>Shpatulla e djathtë <span style="color:var(--mu);font-size:12px">— Faza 2</span></span><div class="sw on"></div></div>
+    <div class="h3">Pajisja ime</div>
+    <div class="chips"><span class="chip on">Llastiku i lehtë (mjekësor)</span><span class="chip on">Llastiku i rëndë (~26 kg)</span><span class="chip on">Litari</span><span class="chip on">Karrige</span><span class="chip on">Mur / derë</span><span class="chip">+ Shto</span></div>
+    <div class="hint" style="margin-top:14px">«Pallat» hoqi 9 ushtrime (kërcimet me litar, squat me kërcim, burpee…). «Shpatulla» hoqi 6 (pike, dips, shtytje e thellë…). Kardioja merr në vend të tyre: <b>litari me hapa</b> (lëvizja e litarit me duar, me marshim, pa kërcim), boks në vend, «skater» pa kërcim.</div>
+  </div>
+  <div class="card" style="width:520px">
+    <div class="h2" style="font-size:15px">Çfarë sjell pajisja e re</div>
+    <div class="row"><svg data-fig="row"></svg><div class="nm">Tërheqje me llastik në derë<small>shpina pa shufër · llastiku i rëndë</small></div><span class="tag">llastik</span></div>
+    <div class="row"><svg data-fig="row" data-static="1"></svg><div class="nm">«Face pull» me llastik<small>shpatullat e pasme · Faza 3</small></div><span class="tag">llastik</span></div>
+    <div class="row"><svg data-fig="squat" data-static="0.4"></svg><div class="nm">Squat me llastik nën këmbë<small>këmbët · niveli 3+</small></div><span class="tag">llastik</span></div>
+    <div class="row"><svg data-fig="jack"></svg><div class="nm">Kërcim me litar: bazë · vrapim · dyfish<small>kardio · 3 shkallë · <span style="color:#ff8f8f">jo me «Pallat»</span></small></div><span class="tag">litar</span></div>
+    <div class="row"><svg data-fig="lunge" data-static="0.2"></svg><div class="nm">Litari me hapa (pa kërcim)<small>kardio i lehtë · lejohet me «Pallat»</small></div><span class="tag">pa pajisje</span></div>
+  </div>
+</div>
+
+<!-- ================= J ================= -->
+<div class="lbl"><b>J</b>iPhone · «i» si fletë · shpatulla: dhimbja para seancës · historia · Sot</div>
+<div class="phones">
+  <!-- J1 i -->
+  <div><div class="ph"><div class="isl"></div><div class="st"><span>9:41</span><span>▮▮▮ ◔</span></div>
+    <div class="pc" style="height:calc(100% - 50px);padding:0;position:relative">
+      <div style="padding:8px 18px;opacity:.35">
+        <div style="display:grid;place-items:center;height:210px"><svg data-fig="erband" data-static="0.6" style="width:200px;height:200px"></svg></div>
+        <div style="text-align:center;font-size:24px;font-weight:700">Rrotullim i jashtëm</div>
+        <div style="text-align:center;font-size:64px;font-weight:700">7</div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:560px;background:var(--p1);border-radius:22px 22px 0 0;border-top:1px solid var(--line);padding:10px 18px">
+        <div style="width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px"></div>
+        <div style="display:flex;gap:10px;align-items:center"><svg data-fig="erband" style="width:70px;height:70px;background:#12161c;border-radius:10px"></svg><div><div style="font-size:18px;font-weight:700">Rrotullim i jashtëm me llastik</div><div style="font-size:12px;color:var(--mu)">manshetat rrotulluese · deltoidi i pasmë</div></div></div>
+        <div class="chips" style="gap:6px;margin:10px 0 2px"><span class="chip on" style="padding:5px 10px">Forma</span><span class="chip" style="padding:5px 10px">Gabimet</span><span class="chip" style="padding:5px 10px">Më lehtë / më vështirë</span></div>
+        <div class="ih">Pozicioni</div>
+        <ol class="il"><li>Llastiku te dera, në lartësinë e bërrylit.</li><li>Bërryli i djathtë te trupi, 90°, peshqir nën sqetull.</li><li>Shpatullat poshtë, jo te veshët.</li></ol>
+        <div class="ih">Lëvizja</div>
+        <ol class="il"><li>Hape parakrahun jashtë, si derë. <span class="mu">2 s</span></li><li>Mbaje aty ku s'dhemb. <span class="mu">1 s</span></li><li>Ktheje ngadalë. <span class="mu">3 s</span></li></ol>
+        <div class="ih">Ku ndjehet</div>
+        <div class="ip">Pas shpatullës. <b>Jo</b> përpara, as nën klavikulë.</div>
+        <div class="ishp" style="margin-top:10px">⚠ Mos e kalo pozicionin ku nis shtrëngimi.</div>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- J2 dhimbja para -->
+  <div><div class="ph"><div class="isl"></div><div class="st"><span>18:05</span><span>▮▮▮ ◔</span></div>
+    <div class="pc">
+      <div style="color:var(--ac);font-size:15px">‹ Shpatulla</div>
+      <div class="pt" style="font-size:24px">Para se të nisësh</div>
+      <div class="card" style="padding:14px">
+        <div style="font-weight:600;margin-bottom:8px">Sa të dhemb shpatulla tani?</div>
+        <div class="pgrid"><span class="pn g">0</span><span class="pn g">1</span><span class="pn g on">2</span><span class="pn g">3</span><span class="pn y">4</span><span class="pn y">5</span><span class="pn r">6</span><span class="pn r">7</span><span class="pn r">8</span><span class="pn r">9</span><span class="pn r">10</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:4px"><span>aspak</span><span>më e keqja</span></div>
+      </div>
+      <div class="card" style="padding:14px;margin-top:10px">
+        <div style="font-weight:600;margin-bottom:8px">Si ishte mëngjesi pas seancës së fundit?</div>
+        <div style="display:flex;gap:6px"><span class="btn sm" style="flex:1">Më mirë</span><span class="btn sm pr" style="flex:1">Njësoj</span><span class="btn sm" style="flex:1">Më keq</span></div>
+      </div>
+      <div class="card" style="padding:12px 14px;margin-top:10px;font-size:13px;color:var(--mu)">
+        <div style="color:var(--tx);font-weight:600;margin-bottom:4px">Sot: Faza 2 · 18 min</div>
+        Tërheqje · Rrotullim jashtë · Rrotullim brenda · Shtytje plus në mur · Hapje llastiku · Shtrirja te dera
+      </div>
+      <div class="ishp" style="margin-top:12px;font-size:12.5px">Ndalo dhe shko te mjeku po ke: mpirje ose të ftohtë në dorë, dobësi të papritur, dhimbje që të zgjon natën, ose dhimbje pas një rrëzimi.</div>
+      <span class="btn pr" style="width:100%;margin-top:14px;padding:14px">▶ Fillo</span>
+    </div>
+    <div class="tab"><div><b>◉</b>Sot</div><div class="on"><b>✚</b>Shpatulla</div><div><b>▦</b>Programet</div><div><b>⌁</b>Historia</div></div>
+  </div></div>
+
+  <!-- J3 Historia -->
+  <div><div class="ph"><div class="isl"></div><div class="st"><span>9:41</span><span>▮▮▮ ◔</span></div>
+    <div class="pc">
+      <div class="pt">Historia</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="kpi" style="padding:10px"><b style="font-size:22px">90 <small>min</small></b><span>këtë javë · 4 seanca</span></div>
+        <div class="kpi" style="padding:10px"><b style="font-size:22px">5:05 <small>orë</small></b><span>dhjetor · 12 seanca</span></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px"><span style="color:var(--mu)">‹</span><b>Dhjetor 2026</b><span style="color:var(--mu)">›</span></div>
+      <div class="cal sm" id="cal2"></div>
+      <div class="h3">Seancat</div>
+      <div class="row"><span class="dd">Sht 19</span><div class="nm">Shpatulla · F2<small>dhimbja 2 → 2</small></div><span class="q">18 min</span></div>
+      <div class="row"><span class="dd">Enj 17</span><div class="nm">Këmbët · 3 · pallat</div><span class="q">25 min</span></div>
+      <div class="row"><span class="dd">Mër 16</span><div class="nm">Shpatulla · F2</div><span class="q">17 min</span></div>
+    </div>
+    <div class="tab"><div><b>◉</b>Sot</div><div><b>✚</b>Shpatulla</div><div><b>▦</b>Programet</div><div class="on"><b>⌁</b>Historia</div></div>
+  </div></div>
+</div>
+
+<script>
+/* Figurat: poza nyjesh (0–100), interpolim i butë mes tyre. Kjo është edhe mënyra e propozuar për aplikacionin. */
+const S={h:[50,12],n:[50,20],p:[50,50],kL:[52,69],fL:[50,88],kR:[49,69],fR:[47,88],eL:[53,35],wL:[54,48],eR:[51,35],wR:[52,48]};
+const P={
+ squat:[S,{h:[61,33],n:[57,40],p:[36,62],kL:[56,66],fL:[50,88],kR:[54,67],fR:[48,88],eL:[70,43],wL:[84,42],eR:[69,45],wR:[83,44]}],
+ lunge:[{h:[48,12],n:[48,20],p:[48,50],kL:[50,69],fL:[48,88],kR:[47,69],fR:[45,88],eL:[50,35],wL:[50,48],eR:[47,35],wR:[47,48]},
+        {h:[48,24],n:[48,32],p:[47,61],kL:[64,65],fL:[64,88],kR:[42,82],fR:[26,87],eL:[50,46],wL:[51,59],eR:[46,46],wR:[45,59]}],
+ pushup:[{h:[80,50],n:[73,54],p:[42,70],kL:[26,78],fL:[10,86],kR:[28,78],fR:[12,86],eL:[73,71],wL:[73,88],eR:[71,71],wR:[71,88]},
+         {h:[80,74],n:[72,77],p:[42,81],kL:[26,83],fL:[10,86],kR:[28,83],fR:[12,86],eL:[60,79],wL:[73,88],eR:[58,79],wR:[71,88]}],
+ plank:[{h:[80,62],n:[73,66],p:[42,72],kL:[26,77],fL:[10,82],kR:[28,77],fR:[12,82],eL:[70,80],wL:[82,88],eR:[68,80],wR:[80,88]},
+        {h:[80,60],n:[73,64],p:[42,66],kL:[26,74],fL:[10,82],kR:[28,74],fR:[12,82],eL:[70,80],wL:[82,88],eR:[68,80],wR:[80,88]}],
+ bridge:[{h:[14,82],n:[22,84],p:[50,86],kL:[66,66],fL:[78,88],kR:[64,66],fR:[76,88],eL:[34,88],wL:[44,88],eR:[34,87],wR:[44,87]},
+         {h:[14,82],n:[22,82],p:[50,68],kL:[68,60],fL:[78,88],kR:[66,60],fR:[76,88],eL:[34,88],wL:[44,88],eR:[34,87],wR:[44,87]}],
+ jack:[{h:[50,12],n:[50,20],p:[50,50],kL:[47,69],fL:[46,88],kR:[53,69],fR:[54,88],eL:[44,34],wL:[42,48],eR:[56,34],wR:[58,48]},
+       {h:[50,10],n:[50,18],p:[50,48],kL:[40,67],fL:[32,86],kR:[60,67],fR:[68,86],eL:[38,10],wL:[34,0],eR:[62,10],wR:[66,0]}],
+ erband:[{h:[50,12],n:[50,20],p:[50,50],kL:[47,69],fL:[46,88],kR:[53,69],fR:[54,88],eL:[42,36],wL:[54,44],eR:[58,36],wR:[59,50],a:[98,44]},
+         {h:[50,12],n:[50,20],p:[50,50],kL:[47,69],fL:[46,88],kR:[53,69],fR:[54,88],eL:[42,36],wL:[25,40],eR:[58,36],wR:[59,50],a:[98,44]}],
+ row:[{h:[46,12],n:[46,20],p:[48,50],kL:[52,69],fL:[50,88],kR:[49,69],fR:[47,88],eL:[60,30],wL:[74,32],eR:[58,31],wR:[72,33],a:[98,34]},
+      {h:[46,12],n:[46,20],p:[48,50],kL:[52,69],fL:[50,88],kR:[49,69],fR:[47,88],eL:[33,33],wL:[47,33],eR:[32,34],wR:[46,34],a:[98,34]}],
+ stretch:[{h:[50,12],n:[50,20],p:[50,50],kL:[52,69],fL:[50,88],kR:[49,69],fR:[47,88],eL:[50,6],wL:[50,-6],eR:[50,6],wR:[50,-6]},
+          {h:[64,46],n:[60,40],p:[44,52],kL:[50,70],fL:[50,88],kR:[48,70],fR:[48,88],eL:[66,58],wL:[60,76],eR:[64,58],wR:[58,76]}]
+};
+const NS="http://www.w3.org/2000/svg";
+function mk(svg){
+  svg.setAttribute("viewBox","-5 -10 110 104");
+  const g=document.createElementNS(NS,"g");
+  g.setAttribute("fill","none");g.setAttribute("stroke-linecap","round");g.setAttribute("stroke-linejoin","round");
+  const floor=document.createElementNS(NS,"line");floor.setAttribute("x1",0);floor.setAttribute("x2",100);floor.setAttribute("y1",90);floor.setAttribute("y2",90);floor.setAttribute("stroke","#2a303b");floor.setAttribute("stroke-width",1.5);
+  g.appendChild(floor);
+  const mkp=(c,w,o)=>{const e=document.createElementNS(NS,"polyline");e.setAttribute("stroke",c);e.setAttribute("stroke-width",w);e.setAttribute("opacity",o);g.appendChild(e);return e};
+  const far={leg:mkp("#8a93a2",5,.55),arm:mkp("#8a93a2",4.2,.55)};
+  const body=mkp("#e8ebf0",5.5,1);
+  const near={leg:mkp("#ff7a50",5.5,1),arm:mkp("#e8ebf0",4.6,1)};
+  const band=mkp("#ffd166",2,.9);band.setAttribute("stroke-dasharray","1 2.2");
+  const head=document.createElementNS(NS,"circle");head.setAttribute("r",6.2);head.setAttribute("fill","#e8ebf0");g.appendChild(head);
+  svg.appendChild(g);
+  return {far,body,near,head,band};
+}
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+function pose(A,B,t){const o={};for(const k in A)o[k]=lerp(A[k],B[k],t);return o}
+const pts=(...a)=>a.map(p=>p.join(",")).join(" ");
+function draw(f,q){
+  f.far.leg.setAttribute("points",pts(q.p,q.kR,q.fR));
+  f.far.arm.setAttribute("points",pts(q.n,q.eR,q.wR));
+  f.body.setAttribute("points",pts(q.n,q.p));
+  f.near.leg.setAttribute("points",pts(q.p,q.kL,q.fL));
+  f.near.arm.setAttribute("points",pts(q.n,q.eL,q.wL));
+  f.band.setAttribute("points",q.a?pts(q.wL,q.a):"");
+  f.head.setAttribute("cx",q.h[0]);f.head.setAttribute("cy",q.h[1]);
+}
+const live=[];
+document.querySelectorAll("svg[data-fig]").forEach((s,i)=>{
+  const [A,B]=P[s.dataset.fig];const f=mk(s);
+  if(s.dataset.static!==undefined){draw(f,pose(A,B,parseFloat(s.dataset.static)));}
+  else live.push({f,A,B,off:i*0.37});
+});
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function tick(ms){
+  for(const L of live){
+    let ph=((ms/1000/2.4)+L.off)%1;           // 2,4 s për një përsëritje
+    let t=ph<.5?ph*2:2-ph*2;                    // poshtë e lart
+    draw(L.f,pose(L.A,L.B,ease(t)));
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* Kalendari i dhjetorit 2026: 1 dhjetori = e martë. [minutat, shpatulla?] */
+const DH={1:[30],3:[15,1],5:[45],7:[15,1],8:[30],9:[15,1],10:[25],12:[40],14:[30],16:[17,1],17:[25],19:[18,1]};
+function kalendar(el,me){
+  let h=["Hë","Ma","Më","En","Pr","Sh","Di"].map(d=>`<div class="hd">${d}</div>`).join("")+`<div class="d x"></div>`;
+  for(let d=1;d<=31;d++){const v=DH[d];let bg="";
+    if(v){const m=v[0];bg=m<=20?"rgba(255,122,80,.25)":m<40?"rgba(255,122,80,.55)":"#ff7a50";}
+    h+=`<div class="d${d==19?" sot":""}" style="${bg?"background:"+bg+";color:"+(v&&v[0]>=40?"#1a0d07":"var(--tx)"):""}">${d}${v&&v[1]?'<span class="s"></span>':""}${v&&me?`<b>${v[0]}′</b>`:""}</div>`;}
+  el.innerHTML=h;
+}
+kalendar(document.getElementById("cal"),1);kalendar(document.getElementById("cal2"),0);
+const JAVET=[60,75,40,90,110,85,20,95,120,90,125,90],EM=["28 sht","5 tet","12","19","26","2 nën","9","16","23","30","7 dhj","14"];
+document.getElementById("bars").innerHTML=JAVET.map((m,i)=>`<div style="height:${m/130*100}%;${i==11?"opacity:.55":""}"><em>${m}</em><span>${EM[i]}</span></div>`).join("");
+</script>
+</body>
+</html>

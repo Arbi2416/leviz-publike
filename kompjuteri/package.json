@@ -1,0 +1,21 @@
+{
+  "name": "leviz",
+  "version": "0.1.0",
+  "description": "Lëviz",
+  "private": true,
+  "main": "electron.cjs",
+  "scripts": {
+    "build": "vite build",
+    "electron": "electron .",
+    "electron:dev": "vite build && electron ."
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.1.1",
+    "electron": "44.11.5",
+    "vite": "8.3.8"
+  }
+}

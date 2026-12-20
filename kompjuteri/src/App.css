@@ -1,0 +1,219 @@
+/* Ngjyrat dhe format vijnë nga mokapi 1 (AB, 19 dhjetor 2026). */
+:root {
+  --bg: #0a0c10; --app: #101318; --p1: #171b22; --p2: #1e232c; --line: #2a303b;
+  --tx: #e8ebf0; --mu: #8a93a2; --mu2: #626b7a;
+  --ac: #ff7a50; --acs: rgba(255, 122, 80, .14);
+  --ng: #5aa9ff; --pu: #ff7a50; --ps: #3fcf8e; --sh: #b68cff; --ku: #ffd166; --ku2: #ff6b6b;
+}
+* { box-sizing: border-box; }
+html, body, #rrenja { height: 100%; margin: 0; }
+body { background: var(--app); color: var(--tx); font: 14px/1.4 "Segoe UI", system-ui, sans-serif; overflow: hidden; user-select: none; }
+button { font: inherit; color: inherit; }
+.mono { font-variant-numeric: tabular-nums; }
+
+/* shiriti i titullit (butonat e Windows-it i vizaton sistemi, djathtas) */
+.tb { height: 34px; display: flex; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--mu); font-size: 12px; gap: 8px; -webkit-app-region: drag; flex: none; }
+.tb button { -webkit-app-region: no-drag; }
+.app { height: 100%; display: flex; flex-direction: column; }
+.trupi { flex: 1; display: flex; min-height: 0; }
+
+.side { width: 200px; border-right: 1px solid var(--line); padding: 16px 10px; flex: none; }
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; padding: 0 8px 18px; }
+.logo i { width: 26px; height: 26px; border-radius: 8px; background: var(--ac); display: grid; place-items: center; font-style: normal; color: #1a0d07; font-size: 15px; }
+.nav button { display: flex; width: 100%; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 8px; color: var(--mu); background: none; border: 0; margin-bottom: 2px; cursor: pointer; text-align: left; }
+.nav button:hover { color: var(--tx); }
+.nav button.on { background: var(--acs); color: var(--tx); }
+.nav button span { width: 18px; text-align: center; }
+.nav button em { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--mu2); flex: none; }
+
+.main { flex: 1; padding: 20px 24px; min-width: 0; display: flex; gap: 20px; overflow: hidden; }
+.card { background: var(--p1); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.h2 { font-size: 17px; font-weight: 600; margin: 0 0 12px; }
+.h3 { font-size: 12px; color: var(--mu); text-transform: uppercase; letter-spacing: .6px; margin: 10px 0 5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--mu); font-size: 13px; background: var(--p2); cursor: pointer; }
+.chip.on { border-color: var(--ac); color: var(--tx); background: var(--acs); }
+.chip.statike { cursor: default; }
+.focus { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fc { background: var(--p2); border: 1px solid var(--line); border-radius: 10px; padding: 5px 4px; text-align: center; font-size: 12.5px; color: var(--mu); cursor: pointer; }
+.fc svg { width: 32px; height: 32px; display: block; margin: 0 auto 1px; }
+.fc.on { border-color: var(--ac); background: var(--acs); color: var(--tx); }
+.seg { display: flex; background: var(--p2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.seg button { flex: 1; text-align: center; padding: 7px 0; border-radius: 7px; color: var(--mu); font-size: 13px; background: none; border: 0; cursor: pointer; }
+.seg button.on { background: var(--ac); color: #1a0d07; font-weight: 600; }
+.lvl-note { font-size: 12px; color: var(--mu); margin-top: 6px; }
+.big { font-size: 30px; font-weight: 700; }
+.big small { font-size: 14px; color: var(--mu); font-weight: 400; }
+input[type=range] { width: 100%; accent-color: var(--ac); }
+.ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--mu2); }
+.tg { display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; gap: 8px; }
+.tg:last-child { border: 0; }
+.sw { width: 34px; height: 20px; border-radius: 10px; background: var(--line); position: relative; border: 0; cursor: pointer; flex: none; }
+.sw::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #aab; top: 3px; left: 3px; transition: left .12s; }
+.sw.on { background: var(--ac); } .sw.on::after { left: 17px; background: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--p2); color: var(--tx); font-size: 14px; cursor: pointer; }
+.btn:hover { border-color: var(--mu2); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.pr { background: var(--ac); border-color: var(--ac); color: #1a0d07; font-weight: 600; }
+.btn.sm { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+.btn.gh { background: transparent; }
+.tl { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; margin: 6px 0 4px; }
+.tl div { height: 100%; }
+.legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--mu); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.grp { margin-top: 12px; }
+.grp-h { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mu); margin-bottom: 6px; text-transform: uppercase; }
+.grp-h .dot { width: 8px; height: 8px; border-radius: 50%; }
+.grp-h .sp { flex: 1; }
+.row { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; background: var(--p2); margin-bottom: 4px; font-size: 13.5px; }
+.row > svg { width: 34px; height: 34px; flex: none; background: #12161c; border-radius: 6px; }
+.row .nm { flex: 1; min-width: 0; }
+.row .nm small { display: block; color: var(--mu); font-size: 11.5px; }
+.row .q { color: var(--tx); font-variant-numeric: tabular-nums; min-width: 56px; text-align: right; }
+.ic { color: var(--mu); font-size: 13px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; }
+.ic:hover:not(:disabled) { color: var(--tx); border-color: var(--mu2); }
+.ic:disabled { opacity: .3; cursor: default; }
+.ii { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); color: var(--mu); font: italic 600 12px Georgia, serif; display: grid; place-items: center; background: none; cursor: pointer; flex: none; }
+.ii:hover { color: var(--tx); border-color: var(--ac); }
+.hint { font-size: 12.5px; color: #ffc9b5; background: rgba(255, 122, 80, .08); border: 1px dashed rgba(255, 122, 80, .4); border-radius: 8px; padding: 7px 10px; margin-top: 10px; }
+.tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--p1); border: 1px solid var(--line); color: var(--mu); }
+.lista { flex: 1; overflow-y: auto; margin-top: 4px; padding-right: 4px; }
+.lista::-webkit-scrollbar { width: 8px; } .lista::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+.majtas { width: 430px; flex: none; overflow-y: auto; padding-top: 14px; padding-bottom: 14px; }
+.majtas .chips { gap: 6px; }
+.majtas .chip { padding: 5px 10px; font-size: 12.5px; }
+.majtas .big { font-size: 26px; }
+.majtas .h2 { margin-bottom: 10px; }
+.pajisja-lista { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.pajisja-lista label { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--mu); cursor: pointer; }
+.pajisja-lista input { accent-color: var(--ac); }
+select { background: var(--p2); color: var(--tx); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; font: inherit; font-size: 13px; }
+
+/* ---- lojtari ---- */
+.lojtari { flex: 1; display: flex; flex-direction: column; padding: 22px 34px; min-height: 0; }
+.segbar { display: flex; gap: 3px; height: 6px; margin-bottom: 18px; flex: none; }
+.segbar div { flex: 1; border-radius: 3px; background: var(--line); }
+.ring { position: relative; width: 250px; height: 250px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .t { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.ring .t b { font-size: 64px; font-weight: 700; line-height: 1; }
+.ring .t span { display: block; color: var(--mu); font-size: 13px; margin-top: 4px; }
+.ring.vogel { width: 180px; height: 180px; }
+.ring.vogel .t b { font-size: 46px; }
+.blloku-rresht { font-size: 18px !important; padding: 5px 0 !important; }
+.ctl { display: flex; gap: 12px; align-items: center; }
+.cb { width: 52px; height: 52px; border-radius: 50%; background: var(--p2); border: 1px solid var(--line); display: grid; place-items: center; font-size: 18px; cursor: pointer; }
+.cb.pl { width: 70px; height: 70px; background: var(--ac); border-color: var(--ac); color: #1a0d07; font-size: 24px; }
+.etiketa { font-weight: 600; letter-spacing: 1px; font-size: 13px; text-transform: uppercase; }
+.blloku-rresht { display: flex; align-items: center; gap: 12px; font-size: 20px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.blloku-rresht b { min-width: 64px; text-align: right; color: var(--ac); font-variant-numeric: tabular-nums; }
+.numeruesi { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+
+/* ---- fleta «i» ---- */
+.fleta-sfond { position: fixed; inset: 34px 0 0 0; background: rgba(0, 0, 0, .45); z-index: 10; }
+.fleta { position: fixed; top: 34px; right: 0; bottom: 0; width: 480px; background: var(--p1); border-left: 1px solid var(--line); z-index: 11; padding: 18px 20px; overflow-y: auto; box-shadow: -20px 0 50px rgba(0, 0, 0, .4); }
+.fleta h4 { font-size: 12px; color: var(--mu); text-transform: uppercase; letter-spacing: .6px; margin: 16px 0 6px; }
+.fleta ol, .fleta ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+.fleta .shp { border: 1px solid rgba(182, 140, 255, .4); background: rgba(182, 140, 255, .08); border-radius: 8px; padding: 8px 10px; color: #dccbff; font-size: 13px; margin-top: 14px; }
+.fleta .gab li::marker { content: "✗  "; color: var(--ku2); }
+
+/* ---- historia ---- */
+.kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi .card b { display: block; font-size: 26px; }
+.kpi .card span { color: var(--mu); font-size: 12px; }
+.kal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.kal .em { font-size: 11px; color: var(--mu2); text-align: center; }
+.kal .dt { height: 52px; border-radius: 8px; background: var(--p2); padding: 4px 6px; font-size: 11px; color: var(--mu); position: relative; }
+.kal .dt.po { background: rgba(255, 122, 80, .18); color: var(--tx); border: 1px solid rgba(255, 122, 80, .5); }
+.kal .dt.sot { outline: 1px solid var(--mu); }
+.kal .dt b { position: absolute; bottom: 4px; right: 6px; font-size: 12px; color: var(--ac); }
+.kal .dt i { position: absolute; bottom: 6px; left: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--sh); }
+.shtyllat { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
+.shtyllat div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; font-size: 10px; color: var(--mu2); }
+.shtyllat div i { width: 100%; background: var(--ac); border-radius: 4px 4px 0 0; opacity: .8; min-height: 2px; }
+.bosh { color: var(--mu); text-align: center; padding: 40px 0; }
+
+/* ---- shpatulla (mokapi 2, G dhe J) ---- */
+.pn { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--p2); font-size: 13px; color: var(--mu); cursor: pointer; }
+.pn.g { border-color: rgba(63, 207, 142, .4); } .pn.y { border-color: rgba(255, 209, 102, .4); } .pn.r { border-color: rgba(255, 107, 107, .4); }
+.pn.g.on { background: #3fcf8e; color: #06210f; border-color: #3fcf8e; font-weight: 700; }
+.pn.y.on { background: #ffd166; color: #2a1f00; border-color: #ffd166; font-weight: 700; }
+.pn.r.on { background: #ff6b6b; color: #2a0505; border-color: #ff6b6b; font-weight: 700; }
+.pgrid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; }
+.ishp { font-size: 12.5px; color: #cfe3ff; background: rgba(90, 169, 255, .09); border: 1px solid rgba(90, 169, 255, .35); border-radius: 8px; padding: 8px 10px; margin-top: 12px; line-height: 1.45; }
+.ishp.kuq { color: #ffd0d0; background: rgba(255, 107, 107, .09); border-color: rgba(255, 107, 107, .4); }
+.ph-step { flex: 1; background: var(--p1); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; position: relative; text-align: left; }
+.ph-step b { display: block; font-size: 14px; } .ph-step span { font-size: 12px; color: var(--mu); line-height: 1.35; display: block; margin-top: 2px; }
+.ph-step i { position: absolute; right: 12px; top: 10px; font-style: normal; font-size: 11.5px; color: var(--mu); }
+.ph-step.done { border-color: rgba(63, 207, 142, .5); } .ph-step.done i { color: #3fcf8e; }
+.ph-step.on { border-color: var(--ac); background: var(--acs); } .ph-step.on i { color: var(--ac); }
+.rule { display: flex; align-items: center; gap: 10px; font-size: 13px; padding: 5px 0; }
+.rule .pn { min-width: 44px; height: 26px; cursor: default; }
+.crit { font-size: 13px; padding: 4px 0; color: var(--mu); } .crit.ok { color: #3fcf8e; }
+.mpirje { border-color: rgba(90, 169, 255, .5) !important; color: #cfe3ff !important; }
+
+/* «Programet e mia» */
+.numri { display: inline-flex; align-items: center; gap: 2px; background: var(--p2); border: 1px solid var(--line); border-radius: 10px; padding: 2px; vertical-align: middle; }
+.numri > button { width: 24px; height: 24px; border: 0; border-radius: 7px; background: transparent; color: var(--mu); cursor: pointer; font-size: 15px; }
+.numri > button:hover { background: var(--p1); color: var(--tx); }
+.numri > b { min-width: 54px; text-align: center; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+.numri > .btn { border: 0; padding: 6px 10px; white-space: nowrap; }
+.numri > select { border: 0; background: transparent; color: var(--tx); padding: 6px 4px; }
+.kerko { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--p2); color: var(--tx); font: inherit; font-size: 13px; }
+.chip.sm { padding: 4px 9px; font-size: 12px; }
+.doreza { cursor: grab; color: var(--mu2); padding: 0 4px; font-size: 16px; user-select: none; }
+.pas { font-size: 12px; color: var(--mu); padding: 4px 0 8px 44px; display: flex; align-items: center; gap: 6px; }
+.emri-i-programit { font: inherit; font-size: 20px; font-weight: 700; background: transparent; border: 1px solid transparent; border-radius: 8px; color: var(--tx); padding: 2px 6px; min-width: 0; width: 300px; }
+.emri-i-programit:hover, .emri-i-programit:focus { border-color: var(--line); outline: none; }
+
+/* Fleta «i» e detajuar (mokapi 3) */
+.fleta .pse { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(90, 169, 255, .08); border: 1px solid rgba(90, 169, 255, .35); color: #cfe4ff; font-size: 13px; }
+.fleta .pse b { color: var(--ng); }
+.fleta .llast { padding: 10px 12px; border-radius: 10px; background: var(--p2); border: 1px solid var(--line); font-size: 13px; }
+.fleta .sek { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 6px; background: var(--acs); color: var(--ac); margin-left: 2px; white-space: nowrap; }
+.fleta .dy { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13.5px; }
+.fleta .gab2 { list-style: none; padding: 0; margin: 0; }
+.fleta .gab2 li { display: grid; grid-template-columns: 1fr 16px 1fr; gap: 6px; align-items: start; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 13px; line-height: 1.45; }
+.fleta .gab2 li.vetem { grid-template-columns: 1fr; }
+.fleta .gab2 .g { color: #ffb3b3; } .fleta .gab2 .s { color: var(--mu2); text-align: center; } .fleta .gab2 .n { color: #b9f2d6; }
+.fleta .okej { padding: 10px 12px; border-radius: 10px; background: rgba(63, 207, 142, .08); border: 1px solid rgba(63, 207, 142, .35); color: #c9f5df; font-size: 13px; }
+.fleta .lv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fleta .lv div { padding: 10px 12px; border-radius: 10px; background: var(--p2); border: 1px solid var(--line); font-size: 13px; }
+.fleta .lv b { display: block; font-size: 12px; margin-bottom: 2px; }
+.kontr { margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(63, 207, 142, .08); border: 1px solid rgba(63, 207, 142, .3); font-size: 13px; line-height: 1.5; color: #c9f5df; }
+
+/* Videot e mia (mokapi 1, D) */
+.video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; overflow-y: auto; min-height: 0; padding: 2px; margin-bottom: 12px; }
+.video-karta { background: none; border: 0; padding: 0; text-align: left; color: var(--tx); cursor: pointer; font: inherit; }
+.video-karta .vthumb { height: 120px; border-radius: 10px; background: linear-gradient(135deg, #24303c, #151a20); position: relative; overflow: hidden; display: grid; place-items: center; }
+.video-karta.on .vthumb { outline: 2px solid var(--ac); }
+.video-karta video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.vthumb .du { position: absolute; right: 6px; bottom: 6px; background: rgba(0, 0, 0, .65); font-size: 11px; padding: 1px 6px; border-radius: 5px; }
+.vthumb .mungon { font-size: 12px; color: #ffc9b5; }
+.vemri { font-size: 13px; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vlidhja { font-size: 11.5px; color: var(--mu); }
+.vija-kohes { position: relative; height: 36px; background: var(--p2); border-radius: 8px; border: 1px solid var(--line); cursor: pointer; flex: none; }
+.vija-kohes .zona { position: absolute; top: 0; bottom: 0; background: var(--acs); border-left: 3px solid var(--ac); border-right: 3px solid var(--ac); }
+.vija-kohes .kufiri { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--ac); }
+.vija-kohes .tani { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #fff; }
+.forma-videos { display: grid; grid-template-columns: 90px 1fr; gap: 10px 12px; align-items: center; margin-top: 18px; font-size: 13.5px; }
+.forma-videos > span { color: var(--mu); }
+.copa { display: flex; gap: 8px; align-items: center; background: var(--p2); border-radius: 8px; padding: 6px 8px; }
+
+/* Programet e gatshme (mokapi 4) */
+.grid-gatshme { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kartegatshme { background: var(--p2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; position: relative; text-align: left; color: var(--tx); font: inherit; cursor: pointer; }
+.kartegatshme:hover { border-color: #3a4250; }
+.kartegatshme.on { border-color: var(--ac); background: var(--acs); }
+.kartegatshme b { display: block; font-size: 14px; margin-bottom: 3px; padding-right: 26px; }
+.kartegatshme .d { font-size: 12px; color: var(--mu); line-height: 1.4; min-height: 34px; }
+.kartegatshme .t { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.kartegatshme .ikona { position: absolute; right: 10px; top: 10px; font-size: 17px; opacity: .75; }
+.tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--p1); border: 1px solid var(--line); color: var(--mu); }
+.tag.k { color: #ffd166; border-color: rgba(255, 209, 102, .4); }
+.tag.sh { color: #b68cff; border-color: rgba(182, 140, 255, .4); }
+.row > small { margin-left: auto; color: var(--mu); white-space: nowrap; }
+.sw:disabled { opacity: .7; cursor: not-allowed; }
+
+/* iPhone-i (sinkronizimi) */
+.okej { padding: 9px 12px; border-radius: 10px; background: rgba(63, 207, 142, .08); border: 1px solid rgba(63, 207, 142, .35); color: #c9f5df; font-size: 13px; margin-top: 10px; }

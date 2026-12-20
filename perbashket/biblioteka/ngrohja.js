@@ -1,0 +1,38 @@
+// Ngrohja: lëvizje dinamike, nga më e qeta te më e gjalla (`intensiteti` 1–3).
+// `per` = fokuset ku përshtatet më mirë ('*' = kudo).
+const ngrohje = (o) => ({ lloji: 'ngrohje', modeli: 'ngrohje', matja: 'kohe', met: 3.5, shkalla: 1, pajisja: [], ...o });
+
+export default [
+  ngrohje({ id: 'ng-marshim', emri: 'Marshim në vend', intensiteti: 1, per: ['*'], muskujt: ['zemra'], figura: 'lunge',
+    info: { pozicioni: ['Rri drejt.'], levizja: ['Ec në vend me krahë që lëvizin, gjithnjë e më shpejt.'], ndjen: 'Trupi ngrohet.', gabimet: ['Fillon shumë shpejt.'] } }),
+  ngrohje({ id: 'ng-rrathe-te-vegjel', emri: 'Rrathë të vegjël krahësh', intensiteti: 1, per: ['krahet', 'gjoksi-shpina', 'mix', 'kardio'], muskujt: ['shpatullat'], figura: 'jack',
+    info: { pozicioni: ['Krahët anash, poshtë lartësisë së shpatullave.'], levizja: ['Rrathë të vegjël përpara 15 s, pastaj mbrapa.'], ndjen: 'Shpatullat ngrohen.', gabimet: ['Ngre shpatullat te veshët.'], shpatulla: 'Krahët pak më poshtë, rrathë të vegjël, pa dhimbje.' } }),
+  ngrohje({ id: 'ng-rrathe-te-medhenj', emri: 'Rrathë të mëdhenj krahësh', intensiteti: 2, per: ['krahet', 'gjoksi-shpina', 'mix'], muskujt: ['shpatullat'], shpatulla: 4, figura: 'jack',
+    info: { pozicioni: ['Rri drejt.'], levizja: ['Rrathë të plotë me krahë të drejtë, përpara pastaj mbrapa, ngadalë.'], ndjen: 'Shpatullat dhe gjoksi hapen.', gabimet: ['Shpejtësi pa kontroll.'] } }),
+  ngrohje({ id: 'ng-hapje-gjoksi', emri: 'Hapje–mbyllje e krahëve', intensiteti: 1, per: ['krahet', 'gjoksi-shpina', 'mix'], muskujt: ['gjoksi', 'shpina-siper'], shpatulla: 2, figura: 'row',
+    info: { pozicioni: ['Krahët përpara në lartësinë e gjoksit.'], levizja: ['Hapi anash duke afruar tehet e shpatullave, ktheji përpara.'], ndjen: 'Gjoksi dhe mes teheve.', gabimet: ['I hap më mbrapa se trupi me hov.'], shpatulla: 'Hapi vetëm deri në vijë me trupin.' } }),
+  ngrohje({ id: 'ng-hapje-llastiku', emri: 'Hapje llastiku e lehtë', intensiteti: 2, per: ['krahet', 'gjoksi-shpina'], muskujt: ['shpina-siper'], pajisja: ['llastik-lehte'], figura: 'row',
+    info: { pozicioni: ['Llastiku i lehtë në duar para kofshëve.'], levizja: ['Hape llastikun anash me krahë poshtë, ngadalë, pa forcë.'], ndjen: 'Mes teheve të shpatullave.', gabimet: ['Ngre shpatullat.'] } }),
+  ngrohje({ id: 'ng-shtytje-mur', emri: 'Shtytje të lehta në mur', intensiteti: 2, per: ['krahet', 'gjoksi-shpina'], muskujt: ['gjoksi', 'tricepsi'], pajisja: ['mur'], figura: 'pushup',
+    info: { pozicioni: ['Duart në mur, një hap larg.'], levizja: ['Shtytje të ngadalta, gjysmë lëvizje.'], ndjen: 'Gjoksi ngrohet.', gabimet: ['Zbret shumë thellë që në fillim.'] } }),
+  ngrohje({ id: 'ng-mace-lope', emri: 'Mace–lopë', intensiteti: 1, per: ['barku', 'gjoksi-shpina', 'mix', 'kembet'], muskujt: ['shpina'], figura: 'plank',
+    info: { pozicioni: ['Në duar e gjunjë.'], levizja: ['Rrumbullako shpinën lart (mace), pastaj ule barkun dhe ngri kokën (lopë), ngadalë me frymë.'], ndjen: 'Shpina lirohet.', gabimet: ['Lëvizje e shpejtë.'] } }),
+  ngrohje({ id: 'ng-rrotullim-trupi', emri: 'Rrotullime trupi', intensiteti: 1, per: ['barku', 'mix', 'kardio'], muskujt: ['barku-anash'], figura: 'jack',
+    info: { pozicioni: ['Këmbët sa shpatullat, duart në gjoks.'], levizja: ['Rrotullo trupin djathtas–majtas, legeni rri përpara.'], ndjen: 'Mesi dhe anash.', gabimet: ['Rrotullon me hov.'] } }),
+  ngrohje({ id: 'ng-rrathe-ijesh', emri: 'Rrathë ijësh', intensiteti: 1, per: ['kembet', 'barku', 'mix', 'kardio'], muskujt: ['ijet'], figura: 'squat',
+    info: { pozicioni: ['Duart në ije, këmbët sa shpatullat.'], levizja: ['Rrathë të mëdhenj me legen, 15 s njëra anë, 15 s tjetra.'], ndjen: 'Ijët lirohen.', gabimet: ['Lëviz gjunjët në vend të legenit.'] } }),
+  ngrohje({ id: 'ng-lekundje-perpara', emri: 'Lëkundje këmbe përpara–mbrapa', intensiteti: 2, per: ['kembet', 'kardio', 'mix'], muskujt: ['pas-kofshes', 'fleksoret-e-ijes'], njeanshem: true, figura: 'lunge',
+    info: { pozicioni: ['Një dorë në mur për ekuilibër.'], levizja: ['Lëkund këmbën përpara–mbrapa, gjithnjë e më lart; pastaj tjetrën.'], ndjen: 'Pas kofshës, para ijës.', gabimet: ['Përkul trupin.'] } }),
+  ngrohje({ id: 'ng-lekundje-anash', emri: 'Lëkundje këmbe anash', intensiteti: 2, per: ['kembet', 'kardio'], muskujt: ['aduktoret', 'gluteusi-anash'], njeanshem: true, figura: 'jack',
+    info: { pozicioni: ['Përballë murit, duart në mur.'], levizja: ['Lëkund këmbën anash para trupit, majtas–djathtas.'], ndjen: 'Brenda dhe anash kofshës.', gabimet: ['Rrotullon trupin.'] } }),
+  ngrohje({ id: 'ng-squat-ngadale', emri: 'Squat i ngadaltë', intensiteti: 2, per: ['kembet', 'mix', 'kardio'], muskujt: ['kuadricepsi', 'gluteusi'], figura: 'squat',
+    info: { pozicioni: ['Si te squat-i.'], levizja: ['Squat-e të ngadalta, pak më thellë çdo herë.'], ndjen: 'Kofshët ngrohen.', gabimet: ['Thellë që në fillim.'] } }),
+  ngrohje({ id: 'ng-lunge-rrotullim', emri: 'Lunge me rrotullim', intensiteti: 3, per: ['kembet', 'mix'], muskujt: ['kuadricepsi', 'fleksoret-e-ijes', 'barku-anash'], figura: 'lunge',
+    info: { pozicioni: ['Rri drejt.'], levizja: ['Lunge përpara, rrotulloje trupin nga këmba përpara, kthehu; ndërro.'], ndjen: 'Ijët dhe trupi hapen.', gabimet: ['Gjuri bie brenda.'] } }),
+  ngrohje({ id: 'ng-hap-jack', emri: 'Hap anash me krahë', intensiteti: 3, per: ['kardio', 'mix', 'kembet'], muskujt: ['zemra'], shpatulla: 4, figura: 'jack',
+    info: { pozicioni: ['Rri drejt.'], levizja: ['Hap anash me njërën këmbë dhe ngri krahët; kthehu; ana tjetër. Pa kërcim.'], ndjen: 'Zemra rritet.', gabimet: ['Krahët gjysmë lart.'] } }),
+  ngrohje({ id: 'ng-gjunje-lart', emri: 'Gjunjë lart, duke ecur', intensiteti: 3, per: ['kardio', 'mix', 'kembet', 'barku'], muskujt: ['zemra'], figura: 'lunge',
+    info: { pozicioni: ['Rri drejt.'], levizja: ['Ngri gjunjët me radhë deri te ijët, me ritëm.'], ndjen: 'Zemra rritet.', gabimet: ['Përkulesh mbrapa.'] } }),
+  ngrohje({ id: 'ng-kercime-lehta', emri: 'Kërcime të lehta në vend', intensiteti: 3, per: ['kardio', 'kembet'], muskujt: ['pulpat', 'zemra'], kercim: true, figura: 'jack',
+    info: { pozicioni: ['Rri drejt.'], levizja: ['Kërcime të vogla mbi majat e gishtave, të buta.'], ndjen: 'Pulpat dhe zemra.', gabimet: ['Ulje mbi thembra.'] } }),
+];

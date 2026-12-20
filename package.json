@@ -1,0 +1,12 @@
+{
+  "name": "leviz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lëviz — ushtrimet e AB-së (PC + iPhone). Hapi 1: gjeneratori dhe biblioteka (perbashket/).",
+  "type": "module",
+  "scripts": {
+    "prova": "node --test \"prova/*.test.mjs\"",
+    "kontrata": "node tools/kontrata.mjs",
+    "prishjet": "node tools/prishjet.mjs"
+  }
+}
