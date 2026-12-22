@@ -172,7 +172,7 @@ export default function Shpatulla({ gjendja, vendosGjendjen, seancat, fillo, inf
               const x = u(r.id);
               return (
                 <div className="row" key={r.id}>
-                  <Figura lloji={x.figura} />
+                  <Figura ushtrimi={x} />
                   <div className="nm">{x.emri}<small>{x.pajisja.includes('llastik-rende') ? 'llastiku i rëndë · ' : x.pajisja.includes('llastik-lehte') ? 'llastiku i lehtë · ' : 'pesha e trupit · '}{x.info?.ndjen}</small></div>
                   <span className="q" style={{ minWidth: 90 }}>{doza(r)}</span>
                   <button className="ii" onClick={() => info(r.id)}>i</button>

@@ -44,7 +44,7 @@ export default function Mbarove({ program, rezultati, progresioni, pesha, ruaj, 
       {ushtrimet.length > 0 && <Text style={s.h3}>Ushtrimet (opsionale): ✓ shkoi mirë · ✗ shumë i vështirë</Text>}
       {ushtrimet.map((id) => (
         <View key={id} style={s.rresht}>
-          <View style={{ backgroundColor: '#12161c', borderRadius: 6 }}><Figura lloji={u(id).figura} madhesia={34} statike={1} /></View>
+          <View style={{ backgroundColor: '#12161c', borderRadius: 6 }}><Figura ushtrimi={u(id)} madhesia={34} statike={1} /></View>
           <Text style={[s.tx, { flex: 1 }]}>{u(id).emri}</Text>
           {[['ok', '✓', N.ps], ['veshtire', '✗', N.kuq]].map(([k, t, c]) => (
             <Pressable key={k} onPress={() => ndrysho(id, k)} hitSlop={6} accessibilityRole="button" accessibilityState={{ selected: shenimet[id] === k }}

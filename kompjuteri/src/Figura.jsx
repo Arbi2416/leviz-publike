@@ -1,66 +1,60 @@
-// Figurat: poza nyjesh (0–100) dhe interpolim i butë mes tyre (mokapet 1 dhe 2).
-// Vizatuar me kod, pa asnjë material të huaj. Një rAF i vetëm për të gjitha figurat.
+// Figura e ushtrimit (mokapi 11): skelet me gjatësi të fiksuara, një ngjyrë, lëvizja e vet për çdo ushtrim.
+// Lëvizjet vijnë nga perbashket/levizjet.js (të njëjtat si te iPhone-i). Vizatuar me kod, pa material të huaj.
+// Një rAF i vetëm për të gjitha figurat e gjalla.
 import { useEffect, useRef } from 'react';
+import { levizjaPer, kuadriNe, kuadriNePjese, vijatEFigures, cikli } from '../../perbashket/levizjet.js';
 
-import { POZAT, poza, ease } from '../../perbashket/figurat.js';
+const NGJYRAT = { dysheme: '#2a303b', objekt: '#4a5463', llastik: '#ffd166', litar: '#9aa3ae', trup: '#e8ebf0' };
 
-export { POZAT };
-
-const pts = (...a) => a.map((p) => p.join(',')).join(' ');
-
-function vizato(el, q) {
-  el.farLeg.setAttribute('points', pts(q.p, q.kR, q.fR));
-  el.farArm.setAttribute('points', pts(q.n, q.eR, q.wR));
-  el.body.setAttribute('points', pts(q.n, q.p));
-  el.nearLeg.setAttribute('points', pts(q.p, q.kL, q.fL));
-  el.nearArm.setAttribute('points', pts(q.n, q.eL, q.wL));
-  el.head.setAttribute('cx', q.h[0]); el.head.setAttribute('cy', q.h[1]);
-  if (q.a) el.band.setAttribute('points', pts(q.wL, q.a)); else el.band.setAttribute('points', '');
+function vizato(g, lev, kuadri) {
+  const { vijat, koka } = vijatEFigures(lev, kuadri);
+  let s = '';
+  for (const v of vijat) {
+    s += `<polyline points="${v.pika.map((p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ')}" stroke="${NGJYRAT[v.lloji]}" stroke-width="${v.trash}"${v.lloji === 'llastik' ? ' stroke-dasharray="1 2.2"' : ''}/>`;
+  }
+  s += `<circle cx="${koka[0].toFixed(2)}" cy="${koka[1].toFixed(2)}" r="6.2" fill="${NGJYRAT.trup}" stroke="none"/>`;
+  g.innerHTML = s;
 }
 
-// Një rAF për të gjitha figurat e gjalla.
 const tegjalla = new Set();
-let rafi = 0;
+let rafi = 0, iFundit = 0;
 function tik(ms) {
+  const dt = iFundit ? Math.min(0.1, (ms - iFundit) / 1000) : 0;
+  iFundit = ms;
   for (const f of tegjalla) {
     if (f.ndalur()) continue;
-    const ph = ((ms / 1000 / 2.4) + f.off) % 1; // 2,4 s për një përsëritje
-    const t = ph < 0.5 ? ph * 2 : 2 - ph * 2;
-    vizato(f.el, poza(f.A, f.B, ease(t)));
+    f.t += dt * f.shpejtesia();
+    vizato(f.g, f.lev, kuadriNe(f.lev, f.t));
   }
-  rafi = tegjalla.size ? requestAnimationFrame(tik) : 0;
+  if (tegjalla.size) rafi = requestAnimationFrame(tik); else { rafi = 0; iFundit = 0; }
 }
 
 let numri = 0;
-/** @param {{lloji:string, statike?:number, ndalur?:boolean, className?:string, style?:object}} props */
-export default function Figura({ lloji = 'stretch', statike, ndalur = false, className, style }) {
+/**
+ * @param {{ushtrimi?:object|string, lloji?:string, statike?:number, ndalur?:boolean, shpejtesia?:number, className?:string, style?:object}} props
+ * `ushtrimi`: ushtrimi (ose id-ja); `lloji`: figura e vjetër (për ikonat e fokuseve). `statike`: pika e ciklit 0–1.
+ */
+export default function Figura({ ushtrimi, lloji, statike, ndalur = false, shpejtesia = 1, className, style }) {
   const ref = useRef(null);
   const ndalurRef = useRef(ndalur);
+  const shpejtRef = useRef(shpejtesia);
   ndalurRef.current = ndalur;
+  shpejtRef.current = shpejtesia;
+  const celesi = typeof ushtrimi === 'string' ? ushtrimi : ushtrimi?.id || '';
+  const figura = typeof ushtrimi === 'object' ? ushtrimi?.figura : '';
   useEffect(() => {
     const g = ref.current;
-    const q = (s) => g.querySelector(s);
-    const el = { farLeg: q('.fl'), farArm: q('.fa'), body: q('.tr'), nearLeg: q('.nl'), nearArm: q('.na'), head: q('circle'), band: q('.bd') };
-    const [A, B] = POZAT[lloji] || POZAT.stretch;
-    if (statike !== undefined) { vizato(el, poza(A, B, statike)); return undefined; }
-    vizato(el, A);
-    const f = { el, A, B, off: (numri++ * 0.37) % 1, ndalur: () => ndalurRef.current };
+    const lev = levizjaPer(ushtrimi || lloji || 'squat');
+    if (statike !== undefined) { vizato(g, lev, kuadriNePjese(lev, statike)); return undefined; }
+    const f = { g, lev, t: ((numri++ * 0.37) % 1) * cikli(lev), ndalur: () => ndalurRef.current, shpejtesia: () => shpejtRef.current };
+    vizato(g, lev, kuadriNe(lev, f.t));
     tegjalla.add(f);
     if (!rafi) rafi = requestAnimationFrame(tik);
     return () => { tegjalla.delete(f); };
-  }, [lloji, statike]);
+  }, [celesi, figura, lloji, statike]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <svg ref={ref} viewBox="-5 -10 110 104" className={className} style={style} aria-hidden="true">
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <line x1="0" x2="100" y1="90" y2="90" stroke="#2a303b" strokeWidth="1.5" />
-        <polyline className="bd" stroke="#ffd166" strokeWidth="2" opacity=".9" strokeDasharray="1 2.2" />
-        <polyline className="fl" stroke="#8a93a2" strokeWidth="5" opacity=".55" />
-        <polyline className="fa" stroke="#8a93a2" strokeWidth="4.2" opacity=".55" />
-        <polyline className="tr" stroke="#e8ebf0" strokeWidth="5.5" />
-        <polyline className="nl" stroke="#ff7a50" strokeWidth="5.5" />
-        <polyline className="na" stroke="#e8ebf0" strokeWidth="4.6" />
-        <circle r="6.2" fill="#e8ebf0" />
-      </g>
+    <svg viewBox="-5 -10 110 104" className={className} style={style} aria-hidden="true">
+      <g ref={ref} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

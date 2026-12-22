@@ -56,7 +56,7 @@ test('si program: hapat dalin me radhën e AB-së, me pushimet e tij, dhe koha p
   assert.equal(pr.hapat[pr.hapat.length - 1].pjesa, 'shtrirja');
   // «Pallat»: as ngrohja s'ka kërcime.
   const pp = siProgram(p, { pallat: true, fara: 2 });
-  for (const h of pp.hapat.filter((x) => x.pjesa === 'ngrohja')) assert.equal(idx.get(h.ushtrimi).kercim, false);
+  for (const h of pp.hapat.filter((x) => x.pjesa === 'ngrohja' && x.lloji === 'ushtrim')) assert.equal(idx.get(h.ushtrimi).kercim, false);
 });
 
 test('«Përshtate te N min»: afër synimit, radha dhe pushimet të paprekura', () => {

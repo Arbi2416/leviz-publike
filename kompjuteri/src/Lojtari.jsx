@@ -8,6 +8,7 @@ import { zeri } from './zeri.js';
 import { nderro, meLehte, meVeshtire } from './gjen.js';
 import { vendimiIDhimbjes } from '../../perbashket/shpatulla.js';
 import { GATI_MS, etiketaEHapit as etiketa, nentitulliIHapit, kontrolliShkurt } from '../../perbashket/ecuria.js';
+import { zgjatHapin, PERGATITJA_SHTESE } from '../../perbashket/pergatitja.js';
 
 const nentitulli = (h) => nentitulliIHapit(h, u(h.ushtrimi));
 import { RrjetaEDhimbjes, TEKSTI_I_VENDIMIT } from './Shpatulla.jsx';
@@ -119,7 +120,7 @@ export default function Lojtari({ program, vendosProgram, opsionet, mbaro, info,
     if (!luan || mbaruar.current) return;
     if (mbetur <= 0) { shko(i + 1); return; }
     const sek = Math.ceil(mbetur / 1000);
-    if (kohezgjatja >= 8000 && sek <= 3 && !njoftuar.current.has(sek)) { njoftuar.current.add(sek); zeri.numero(); }
+    if ((kohezgjatja >= 8000 || hapi?.pergatitu) && sek <= 3 && !njoftuar.current.has(sek)) { njoftuar.current.add(sek); zeri.numero(); }
     if (hapi?.njeanshem && hapi.lloji === 'ushtrim' && !hapi.perseritje && kaluar >= kohezgjatja / 2 && !njoftuar.current.has('ana')) {
       njoftuar.current.add('ana'); zeri.ana();
     }
@@ -156,7 +157,8 @@ export default function Lojtari({ program, vendosProgram, opsionet, mbaro, info,
   const pushim = hapi?.lloji === 'pushim';
   const iDukshmi = pushim || i < 0 ? tjetri : hapi;
   const figuraId = iDukshmi?.lloji === 'blloku' ? iDukshmi.ushtrimet[0].ushtrimi : iDukshmi?.ushtrimi;
-  const ngjyra = i < 0 ? 'var(--mu)' : pushim ? 'var(--ps)' : NGJYRA[hapi.pjesa];
+  const pergatitu = !!hapi?.pergatitu;
+  const ngjyra = i < 0 ? 'var(--mu)' : pergatitu ? 'var(--pg)' : pushim ? 'var(--ps)' : NGJYRA[hapi.pjesa];
   const raporti = perKohe ? Math.min(1, kaluar / kohezgjatja) : mbetur / kohezgjatja;
 
   const zevendeso = (fn) => {
@@ -181,8 +183,8 @@ export default function Lojtari({ program, vendosProgram, opsionet, mbaro, info,
         <div className="card" style={{ width: 480, flex: 'none', display: 'grid', placeItems: 'center', position: 'relative', padding: 0 }}>
           {figuraId && (videoE(figuraId)
             ? <VideoLoop key={figuraId} v={videoE(figuraId)} luan={luan && !pushim && i >= 0} style={{ width: '100%', height: '100%', borderRadius: 12 }} />
-            : <Figura lloji={u(figuraId).figura} ndalur={!luan || pushim || i < 0} style={{ width: 400, height: 400 }} />)}
-          {(pushim || i < 0) && tjetri && <div style={{ position: 'absolute', top: 14, left: 16, color: 'var(--ps)', fontSize: 12, fontWeight: 600, letterSpacing: 1 }}>PASTAJ</div>}
+            : <Figura ushtrimi={u(figuraId)} ndalur={!luan} shpejtesia={pushim || i < 0 ? 0.45 : 1} style={{ width: 400, height: 400 }} />)}
+          {(pushim || i < 0) && tjetri && <div style={{ position: 'absolute', top: 14, left: 16, color: pergatitu ? 'var(--pg)' : 'var(--ps)', fontSize: 12, fontWeight: 600, letterSpacing: 1 }}>PASTAJ</div>}
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <div className="etiketa" style={{ color: ngjyra }}>{i < 0 ? 'Bëhu gati' : etiketa(hapat, i)}</div>
@@ -213,7 +215,7 @@ export default function Lojtari({ program, vendosProgram, opsionet, mbaro, info,
             <div className={`ring${hapi?.lloji === 'blloku' ? ' vogel' : ''}`}>
               <svg viewBox="0 0 100 100">
                 <circle cx="50" cy="50" r="45" fill="none" stroke="#2a303b" strokeWidth="6" />
-                <circle cx="50" cy="50" r="45" fill="none" stroke={i < 0 ? '#8a93a2' : pushim ? '#3fcf8e' : '#ff7a50'} strokeWidth="6" strokeLinecap="round"
+                <circle cx="50" cy="50" r="45" fill="none" stroke={i < 0 ? '#8a93a2' : pergatitu ? '#5aa9ff' : pushim ? '#3fcf8e' : '#ff7a50'} strokeWidth="6" strokeLinecap="round"
                   strokeDasharray="282.7" strokeDashoffset={282.7 * (1 - raporti)} />
               </svg>
               <div className="t"><div>
@@ -227,6 +229,10 @@ export default function Lojtari({ program, vendosProgram, opsionet, mbaro, info,
                 {u(hapi.ushtrimi).info.levizja.slice(0, 3).map((t) => <div key={t}>• {t}</div>)}
                 {u(hapi.ushtrimi).info.kontrolli && <div className="kontr">✓ {kontrolliShkurt(u(hapi.ushtrimi).info)}</div>}
               </div>
+            )}
+            {pergatitu && (
+              <button className="btn" style={{ fontSize: 18, padding: '12px 20px' }} onClick={() => vendosProgram(zgjatHapin(program, i))}
+                title="Shto 5 sekonda për t'u përgatitur">+{PERGATITJA_SHTESE} s</button>
             )}
             {hapi?.lloji === 'blloku' && (
               <div className="numeruesi">
@@ -270,12 +276,12 @@ export default function Lojtari({ program, vendosProgram, opsionet, mbaro, info,
           </div>
           {!pushim && i >= 0 && tjetri && (
             <div className="row" style={{ marginTop: 'auto', padding: '10px 12px', background: 'var(--p1)', border: '1px solid var(--line)' }}>
-              <span style={{ color: 'var(--ps)', fontSize: 12, fontWeight: 600, width: 130 }}>
-                {hapat[i + 1]?.lloji === 'pushim' ? `PAS PUSHIMIT ${hapat[i + 1].sek} s` : 'PASTAJ'}
+              <span style={{ color: hapat[i + 1]?.pergatitu ? 'var(--pg)' : 'var(--ps)', fontSize: 12, fontWeight: 600, width: 130 }}>
+                {hapat[i + 1]?.pergatitu ? `PËRGATITU ${hapat[i + 1].sek} s` : hapat[i + 1]?.lloji === 'pushim' ? `PAS PUSHIMIT ${hapat[i + 1].sek} s` : 'PASTAJ'}
               </span>
               {tjetri.lloji === 'blloku'
                 ? <div className="nm">{tjetri.menyra === 'amrap' ? 'AMRAP' : 'Për kohë'}<small>{tjetri.ushtrimet.length} ushtrime</small></div>
-                : (<><Figura lloji={u(tjetri.ushtrimi).figura} statike={0.6} /><div className="nm">{u(tjetri.ushtrimi).emri}<small>{nentitulli(tjetri)}</small></div></>)}
+                : (<><Figura ushtrimi={u(tjetri.ushtrimi)} statike={0.6} /><div className="nm">{u(tjetri.ushtrimi).emri}<small>{nentitulli(tjetri)}</small></div></>)}
             </div>
           )}
         </div>

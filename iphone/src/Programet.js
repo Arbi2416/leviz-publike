@@ -13,6 +13,7 @@ import { NIVELET } from '../../perbashket/modelet.js';
 import { fareERe } from '../../perbashket/rastesia.js';
 import { arsyejaEPengeses } from '../../perbashket/gjeneratori.js';
 import { programIRi, rreshtIRi, KUFIJTE } from '../../perbashket/programetEMia.js';
+import { sekondatEPergatitjes } from '../../perbashket/pergatitja.js';
 import { IDX, ndertoProgramin, kohet, pastro, pershtate, siProgram, emratEMuskujve, pershkrimiIPunes } from '../../perbashket/pamja.js';
 
 const FORMATET_PER_TE_MITE = new Set(['rrathe', 'seri']);
@@ -138,7 +139,7 @@ function ShtoUshtrime({ shto, info, opsionet, kthehu }) {
         const pengesa = arsyejaEPengeses(x, opsionet);
         return (
           <View key={x.id} style={[s.rresht, pengesa && { opacity: 0.5 }]}>
-            <View style={{ backgroundColor: '#12161c', borderRadius: 6 }}><Figura lloji={x.figura} madhesia={34} statike={0.9} /></View>
+            <View style={{ backgroundColor: '#12161c', borderRadius: 6 }}><Figura ushtrimi={x} madhesia={34} statike={0.9} /></View>
             <View style={{ flex: 1 }}>
               <Text style={s.tx}>{x.emri}</Text>
               <Text style={s.mu} numberOfLines={1}>{pengesa ? `s'del te gjeneratori: ${pengesa}` : `shkalla ${x.shkalla} · ${emratEMuskujve(x.muskujt)}`}</Text>
@@ -199,6 +200,10 @@ function Redaktori({ fillestar, mbyll, ruajProgramin, fshiProgramin, eRuajtur, z
             <Celesi on={draft.pushimNjesoj !== null} etiketa="Pushim njësoj" ndrysho={() => ndrysho((d) => ({ ...d, pushimNjesoj: d.pushimNjesoj === null ? 30 : null }))} />
           </Rreshti>
           {draft.pushimNjesoj !== null && <Rreshti etiketa="   sa"><Numri vlera={draft.pushimNjesoj} hapi={5} prapa=" s" kufijte={KUFIJTE.pushim} ndrysho={(v) => ndrysho((d) => ({ ...d, pushimNjesoj: v }))} /></Rreshti>}
+          <Rreshti etiketa="«Përgatitu» kur s'ka pushim">
+            <Celesi on={sekondatEPergatitjes(draft) > 0} etiketa="Përgatitu" ndrysho={() => ndrysho((d) => ({ ...d, pergatitu: sekondatEPergatitjes(d) > 0 ? 0 : 5 }))} />
+          </Rreshti>
+          {sekondatEPergatitjes(draft) > 0 && <Rreshti etiketa="   sa"><Numri vlera={sekondatEPergatitjes(draft)} hapi={5} prapa=" s" kufijte={[5, KUFIJTE.pergatitu[1]]} ndrysho={(v) => ndrysho((d) => ({ ...d, pergatitu: v }))} /></Rreshti>}
           <Rreshti etiketa="Ngrohja"><Celesi on={draft.ngrohja} etiketa="Ngrohja" ndrysho={() => ndrysho((d) => ({ ...d, ngrohja: !d.ngrohja }))} /></Rreshti>
           <Rreshti etiketa="Shtrirja"><Celesi on={draft.shtrirja} etiketa="Shtrirja" ndrysho={() => ndrysho((d) => ({ ...d, shtrirja: !d.shtrirja }))} /></Rreshti>
           {pengesat.length > 0 && <Text style={s.hint}>{pengesat.join(', ')}: s'përputhen me «Sot» (Pallat, shpatulla ose pajisja). Programi yt i mban, por kujdes.</Text>}

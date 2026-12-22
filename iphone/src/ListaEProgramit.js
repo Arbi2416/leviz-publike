@@ -77,7 +77,7 @@ export default function ListaEProgramit({ program, info, vendosProgram, opsionet
     const x = u(id);
     return (
       <View key={key} style={s.rresht}>
-        <View style={{ backgroundColor: '#12161c', borderRadius: 6 }}><Figura lloji={x.figura} madhesia={36} statike={0.9} /></View>
+        <View style={{ backgroundColor: '#12161c', borderRadius: 6 }}><Figura ushtrimi={x} madhesia={36} statike={0.9} /></View>
         <View style={{ flex: 1 }}>
           <Text style={s.tx} numberOfLines={2}>{x.emri}</Text>
           <Text style={s.mu} numberOfLines={1}>{x.kercim ? 'kërcim · ' : ''}{x.njeanshem ? 'çdo anë · ' : ''}shkalla {x.shkalla} · {emratEMuskujve(x.muskujt)}</Text>

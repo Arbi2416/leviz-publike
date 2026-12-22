@@ -29,6 +29,7 @@ export function mbetenGjithsej(hapat, i, kaluarMs) {
 export function etiketaEHapit(hapat, i) {
   if (i < 0) return 'Bëhu gati';
   const h = hapat[i];
+  if (h.pergatitu) return 'Përgatitu';
   if (h.lloji === 'pushim') return h.mesRrathesh ? 'Pushim mes rrathëve' : 'Pushim';
   if (h.lloji === 'blloku') return h.menyra === 'amrap' ? 'AMRAP · sa më shumë raunde' : 'Për kohë';
   if (h.pjesa === 'ngrohja') return 'Ngrohja';

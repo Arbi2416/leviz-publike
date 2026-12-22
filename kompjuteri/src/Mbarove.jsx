@@ -34,7 +34,7 @@ export default function Mbarove({ program, rezultati, progresioni, pesha, ruaj, 
         <div className="lista" style={{ maxHeight: 260 }}>
           {ushtrimet.map((id) => (
             <div className="row" key={id}>
-              <Figura lloji={u(id).figura} statike={1} />
+              <Figura ushtrimi={u(id)} statike={1} />
               <div className="nm">{u(id).emri}</div>
               <button className="ic" style={{ color: shenimet[id] === 'ok' ? 'var(--ps)' : undefined, borderColor: shenimet[id] === 'ok' ? 'var(--ps)' : undefined }} onClick={() => ndrysho(id, 'ok')} aria-pressed={shenimet[id] === 'ok'}>✓</button>
               <button className="ic" style={{ color: shenimet[id] === 'veshtire' ? 'var(--ku2)' : undefined, borderColor: shenimet[id] === 'veshtire' ? 'var(--ku2)' : undefined }} onClick={() => ndrysho(id, 'veshtire')} aria-pressed={shenimet[id] === 'veshtire'}>✗</button>

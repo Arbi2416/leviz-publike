@@ -168,7 +168,7 @@ export default function Shpatulla({ gjendja, vendosGjendjen, seancat, fillo, inf
           const x = u(r.id);
           return (
             <View key={r.id} style={s.rresht}>
-              <View style={{ backgroundColor: '#12161c', borderRadius: 6 }}><Figura lloji={x.figura} madhesia={38} statike={0.5} /></View>
+              <View style={{ backgroundColor: '#12161c', borderRadius: 6 }}><Figura ushtrimi={x} madhesia={38} statike={0.5} /></View>
               <View style={{ flex: 1 }}>
                 <Text style={s.tx}>{x.emri}</Text>
                 <Text style={s.mu}>{r.doza}{r.id === fz.celesi ? ' · ushtrimi kryesor' : ''}</Text>

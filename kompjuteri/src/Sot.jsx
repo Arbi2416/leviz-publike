@@ -36,7 +36,7 @@ export default function Sot({ zgjedhjet, ndryshoZgjedhjet, program, ndertoRi, ve
     const x = u(id);
     return (
       <div className="row" key={key}>
-        <Figura lloji={x.figura} statike={figuraStatike} />
+        <Figura ushtrimi={x} statike={figuraStatike} />
         <div className="nm">{x.emri}
           <small>{x.kercim ? 'kërcim · ' : ''}{x.njeanshem ? 'çdo anë · ' : ''}shkalla {x.shkalla} · {emratEMuskujve(x.muskujt)}</small>
         </div>

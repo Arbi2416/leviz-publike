@@ -41,7 +41,7 @@ export default function Info({ id, mbyll }) {
           <button className="ic" onClick={mbyll} title="Mbyll (Esc)">✕</button>
         </div>
         <div style={{ display: 'grid', placeItems: 'center', background: '#12161c', borderRadius: 10, margin: '14px 0 4px' }}>
-          <Figura lloji={x.figura} style={{ width: 220, height: 220 }} />
+          <Figura ushtrimi={x} style={{ width: 220, height: 220 }} />
         </div>
         <div className="chips" style={{ gap: 6, marginTop: 8 }}>
           {x.pajisja.map((p) => <span key={p} className="chip statike">{PAJISJA[p] || p}</span>)}

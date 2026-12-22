@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="sq"><head><meta charset="utf-8"><title>Lëviz — mokapi 11: lëvizjet e figurës</title>
+<style>
+  body { margin: 0; background: #0a0c10; color: #e8ebf0; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; padding: 24px 28px; }
+  h1 { font-size: 21px; margin: 0 0 4px; } .nen { color: #8a93a2; margin: 0 0 18px; max-width: 980px; }
+  .rrjeta { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .k { background: #171b22; border: 1px solid #2a303b; border-radius: 10px; padding: 8px 10px; }
+  .k b { display: block; font-size: 12.5px; } .k small { color: #8a93a2; display: block; min-height: 32px; font-size: 11.5px; }
+  .k .id { color: #626b7a; font-size: 10.5px; }
+  svg { display: block; background: #12161c; border-radius: 6px; }
+  .kuadrot { display: flex; gap: 4px; }
+  .pg { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin: 0 0 14px; }
+  .ek { background: #12161c; border: 1px solid #2a303b; border-radius: 14px; padding: 16px; position: relative; }
+  .ek .et { color: #8a93a2; font-size: 11px; letter-spacing: 1px; font-weight: 600; margin-bottom: 8px; }
+  .lojtari { display: flex; gap: 18px; align-items: center; }
+  .lojtari .djathtas { flex: 1; }
+  .shiriti { font-size: 12px; letter-spacing: 1.5px; font-weight: 700; color: #5aa9ff; }
+  .shiriti.puna { color: #ff7a50; }
+  .emri { font-size: 26px; font-weight: 700; margin: 4px 0 2px; } .nent { color: #8a93a2; }
+  .unaza { position: relative; width: 120px; height: 120px; margin-top: 14px; }
+  .unaza b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 38px; font-weight: 700; }
+  .tel { width: 270px; margin: 0 auto; border: 2px solid #2a303b; border-radius: 34px; padding: 18px 14px; background: #0d1015; text-align: center; }
+  .tel .emri { font-size: 20px; }
+  .vija { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0 2px; font-size: 11px; }
+  .vija span { padding: 3px 7px; border-radius: 6px; background: #1f2530; color: #b8c0cc; }
+  .vija .n { background: #2b2440; } .vija .w { background: #3a2a22; } .vija .s { background: #1f3330; }
+  .vija .g { background: #14304d; color: #9cc9ff; font-weight: 600; }
+  .vendimet { background: #171b22; border: 1px solid #2a303b; border-radius: 10px; padding: 12px 16px; margin: 0 0 22px; }
+  .vendimet li { margin: 4px 0; } h2 { font-size: 16px; margin: 22px 0 8px; }
+</style></head><body>
+<h1>Mokapi 11 · «Përgatitu» mes ushtrimeve dhe figura e re (një ngjyrë)</h1>
+<p class="nen">Të 149 ushtrimet e bibliotekës. Gjymtyrët kanë gjatësi të fiksuara dhe lëvizin si te përshkrimi. Pamja anash për shumicën; përpara për ato që lëvizin anash (kërcimet me hapje, ngritjet anash, rrotullimet e shpatullës). Gri: muri, karrigia, dera. E verdha: llastiku.</p>
+<h2>1 · Pushimi «Përgatitu» mes ushtrimeve</h2>
+<p class="nen">Kur një ushtrim s'ka pushim para tij (te ngrohja, te shtrirjet, kur kalon nga ngrohja te puna dhe nga puna te shtrirjet, dhe te «Programet e mia» kur pushimi është 0), lojtari jep <b>5 sekonda «Përgatitu»</b>: tregon ushtrimin e radhës, figura e lëviz ngadalë që ta shohësh si bëhet, dhe bie «bip» te 3, 2, 1. Ku ka pushim (mes ushtrimeve të punës, te shpatulla), s'shtohet asgjë: pushimi tashmë tregon «Pastaj».</p>
+<div class="pg">
+  <div class="ek"><div class="et">PC · LOJTARI</div>
+    <div class="lojtari"><svg width="300" height="284" viewBox="-5 -10 110 104" data-pg="1"></svg>
+      <div class="djathtas"><div class="shiriti" data-shiriti>PËRGATITU · NGROHJA → PUNA</div><div class="emri" data-emri>Shtytje në mur</div><div class="nent" data-nent>40 s · Tjetri pas 5 sekondash</div>
+        <div class="unaza"><svg width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#2a303b" stroke-width="6"/><circle data-unaza cx="50" cy="50" r="45" fill="none" stroke="#5aa9ff" stroke-width="6" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg><b data-num>5</b></div>
+      </div></div></div>
+  <div class="ek"><div class="et">IPHONE · LOJTARI</div>
+    <div class="tel"><div class="shiriti" data-shiriti>PËRGATITU</div><svg width="220" height="208" viewBox="-5 -10 110 104" data-pg="1"></svg><div class="emri" data-emri>Shtytje në mur</div><div class="nent" data-nent>40 s</div><div style="font-size:42px;font-weight:700;margin-top:6px" data-num>5</div></div></div>
+</div>
+<div class="ek" style="margin-bottom:14px"><div class="et">KU SHTOHET (PROGRAMI 20 MIN, SI SOT)</div>
+  <div class="vija"><b style="width:70px">Sot:</b><span class="n">Ngrohja 30</span><span class="n">30</span><span class="n">30</span><span class="n">30</span><span class="w">Puna 40</span><span>P 20</span><span class="w">40</span><span>…</span><span class="w">40</span><span class="s">Shtrirja 60</span><span class="s">30</span><span class="s">30</span></div>
+  <div class="vija"><b style="width:70px">Me të:</b><span class="n">Ngrohja 25</span><span class="g">5</span><span class="n">25</span><span class="g">5</span><span class="n">25</span><span class="g">5</span><span class="n">25</span><span class="g">5</span><span class="w">Puna 40</span><span>P 20</span><span class="w">40</span><span>…</span><span class="w">40</span><span class="g">5</span><span class="s">Shtrirja 55</span><span class="g">5</span><span class="s">25</span><span class="g">5</span><span class="s">25</span></div>
+  <p class="nen" style="margin:8px 0 0">7 kalime × 5 s = 35 s (blu). Propozimi: këto 35 s merren nga ngrohja (20 s) dhe shtrirjet (15 s), që programi të mbetet <b>saktë sa minutat që zgjedh</b> (rregull që provat e mbajnë). Puna nuk preket. Para ushtrimit të parë mbetet «Bëhu gati» 5 s si sot.</p></div>
+<div class="vendimet"><b>Për të vendosur:</b><ol>
+  <li>Sa sekonda «Përgatitu»: <b>5</b> (propozimi), 10 apo 15?</li>
+  <li>Brenda minutave të zgjedhura (propozimi) apo mbi to (p.sh. 20 min bëhen 20:35)?</li>
+  <li>Te «Programet e mia» me pushim 0: të dalë «Përgatitu» edhe aty (propozimi: po)?</li></ol></div>
+<h2>2 · Figura e re për çdo ushtrim</h2>
+<div class="rrjeta" id="rrjeta"></div>
+<script>
+// Lëvizjet e figurës, ushtrim për ushtrim. TË NJËJTAT për PC-në (SVG) dhe iPhone-in (View).
+//
+// Figura është skelet me gjatësi të fiksuara (trupi 30, kofsha 19, kërciri 19, krahu 15, parakrahu 13,
+// shputa 5, qafa 8). Çdo kuadër jep ijën `p`, drejtimin e trupit `t` (gradë: 0 = përpara/djathtas,
+// 90 = poshtë, -90 = lart, 180 = mbrapa) dhe për çdo gjymtyrë ose pikën ku arrin (dora/shputa, IK me dy kocka)
+// ose këndet e saj (FK). Mes kuadrove interpolohen KËTO vlera, jo pikat: gjymtyrët s'zgjaten e s'shkurtohen.
+// Pamja anash: figura shikon djathtas; L = ana afër, R = ana larg. Pamja përpara (`para`): L djathtas në ekran.
+// Vizatuar me kod, pa asnjë material të huaj.
+
+const GJ = { trupi: 30, qafa: 8, kofsha: 19, kerciri: 19, krahu: 15, parakrahu: 13, shputa: 5 };
+const G = 87.5; // nyja e kyçit/dorës mbi dysheme
+const SH = 84; // trupi i shtrirë
+
+const rad = (d) => (d * Math.PI) / 180;
+const dir = (d) => [Math.cos(rad(d)), Math.sin(rad(d))];
+const rot = ([x, y], d) => { const c = Math.cos(rad(d)), s = Math.sin(rad(d)); return [x * c - y * s, x * s + y * c]; };
+const shto = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k];
+const gjat = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+
+/** Dy kocka (a, b) nga rrënja te caku; g = +1/-1 zgjedh anën e nyjes së mesit (gjuri: -1 përpara, bërryli: +1 mbrapa). */
+function ik(r, cak, a, b, g) {
+  let d = gjat(r, cak);
+  const v = d > 1e-6 ? [(cak[0] - r[0]) / d, (cak[1] - r[1]) / d] : [0, 1];
+  d = Math.min(Math.max(d, Math.abs(a - b) + 0.01), a + b - 0.001);
+  const A = Math.acos(Math.min(1, Math.max(-1, (a * a + d * d - b * b) / (2 * a * d))));
+  const mes = shto(r, rot(v, (g * A * 180) / Math.PI), a);
+  return [mes, shto(r, v, d)];
+}
+function fk(r, [k1, k2], a, b) { const mes = shto(r, dir(k1), a); return [mes, shto(mes, dir(k2), b)]; }
+
+/** Nga kuadri (vlerat) te pikat e figurës. */
+function zgjidh(s) {
+  const t = s.t ?? -90;
+  let p = s.p;
+  const n = s.n ?? shto(p, dir(t), GJ.trupi);
+  if (s.n) { const d = gjat(s.p, s.n) || 1; p = shto(n, [(s.p[0] - n[0]) / d, (s.p[1] - n[1]) / d], GJ.trupi); }
+  const tt = Math.atan2(n[1] - p[1], n[0] - p[0]) * 180 / Math.PI;
+  const h = s.h ?? shto(n, dir(tt + (s.k ?? 0)), GJ.qafa);
+  const v = [(n[0] - p[0]) / gjat(p, n), (n[1] - p[1]) / gjat(p, n)];
+  const m = shto([(p[0] + n[0]) / 2, (p[1] + n[1]) / 2], [-v[1], v[0]], -(s.kurriz ?? 0));
+  const kemba = (an) => (s['l' + an] ? fk(p, s['l' + an], GJ.kofsha, GJ.kerciri) : ik(p, s['f' + an], GJ.kofsha, GJ.kerciri, s['g' + an] ?? -1));
+  const krahu = (an) => (s['a' + an] ? fk(n, s['a' + an], GJ.krahu, GJ.parakrahu) : ik(n, s['w' + an], GJ.krahu, GJ.parakrahu, s['b' + an] ?? 1));
+  const [kL, fL] = kemba('L'), [kR, fR] = kemba('R'), [eL, wL] = krahu('L'), [eR, wR] = krahu('R');
+  const maja = (k, f, an) => {
+    if (s.pamje === 'para' || s.pamje === 'lart') return shto(f, [f[0] >= p[0] ? 1 : -1, 0], 3.5);
+    const d = Math.atan2(f[1] - k[1], f[0] - k[0]) * 180 / Math.PI;
+    return shto(f, dir(d - 90 + (s['m' + an] ?? 0)), GJ.shputa);
+  };
+  return { pamje: s.pamje || 'anash', h, n, m, p, kL, fL, tL: maja(kL, fL, 'L'), kR, fR, tR: maja(kR, fR, 'R'), eL, wL, eR, wR };
+}
+
+// ── Interpolimi i kuadrove ──────────────────────────────────────────────────────────────────────────
+const KENDET = new Set(['t', 'k', 'lL', 'lR', 'aL', 'aR']);
+const kendi = (a, b, u) => { let d = ((b - a + 540) % 360) - 180; return a + d * u; };
+function perzie(A, B, u) {
+  const o = {};
+  const PAREZG = { kurriz: 0, k: 0, mL: 0, mR: 0 };
+  for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) {
+    const a = A[k] ?? B[k] ?? PAREZG[k], b = B[k] ?? (k in PAREZG ? PAREZG[k] : a);
+    if (a === undefined) continue;
+    if (A[k] === undefined && k in PAREZG) { o[k] = PAREZG[k] + (b - PAREZG[k]) * u; continue; }
+    if (typeof a === 'number') o[k] = KENDET.has(k) ? kendi(a, b, u) : a + (b - a) * u;
+    else if (Array.isArray(a) && typeof a[0] === 'number') o[k] = KENDET.has(k) ? a.map((x, i) => kendi(x, b[i], u)) : a.map((x, i) => x + (b[i] - x) * u);
+    else if (k === 'din') o[k] = a.map((vija, i) => vija.map((pt, j) => (Array.isArray(pt) && Array.isArray(b[i]?.[j]) ? [pt[0] + (b[i][j][0] - pt[0]) * u, pt[1] + (b[i][j][1] - pt[1]) * u] : pt)));
+    else o[k] = u < 0.5 ? a : b;
+  }
+  return o;
+}
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+const kendiMes = (a, b) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+/** Dy kuadro me të njëjtën formë: kur njëri jep pikën (IK) dhe tjetri këndet (FK), ose njëri `n` e tjetri `t`,
+ *  të dy kthehen në kënde, që lëvizja të jetë rrotullim dhe jo kërcim. */
+function njesoj(A, B) {
+  const a = { ...A }, b = { ...B };
+  const qa = zgjidh(A), qb = zgjidh(B);
+  if (!(a.n && b.n)) {
+    a.t = kendiMes(qa.p, qa.n); b.t = kendiMes(qb.p, qb.n);
+    a.k = kendiMes(qa.n, qa.h) - a.t; b.k = kendiMes(qb.n, qb.h) - b.t;
+    delete a.n; delete b.n;
+  }
+  for (const [cak, fk_, rr, mes, fund] of [['fL', 'lL', 'p', 'kL', 'fL'], ['fR', 'lR', 'p', 'kR', 'fR'], ['wL', 'aL', 'n', 'eL', 'wL'], ['wR', 'aR', 'n', 'eR', 'wR']]) {
+    if (a[cak] && b[cak] && !a[fk_] && !b[fk_]) continue;
+    a[fk_] = [kendiMes(qa[rr], qa[mes]), kendiMes(qa[mes], qa[fund])];
+    b[fk_] = [kendiMes(qb[rr], qb[mes]), kendiMes(qb[mes], qb[fund])];
+    delete a[cak]; delete b[cak];
+  }
+  return [a, b];
+}
+
+/** Kuadri në kohën `sek` (sekonda), cikël i pafund. */
+function kuadriNe(lev, sek) {
+  const K = lev.k, N = K.length;
+  if (N === 1) return K[0];
+  const kohet = lev.kohet || K.map(() => lev.r ?? 1.2);
+  const cikli = kohet.reduce((a, b) => a + b, 0);
+  let x = ((sek % cikli) + cikli) % cikli, i = 0;
+  while (i < N - 1 && x > kohet[i]) { x -= kohet[i]; i++; }
+  const [A, B] = njesoj(K[i], K[(i + 1) % N]);
+  return perzie(A, B, ease(Math.min(1, x / kohet[i])));
+}
+/** Pika e ciklit 0–1 (për figurat e palëvizshme në lista). */
+function kuadriNePjese(lev, pjesa) {
+  const kohet = lev.kohet || lev.k.map(() => lev.r ?? 1.2);
+  return kuadriNe(lev, Math.min(0.999, Math.max(0, pjesa)) * kohet.reduce((a, b) => a + b, 0));
+}
+/** Pikat + vijat e gjalla (llastiku, litari) të një kuadri. */
+function vizatimi(kuadri) {
+  const q = zgjidh(kuadri);
+  const din = (kuadri.din || []).map((vija) => vija.map((pt) => (typeof pt === 'string' ? q[pt] : pt)));
+  return { ...q, din, llojiDin: kuadri.llojiDin || 'llastik' };
+}
+
+// ── Ndihmës për kuadrot ─────────────────────────────────────────────────────────────────────────────
+const kopjo = (o, ndr = {}) => baza(o, ndr);
+const zhvendos = (o, dx, dy) => {
+  const r = { ...o };
+  for (const k of ['p', 'n', 'h', 'fL', 'fR', 'wL', 'wR']) if (r[k]) r[k] = [r[k][0] + dx, r[k][1] + dy];
+  return r;
+};
+// Objektet (gri): muri, karrigia, dera.
+const MUR = (x) => [[x, -6], [x, 89]];
+const KARRIGE = (x1, x2, sipri = 66, shpinore = 'majtas') => {
+  const xs = shpinore === 'majtas' ? x1 : x2;
+  return [[[x1, sipri], [x2, sipri]], [[x1 + 2, sipri], [x1 + 2, 89]], [[x2 - 2, sipri], [x2 - 2, 89]], ...(shpinore ? [[[xs + (shpinore === 'majtas' ? 2 : -2), sipri], [xs, sipri - 26]]] : [])];
+};
+const DERA = (x) => [[[x, -6], [x, 89]], [[x - 4, -6], [x - 4, 89]]];
+
+// ── Pozat bazë ──────────────────────────────────────────────────────────────────────────────────────
+// Kur jepet dora (wL) a këmba me kënde (lL), vlera e parazgjedhur e kundërt hiqet.
+function baza(def, o) {
+  const r = { ...def, ...o };
+  for (const an of ['L', 'R']) {
+    if (o['w' + an] && !o['a' + an]) delete r['a' + an];
+    if (o['a' + an] && !o['w' + an]) delete r['w' + an];
+    if (o['l' + an] && !o['f' + an]) delete r['f' + an];
+    if (o['f' + an] && !o['l' + an]) delete r['l' + an];
+  }
+  for (const k of Object.keys(r)) if (r[k] === undefined) delete r[k];
+  return r;
+}
+const KEMBE = (o = {}) => baza({ p: [50, 49.5], t: -90, k: 0, fL: [52, G], fR: [48, G], aL: [95, 88], aR: [88, 92] }, o);
+const PARA = (o = {}) => baza({ pamje: 'para', p: [50, 49.5], t: -90, k: 0, fL: [55, G], fR: [45, G], gL: -1, gR: 1, aL: [78, 86], aR: [102, 94] }, o);
+const SHPINE = (o = {}) => baza({ p: [52, SH], t: 180, k: 0, fL: [74, G], fR: [72, G], aL: [6, 2], aR: [4, 0] }, o);
+const LART = (o = {}) => baza({ pamje: 'lart', p: [37, 45], t: 0, k: 0, fL: [0, 49], fR: [0, 41], aL: [165, 170], aR: [-165, -170] }, o);
+const BARKAS = (o = {}) => baza({ p: [46, SH], t: 0, k: 0, fL: [10, SH + 1], fR: [12, SH + 1], aL: [175, 178], aR: [176, 179] }, o);
+
+// ── Lëvizjet sipas llojit ───────────────────────────────────────────────────────────────────────────
+const SQUAT_POSHTE = (o = {}) => KEMBE({ p: [36, 66], t: -58, aL: [-4, -4], aR: [0, 0], ...o });
+const squat = (o = {}) => ({ k: [KEMBE({ aL: [92, 88], aR: [88, 86] }), SQUAT_POSHTE(o)], r: 1.2 });
+
+function lunge({ mbrapa = true, karrige = false } = {}) {
+  const lart = KEMBE({ aL: [95, 90], aR: [85, 88] });
+  const poshte = mbrapa
+    ? KEMBE({ p: [44, 66], fL: [54, G], fR: [24, G - 1.5], mR: 55, aL: [100, 90], aR: [80, 85] })
+    : KEMBE({ p: [56, 66], fL: [72, G], fR: [42, G - 1.5], mR: 55, aL: [100, 90], aR: [80, 85] });
+  if (!karrige) return { k: [lart, poshte] };
+  const dore = (o) => kopjo(o, { aL: undefined, wL: [80, 41], bL: 1 });
+  return { k: [dore(lart), dore(poshte)], o: KARRIGE(76, 92, 66, 'majtas') };
+}
+const SPLIT = (y) => KEMBE({ p: [46, y], fL: [62, G], fR: [30, G - 1.5], mR: 55, aL: [96, 90], aR: [84, 88] });
+
+const URA_POSHTE = (o = {}) => SHPINE({ n: [22, SH], ...o });
+const URA_LART = (o = {}) => SHPINE({ n: [22, SH], p: [48, 67], ...o });
+
+const SHTYTJE_LART = (o = {}) => ({ p: [42, 66], n: [72, 61], k: 8, fL: [6, G - 2], fR: [8, G - 2], mL: 60, mR: 60, wL: [74, G], wR: [72, G], bL: 1, bR: 1, ...o });
+const SHTYTJE_POSHTE = (o = {}) => ({ p: [42, 76], n: [72, 78], k: 2, fL: [6, G - 2], fR: [8, G - 2], mL: 60, mR: 60, wL: [74, G], wR: [72, G], bL: 1, bR: 1, ...o });
+
+const DARRASE = (o = {}) => ({ p: [40, 74], n: [70, 72], k: 6, fL: [3, G - 2], fR: [5, G - 2], mL: 60, mR: 60, wL: [84, G], wR: [82, G], bL: 1, bR: 1, ...o });
+const DARRASE_LART = (o = {}) => ({ p: [42, 66], n: [72, 61], k: 8, fL: [6, G - 2], fR: [8, G - 2], mL: 60, mR: 60, wL: [74, G], wR: [72, G], bL: 1, bR: 1, ...o });
+const KATER = (o = {}) => ({ p: [42, 68.5], n: [71, 59.5], k: 10, lL: [90, 180], lR: [92, 182], mL: 90, mR: 90, wL: [72, G], wR: [70, G], ...o });
+
+const LLASTIK = 'llastik', LITAR = 'litar';
+const llastik = (...vija) => ({ din: vija, llojiDin: LLASTIK });
+
+// Kërcim: e gjithë figura lart.
+const ajer = (o, dy = 9) => zhvendos(o, 0, -dy);
+
+// ── Ushtrimet ───────────────────────────────────────────────────────────────────────────────────────
+const L = {};
+
+// Këmbët
+L['ulje-ne-karrige'] = { k: [KEMBE({ p: [44, 49.5], fL: [54, G], fR: [50, G], aL: [92, 88], aR: [88, 86] }), KEMBE({ p: [33, 63], t: -60, fL: [54, G], fR: [50, G], aL: [-4, -4], aR: [0, 0] })], kohet: [3, 1.2], o: KARRIGE(14, 34, 66, 'majtas') };
+L['squat'] = squat();
+L['squat-tempo'] = { ...squat(), kohet: [4, 1.2] };
+L['squat-pauze'] = { k: [KEMBE({ aL: [92, 88], aR: [88, 86] }), SQUAT_POSHTE(), SQUAT_POSHTE()], kohet: [2, 1.5, 1] };
+L['squat-llastik'] = { k: [
+  KEMBE({ aL: [120, -60], aR: [118, -58], ...llastik(['fL', 'wL'], ['fR', 'wR']) }),
+  SQUAT_POSHTE({ aL: [150, -40], aR: [148, -38], ...llastik(['fL', 'wL'], ['fR', 'wR']) }),
+] };
+L['pistol-ne-karrige'] = { k: [
+  KEMBE({ p: [46, 49.5], fL: [52, G], lR: [80, 88], aL: [0, 0], aR: [0, 0] }),
+  KEMBE({ p: [33, 63], t: -55, fL: [52, G], lR: [10, 10], aL: [-2, -2], aR: [2, 2] }),
+], kohet: [3, 1.5], o: KARRIGE(12, 32, 66, 'majtas') };
+L['pistol'] = { k: [
+  KEMBE({ p: [46, 49.5], fL: [52, G], lR: [80, 88], aL: [0, 0], aR: [0, 0] }),
+  KEMBE({ p: [38, 74], t: -52, fL: [52, G], lR: [2, 2], aL: [0, 0], aR: [4, 4] }),
+], kohet: [3, 1.5] };
+L['hap-mbrapa-mbeshtetje'] = lunge({ karrige: true });
+L['split-squat'] = { k: [SPLIT(51), SPLIT(67)] };
+L['lunge-mbrapa'] = { k: [KEMBE({ aL: [95, 90], aR: [85, 88] }), lunge().k[1], KEMBE({ aL: [95, 90], aR: [85, 88] }),
+  kopjo(lunge().k[1], { fL: [24, G - 1.5], fR: [54, G], mL: 55, mR: 0 })] };
+L['lunge-perpara'] = { k: [KEMBE({ aL: [95, 90], aR: [85, 88] }), lunge({ mbrapa: false }).k[1]] };
+L['bullgare'] = { k: [
+  KEMBE({ p: [46, 52], fL: [62, G], fR: [22, 63], mR: 70, aL: [96, 90], aR: [84, 88] }),
+  KEMBE({ p: [44, 67], fL: [62, G], fR: [22, 63], mR: 70, aL: [96, 90], aR: [84, 88] }),
+], o: KARRIGE(12, 28, 66, null) };
+L['lunge-kercim'] = { k: [
+  SPLIT(66),
+  ajer(KEMBE({ p: [46, 52], fL: [54, G - 6], fR: [38, G - 6], mL: 40, mR: 40, aL: [-30, -60], aR: [200, 140] }), 6),
+  kopjo(SPLIT(66), { fL: [30, G - 1.5], fR: [62, G], mL: 55, mR: 0 }),
+  ajer(KEMBE({ p: [46, 52], fL: [38, G - 6], fR: [54, G - 6], mL: 40, mR: 40, aL: [200, 140], aR: [-30, -60] }), 6),
+], kohet: [0.5, 0.5, 0.5, 0.5] };
+L['ura'] = { k: [URA_POSHTE(), URA_LART()] };
+L['ura-llastik'] = { k: [URA_POSHTE({ ...llastik(['kL', 'kR']) }), URA_LART({ ...llastik(['kL', 'kR']) })] };
+L['hip-thrust'] = { k: [
+  SHPINE({ n: [27, 63], p: [40, 84], k: -30, fL: [70, G], fR: [68, G], aL: [-170, 10], aR: [-172, 8] }),
+  SHPINE({ n: [27, 63], p: [55, 63], k: -10, fL: [70, G], fR: [68, G], aL: [-170, 10], aR: [-172, 8] }),
+], o: KARRIGE(6, 28, 66, null) };
+L['ura-njekembe'] = { k: [URA_POSHTE({ fR: undefined, lR: [-50, -50] }), URA_LART({ fR: undefined, lR: [-22, -22] })] };
+L['hip-thrust-njekembe'] = { k: [
+  SHPINE({ n: [27, 63], p: [40, 84], k: -30, fL: [70, G], lR: [-40, -40], aL: [-170, 10], aR: [-172, 8] }),
+  SHPINE({ n: [27, 63], p: [55, 63], k: -10, fL: [70, G], lR: [0, 0], aL: [-170, 10], aR: [-172, 8] }),
+], o: KARRIGE(6, 28, 66, null) };
+L['good-morning-llastik'] = { k: [
+  KEMBE({ aL: [140, -60], aR: [138, -62], ...llastik(['fL', 'wL']) }),
+  KEMBE({ p: [42, 52], t: -8, k: 6, fL: [52, G], fR: [48, G], aL: [-150, 50], aR: [-152, 48], ...llastik(['fL', 'wL']) }),
+] };
+L['rdl-njekembe'] = { k: [
+  KEMBE({ p: [50, 50], fL: [52, G], lR: [92, 92], aL: [92, 90], aR: [88, 88] }),
+  KEMBE({ p: [48, 51], t: -6, k: 4, fL: [52, G], lR: [182, 182], aL: [88, 88], aR: [92, 92] }),
+], kohet: [2, 1.2] };
+L['ngritje-anash-shtrire'] = { k: [
+  { pamje: 'para', p: [50, SH - 2], n: [20, SH - 2], k: -10, fL: [88, G - 2], fR: [88, G], aL: [-120, 60], aR: [-150, 30] },
+  { pamje: 'para', p: [50, SH - 2], n: [20, SH - 2], k: -10, fL: [84, 62], fR: [88, G], aL: [-120, 60], aR: [-150, 30] },
+] };
+L['ecje-anash-llastik'] = { k: [
+  PARA({ p: [50, 55], t: -82, fL: [57, G], fR: [43, G], aL: [60, 120], aR: [120, 60], ...llastik(['kL', 'kR']) }),
+  PARA({ p: [44, 55], t: -82, fL: [57, G], fR: [30, G], aL: [60, 120], aR: [120, 60], ...llastik(['kL', 'kR']) }),
+  PARA({ p: [38, 55], t: -82, fL: [44, G], fR: [30, G], aL: [60, 120], aR: [120, 60], ...llastik(['kL', 'kR']) }),
+  PARA({ p: [44, 55], t: -82, fL: [57, G], fR: [30, G], aL: [60, 120], aR: [120, 60], ...llastik(['kL', 'kR']) }),
+] };
+L['lunge-anash'] = { k: [
+  PARA({ p: [50, 53], fL: [74, G], fR: [26, G], aL: [80, 90], aR: [100, 90] }),
+  PARA({ p: [38, 66], t: -76, fL: [74, G], fR: [26, G], gR: 1, aL: [60, 70], aR: [70, 60] }),
+] };
+L['squat-kozak'] = { k: [
+  PARA({ p: [50, 53], fL: [76, G], fR: [24, G], aL: [80, 90], aR: [100, 90] }),
+  PARA({ p: [34, 76], t: -80, fL: [78, G - 2], fR: [26, G], gR: 1, wL: [44, 52], wR: [42, 53] }),
+] };
+L['ngritje-pulpash'] = { k: [KEMBE({ p: [52, 49.5], fL: [54, G], fR: [52, G], wL: [86, 36], wR: [86, 38] }), KEMBE({ p: [53, 43], fL: [55.5, G - 6.5], fR: [53.5, G - 6.5], mL: 65, mR: 65, wL: [86, 30], wR: [86, 32] })], o: [MUR(88)] };
+L['ngritje-pulpash-njekembe'] = { k: [
+  KEMBE({ fL: [52, G], lR: [110, 160], wL: [86, 32], aL: undefined, aR: [85, 88] }),
+  KEMBE({ p: [53, 43], fL: [55.5, G - 6.5], mL: 65, lR: [110, 160], wL: [86, 26], aL: undefined, aR: [85, 88] }),
+], o: [MUR(88)] };
+L['ulje-pas-murit'] = { k: [
+  KEMBE({ p: [34, 68], t: -90, n: [33, 38], fL: [54, G], fR: [52, G], aL: [92, 60], aR: [90, 60] }),
+  KEMBE({ p: [34, 68.5], t: -90, n: [33, 38.5], fL: [54, G], fR: [52, G], aL: [92, 60], aR: [90, 60] }),
+], r: 2, o: [MUR(29)] };
+L['ulje-pas-murit-njekembe'] = { k: [
+  KEMBE({ p: [34, 68], n: [33, 38], fL: [54, G], lR: [0, 0], aL: [92, 60], aR: [90, 60] }),
+  KEMBE({ p: [34, 68.5], n: [33, 38.5], fL: [54, G], lR: [0, 2], aL: [92, 60], aR: [90, 60] }),
+], r: 2, o: [MUR(29)] };
+L['skater'] = { k: [
+  PARA({ p: [32, 58], t: -72, fL: [24, G], fR: [40, 80], gL: -1, aL: [150, 120], aR: [40, 60] }),
+  ajer(PARA({ p: [50, 47], t: -90, fL: [54, G - 6], fR: [46, G - 6], aL: [100, 100], aR: [80, 80] }), 8),
+  PARA({ p: [68, 58], t: -108, fL: [60, 80], fR: [76, G], gR: 1, aL: [140, 120], aR: [30, 60] }),
+  ajer(PARA({ p: [50, 47], t: -90, fL: [54, G - 6], fR: [46, G - 6], aL: [100, 100], aR: [80, 80] }), 8),
+], kohet: [0.45, 0.45, 0.45, 0.45] };
+L['squat-kercim'] = { k: [
+  KEMBE({ aL: [92, 88], aR: [88, 86] }),
+  SQUAT_POSHTE({ p: [38, 62], aL: [150, 150], aR: [146, 146] }),
+  ajer(KEMBE({ fL: [52, G], fR: [48, G], mL: 60, mR: 60, aL: [-80, -85], aR: [-84, -88] }), 12),
+], kohet: [0.8, 0.45, 0.6] };
+
+// Krahët: shtytje
+L['shtytje-mur'] = { k: [
+  KEMBE({ p: [52, 51], t: -76, fL: [42, G], fR: [41, G], wL: [86, 24], wR: [86, 26] }),
+  KEMBE({ p: [55, 52], t: -64, fL: [42, G], fR: [41, G], mL: 25, mR: 25, wL: [86, 24], wR: [86, 26] }),
+], kohet: [2, 1.2], o: [MUR(88)] };
+L['ng-shtytje-mur'] = { k: [L['shtytje-mur'].k[0], KEMBE({ p: [54, 51.5], t: -70, fL: [42, G], fR: [41, G], mL: 12, mR: 12, wL: [86, 24], wR: [86, 26] })], kohet: [1.2, 1.2], o: [MUR(88)] };
+L['rh-shtytje-plus-mur'] = { k: [
+  L['shtytje-mur'].k[0],
+  KEMBE({ p: [53, 51], t: -74, fL: [42, G], fR: [41, G], wL: [86, 24], wR: [86, 26] }),
+], o: [MUR(88)] };
+const PJERRET = (o) => ({ p: [51.2, 59.1], t: -48.4, k: 8, fL: [26, G], fR: [28, G], mL: 60, mR: 60, wL: [76, 64], wR: [74, 64], ...o });
+const PJERRET_POSHTE = PJERRET({ p: [55.9, 64.1], t: -38, k: 0 });
+L['shtytje-karrige'] = { k: [PJERRET(), PJERRET_POSHTE], kohet: [2, 1.2], o: KARRIGE(68, 90, 66, 'djathtas') };
+L['shtytje-ngushte-karrige'] = L['shtytje-karrige'];
+L['rh-shtytje-plus-karrige'] = { k: [PJERRET(), PJERRET({ p: [52.2, 59.9], t: -46.5 })], o: KARRIGE(68, 90, 66, 'djathtas') };
+const GJUNJE = (o) => ({ p: [46.5, 76.9], t: -33.9, k: 8, lL: [146.1, 190], lR: [147, 192], wL: [74, G], wR: [72, G], ...o });
+L['shtytje-gjunje'] = { k: [GJUNJE(), GJUNJE({ p: [49.1, 82.6], t: -15, k: 2, lL: [165, 190], lR: [166, 192] })], kohet: [2, 1.2] };
+L['shtytje'] = { k: [SHTYTJE_LART(), SHTYTJE_POSHTE()], kohet: [2, 1.2] };
+L['shtytje-tempo'] = { k: [SHTYTJE_LART(), SHTYTJE_POSHTE()], kohet: [3, 1.2] };
+L['shtytje-diamant'] = { k: [SHTYTJE_LART({ wL: [72, G], wR: [70, G] }), SHTYTJE_POSHTE({ wL: [72, G], wR: [70, G] })], kohet: [2, 1.2] };
+L['shtytje-archer'] = { k: [SHTYTJE_LART({ wR: [86, G] }), SHTYTJE_POSHTE({ n: [70, 77], wR: [92, G], bR: -1 })], kohet: [2, 1.2] };
+L['shtytje-kembet-lart'] = { k: [
+  { p: [40.95, 61.1], t: -2.9, k: 8, fL: [3, 63], fR: [5, 63], mL: 70, mR: 70, wL: [74, G], wR: [72, G] },
+  { p: [40.2, 70.6], t: 11.5, k: 0, fL: [3, 63], fR: [5, 63], mL: 70, mR: 70, wL: [74, G], wR: [72, G] },
+], kohet: [2, 1.2], o: KARRIGE(-3, 13, 66, null) };
+L['pike'] = { k: [
+  { p: [40, 52], n: [62, 72], k: 5, fL: [28, G], fR: [30, G], mL: 30, mR: 30, wL: [84, G], wR: [82, G] },
+  { p: [42, 54], n: [66, 79], k: 10, fL: [28, G], fR: [30, G], mL: 30, mR: 30, wL: [84, G], wR: [82, G] },
+], kohet: [2, 1.2] };
+L['pike-kembet-lart'] = { k: [
+  { p: [44, 38], t: 62, k: 5, fL: [16, 63], fR: [18, 63], mL: 70, mR: 70, wL: [70, G], wR: [68, G] },
+  { p: [46, 48], t: 80, k: 10, fL: [16, 63], fR: [18, 63], mL: 70, mR: 70, wL: [70, G], wR: [68, G] },
+], kohet: [2, 1.2], o: KARRIGE(4, 24, 66, null) };
+L['dips-karrige'] = { k: [
+  { p: [40, 68], t: -88, k: 0, fL: [74, G], fR: [72, G], wL: [32, 64], wR: [30, 64], bL: -1, bR: -1 },
+  { p: [40, 80], t: -84, k: 0, fL: [74, G], fR: [72, G], wL: [32, 64], wR: [30, 64], bL: -1, bR: -1 },
+], kohet: [2, 1.2], o: KARRIGE(14, 34, 66, 'majtas') };
+L['burpee-pa-kercim'] = { k: [
+  KEMBE({ aL: [92, 88], aR: [88, 86] }),
+  KEMBE({ p: [38, 76], t: -30, k: 30, fL: [44, G], fR: [42, G], mL: 30, mR: 30, wL: [66, G], wR: [64, G] }),
+  kopjo(SHTYTJE_LART(), { fL: [8, G - 2], fR: [12, G - 2] }),
+  KEMBE({ p: [38, 76], t: -30, k: 30, fL: [44, G], fR: [42, G], mL: 30, mR: 30, wL: [66, G], wR: [64, G] }),
+], kohet: [0.9, 0.9, 0.9, 0.9] };
+L['burpee'] = { k: [
+  KEMBE({ wL: [58, 66], wR: [56, 66], aL: undefined, aR: undefined }),
+  KEMBE({ p: [38, 76], t: -30, k: 30, fL: [44, G], fR: [42, G], mL: 30, mR: 30, wL: [66, G], wR: [64, G] }),
+  kopjo(SHTYTJE_LART(), { fL: [8, G - 2], fR: [12, G - 2] }),
+  KEMBE({ p: [38, 76], t: -30, k: 30, fL: [44, G], fR: [42, G], mL: 30, mR: 30, wL: [66, G], wR: [64, G] }),
+  ajer(KEMBE({ fL: [52, G], fR: [48, G], mL: 60, mR: 60, wL: [56, -10], wR: [54, -10], aL: undefined, aR: undefined }), 10),
+], kohet: [0.6, 0.6, 0.6, 0.6, 0.6] };
+
+// Krahët: llastiku
+const DERA_X = 96;
+L['shtyrje-gjoksi-llastik'] = { k: [
+  KEMBE({ wL: [62, 30], wR: [60, 31], ...llastik(['wL', [4, 30]]) }),
+  KEMBE({ wL: [78, 28], wR: [76, 29], ...llastik(['wL', [4, 30]]) }),
+], o: DERA(6) };
+L['triceps-llastik'] = { k: [
+  KEMBE({ t: -86, wL: [62, 30], wR: [60, 31], bL: -1, bR: -1, ...llastik(['wL', [DERA_X - 2, -4]]) }),
+  KEMBE({ t: -86, wL: [58, 56], wR: [56, 57], bL: 1, bR: 1, ...llastik(['wL', [DERA_X - 2, -4]]) }),
+], o: DERA(DERA_X) };
+const KURL = (lart) => KEMBE({ aL: lart ? [88, -40] : [88, 86], aR: lart ? [86, -42] : [86, 84], ...llastik(['fL', 'wL']) });
+L['kurl-llastik'] = { k: [KURL(false), KURL(true)] };
+L['kurl-llastik-rende'] = L['kurl-llastik'];
+L['ngritje-anash-llastik'] = { k: [
+  PARA({ aL: [80, 86], aR: [100, 94], ...llastik(['fL', 'wL'], ['fR', 'wR']) }),
+  PARA({ aL: [-2, -4], aR: [182, 184], ...llastik(['fL', 'wL'], ['fR', 'wR']) }),
+] };
+L['hapje-llastiku'] = { k: [
+  PARA({ aL: [86, 88], aR: [94, 92], ...llastik(['wL', 'wR']) }),
+  PARA({ aL: [44, 42], aR: [136, 138], ...llastik(['wL', 'wR']) }),
+] };
+L['ng-hapje-llastiku'] = L['hapje-llastiku'];
+L['hapje-llastiku-perpara'] = { k: [
+  PARA({ aL: [70, 120], aR: [110, 60], ...llastik(['wL', 'wR']) }),
+  PARA({ aL: [0, 0], aR: [180, 180], ...llastik(['wL', 'wR']) }),
+] };
+L['ng-hapje-gjoksi'] = { k: [PARA({ aL: [70, 120], aR: [110, 60] }), PARA({ aL: [0, 0], aR: [180, 180] })] };
+const ROW = (mbrapa) => KEMBE({ t: -88, wL: mbrapa ? [50, 44] : [74, 40], wR: mbrapa ? [48, 45] : [72, 41], ...llastik(['wL', [DERA_X - 2, 40]]) });
+L['terheqje-llastik'] = { k: [ROW(false), ROW(true)] };
+L['terheqje-llastik-pauze'] = { k: [ROW(false), ROW(true), ROW(true)], kohet: [1.2, 3, 1.2] };
+L['terheqje-llastik-njedore'] = { k: [kopjo(ROW(false), { wR: undefined, aR: [88, 90] }), kopjo(ROW(true), { wR: undefined, aR: [88, 90] })] };
+for (const id of ['terheqje-llastik', 'terheqje-llastik-pauze', 'terheqje-llastik-njedore']) L[id].o = DERA(DERA_X);
+L['face-pull'] = { k: [
+  KEMBE({ t: -88, wL: [76, 14], wR: [74, 15], ...llastik(['wL', [DERA_X - 2, 12]]) }),
+  KEMBE({ t: -88, wL: [56, 10], wR: [54, 11], bL: 1, bR: 1, ...llastik(['wL', [DERA_X - 2, 12]]) }),
+], o: DERA(DERA_X) };
+L['shtyrje-mbi-koke-llastik'] = { k: [
+  PARA({ aL: [10, -80], aR: [170, -100], ...llastik(['fL', 'wL'], ['fR', 'wR']) }),
+  PARA({ aL: [-80, -84], aR: [-100, -96], ...llastik(['fL', 'wL'], ['fR', 'wR']) }),
+] };
+L['pallof'] = { k: [
+  KEMBE({ fL: [56, G], fR: [44, G], wL: [60, 32], wR: [58, 33], ...llastik(['wL', [10, 32]]) }),
+  KEMBE({ fL: [56, G], fR: [44, G], wL: [78, 30], wR: [76, 31], ...llastik(['wL', [10, 32]]) }),
+], o: DERA(12) };
+
+// Barku dhe trungu
+L['darrasa'] = { k: [DARRASE(), DARRASE({ p: [40, 74.6] })], r: 2 };
+L['darrasa-gjunje'] = { k: [
+  { p: [47.9, 81.1], t: -19.65, k: 6, lL: [160.35, 185], lR: [161, 187], wL: [89, 86.5], wR: [87, 86.5] },
+  { p: [47.9, 81.7], t: -19.65, k: 6, lL: [160.35, 185], lR: [161, 187], wL: [89, 86.5], wR: [87, 86.5] },
+], r: 2 };
+L['darrasa-prekje'] = { k: [DARRASE_LART(), DARRASE_LART({ wR: [70, 60] }), DARRASE_LART(), DARRASE_LART({ wL: [72, 60] })], r: 0.9 };
+L['rh-darrase-plus'] = { k: [DARRASE(), DARRASE({ n: [70, 69], p: [40, 73] })], r: 1.2 };
+L['qen-zog'] = { k: [KATER(), KATER({ lR: [180, 180], mR: 0, wL: undefined, aL: [-8, -8] }), KATER(), KATER({ lL: [180, 180], mL: 0, wR: undefined, aR: [-8, -8] })], kohet: [2, 1.2, 2, 1.2] };
+L['superman'] = { k: [
+  BARKAS({ aL: [-2, -2], aR: [0, 0] }),
+  BARKAS({ n: [75, SH - 6], k: -12, fL: [10, SH - 7], fR: [12, SH - 6], aL: [-10, -12], aR: [-8, -10] }),
+], kohet: [1.2, 1.2] };
+L['superman-ytw'] = { k: [LART({ aL: [40, 40], aR: [-40, -40] }), LART({ aL: [90, 90], aR: [-90, -90] }), LART({ aL: [140, 60], aR: [-140, -60] })], r: 1.5 };
+L['rh-y-shtrire'] = { k: [BARKAS({ aL: [-4, -4], aR: [-2, -2] }), BARKAS({ aL: [-10, -10], aR: [-8, -8] })], r: 1.5 };
+L['rh-t-shtrire'] = { k: [LART({ aL: [90, 90], aR: [-90, -90] })] };
+L['dead-bug'] = { k: [
+  SHPINE({ fL: undefined, fR: undefined, lL: [-90, 0], lR: [-92, 2], aL: [-90, -90], aR: [-88, -88] }),
+  SHPINE({ fL: undefined, fR: undefined, lL: [-4, -2], lR: [-92, 2], aL: [-90, -90], aR: [178, 178] }),
+  SHPINE({ fL: undefined, fR: undefined, lL: [-90, 0], lR: [-92, 2], aL: [-90, -90], aR: [-88, -88] }),
+  SHPINE({ fL: undefined, fR: undefined, lL: [-90, 0], lR: [-6, -2], aL: [178, 178], aR: [-88, -88] }),
+], kohet: [2, 1.2, 2, 1.2] };
+L['hollow'] = { k: [
+  SHPINE({ n: [24, SH - 6], k: -10, kurriz: -2, fL: undefined, fR: undefined, lL: [-10, -10], lR: [-11, -11], aL: [190, 190], aR: [191, 191] }),
+  SHPINE({ n: [24, SH - 6.5], k: -10, kurriz: -2, fL: undefined, fR: undefined, lL: [-11, -11], lR: [-12, -12], aL: [191, 191], aR: [192, 192] }),
+], r: 2 };
+L['crunch'] = { k: [
+  SHPINE({ n: [22, SH], aL: [-60, -150], aR: [-62, -152] }),
+  SHPINE({ n: [27, 70], k: -10, kurriz: -3, aL: [-80, -170], aR: [-82, -172] }),
+] };
+L['crunch-kembet-lart'] = { k: [
+  SHPINE({ n: [22, SH], fL: undefined, fR: undefined, lL: [-90, 0], lR: [-92, 2], aL: [-60, -150], aR: [-62, -152] }),
+  SHPINE({ n: [27, 70], k: -10, kurriz: -3, fL: undefined, fR: undefined, lL: [-90, 0], lR: [-92, 2], aL: [-80, -170], aR: [-82, -172] }),
+] };
+L['v-up'] = { k: [
+  SHPINE({ p: [50, SH], fL: undefined, fR: undefined, lL: [0, 0], lR: [1, 1], aL: [180, 180], aR: [181, 181] }),
+  SHPINE({ p: [50, SH], t: -130, fL: undefined, fR: undefined, lL: [-50, -50], lR: [-51, -51], aL: [-45, -45], aR: [-46, -46] }),
+], kohet: [1, 1.2] };
+L['bicikleta'] = { k: [
+  SHPINE({ n: [26, 74], k: -10, kurriz: -2, fL: undefined, fR: undefined, lL: [-60, 30], lR: [-10, -10], aL: [-30, -150], aR: [-50, -160] }),
+  SHPINE({ n: [26, 74], k: -10, kurriz: -2, fL: undefined, fR: undefined, lL: [-10, -10], lR: [-60, 30], aL: [-50, -160], aR: [-30, -150] }),
+], r: 0.8 };
+L['rrotullim-rus'] = { k: [
+  PARA({ p: [50, 82], t: -80, fL: [64, G], fR: [36, G], gL: -1, gR: 1, wL: [36, 70], wR: [38, 72] }),
+  PARA({ p: [50, 82], t: -100, fL: [64, G], fR: [36, G], gL: -1, gR: 1, wL: [62, 72], wR: [64, 70] }),
+], r: 1 };
+L['darrasa-anash-gjunje'] = { k: [
+  { pamje: 'para', p: [54, 76], n: [26, 70], k: -6, fL: [62, G], fR: [64, G], gL: 1, gR: 1, wL: [30, G], aR: [70, 90] },
+  { pamje: 'para', p: [54, 75], n: [26, 70], k: -6, fL: [62, G], fR: [64, G], gL: 1, gR: 1, wL: [30, G], aR: [70, 90] },
+], r: 2 };
+L['darrasa-anash'] = { k: [
+  { pamje: 'para', p: [52, 75], n: [24, 70], k: -6, fL: [88, G], fR: [88, G - 2], wL: [30, G], aR: [70, 90] },
+  { pamje: 'para', p: [52, 74.5], n: [24, 70], k: -6, fL: [88, G], fR: [88, G - 2], wL: [30, G], aR: [70, 90] },
+], r: 2 };
+L['darrasa-anash-ngritje'] = { k: [L['darrasa-anash'].k[0], { ...L['darrasa-anash'].k[0], p: [53, 84], n: [24, 72] }] };
+L['gjunjet-ne-gjoks'] = { k: [
+  SHPINE({ n: [22, SH], fL: undefined, fR: undefined, lL: [-90, 0], lR: [-92, 2], aL: [6, 2], aR: [4, 0] }),
+  SHPINE({ n: [22, SH], p: [52, 80], fL: undefined, fR: undefined, lL: [-130, -30], lR: [-132, -28], aL: [6, 2], aR: [4, 0] }),
+] };
+L['ngritje-kembesh'] = { k: [
+  SHPINE({ fL: undefined, fR: undefined, lL: [-2, -2], lR: [-3, -3] }),
+  SHPINE({ fL: undefined, fR: undefined, lL: [-88, -88], lR: [-89, -89] }),
+], kohet: [1.2, 2] };
+L['gershere'] = { k: [
+  SHPINE({ fL: undefined, fR: undefined, lL: [-22, -22], lR: [-6, -6], aL: [8, 8], aR: [8, 8] }),
+  SHPINE({ fL: undefined, fR: undefined, lL: [-6, -6], lR: [-22, -22], aL: [8, 8], aR: [8, 8] }),
+], r: 0.45 };
+L['alpinisti-ngadale'] = { k: [
+  DARRASE_LART(), DARRASE_LART({ fL: [46, 74], mL: 30 }), DARRASE_LART(), DARRASE_LART({ fR: [46, 74], mR: 30 }),
+], r: 1 };
+L['alpinisti'] = { k: [DARRASE_LART({ fL: [46, 74], mL: 30, fR: [8, G - 2] }), DARRASE_LART({ fR: [46, 74], mR: 30, fL: [8, G - 2] })], r: 0.3 };
+
+// Kardio
+const ECJE = (gj, o = {}) => KEMBE({
+  fL: gj === 'L' ? undefined : [51, G], fR: gj === 'R' ? undefined : [49, G],
+  lL: gj === 'L' ? [o.lart ?? 30, 100] : undefined, lR: gj === 'R' ? [o.lart ?? 30, 100] : undefined,
+  aL: gj === 'L' ? [110, 60] : [70, 20], aR: gj === 'R' ? [110, 60] : [70, 20],
+});
+L['marshim'] = { k: [ECJE('L', { lart: 45 }), ECJE('R', { lart: 45 })], r: 0.7 };
+L['ng-marshim'] = L['marshim'];
+L['gjunje-lart-ecje'] = { k: [ECJE('L', { lart: 0 }), ECJE('R', { lart: 0 })], r: 1 };
+L['ng-gjunje-lart'] = L['gjunje-lart-ecje'];
+const VRAP = (gj, lart = 40) => zhvendos(KEMBE({
+  fL: gj === 'L' ? undefined : [51, G - 3], fR: gj === 'R' ? undefined : [49, G - 3], mL: 50, mR: 50,
+  lL: gj === 'L' ? [lart, 105] : undefined, lR: gj === 'R' ? [lart, 105] : undefined,
+  aL: gj === 'L' ? [130, 40] : [40, -60], aR: gj === 'R' ? [130, 40] : [40, -60],
+}), 0, -2);
+L['vrapim-ne-vend'] = { k: [VRAP('L'), VRAP('R')], r: 0.32 };
+L['gjunje-lart-vrapim'] = { k: [VRAP('L', 0), VRAP('R', 0)], r: 0.34 };
+const LITARI = (lart, dy = 0, o = {}) => zhvendos(KEMBE({
+  fL: [52, G], fR: [48, G], mL: 45, mR: 45, aL: [100, 20], aR: [98, 18],
+  din: [lart ? ['wL', [46, -8], [56, -8], 'wR'] : ['wL', [40, 94], [62, 94], 'wR']], llojiDin: LITAR, ...o,
+}), 0, -dy);
+L['litari-me-hapa'] = { k: [LITARI(true, 0, { din: [] }), LITARI(false, 2, { din: [], fL: [52, G - 3] })], r: 0.35 };
+L['litar-baze'] = { k: [LITARI(true, 0), LITARI(false, 5)], r: 0.32 };
+L['litar-vrapim'] = { k: [LITARI(true, 2, { fR: [46, 76] }), LITARI(false, 2, { fL: [54, 76] })], r: 0.32 };
+L['litar-anash'] = { k: [
+  { ...LITARI(true, 0), pamje: 'para', fL: [53, G], fR: [47, G], aL: [80, 60], aR: [100, 120] },
+  zhvendos({ ...LITARI(false, 5), pamje: 'para', fL: [53, G], fR: [47, G], aL: [80, 60], aR: [100, 120] }, -8, 0),
+  { ...LITARI(true, 0), pamje: 'para', fL: [53, G], fR: [47, G], aL: [80, 60], aR: [100, 120] },
+  zhvendos({ ...LITARI(false, 5), pamje: 'para', fL: [53, G], fR: [47, G], aL: [80, 60], aR: [100, 120] }, 8, 0),
+], r: 0.32 };
+L['litar-dyfish'] = { k: [LITARI(true, 0), LITARI(false, 10), LITARI(true, 8), LITARI(false, 10)], r: 0.22 };
+const JACK_HAPUR = PARA({ fL: [64, G], fR: [36, G], aL: [-60, -70], aR: [-120, -110] });
+L['jumping-jack'] = { k: [PARA(), ajer(JACK_HAPUR, 4)], r: 0.45 };
+L['hap-jack'] = { k: [PARA(), PARA({ fL: [66, G], aL: [-60, -70], aR: [-120, -110] }), PARA(), PARA({ fR: [34, G], aL: [-60, -70], aR: [-120, -110] })], r: 0.7 };
+L['ng-hap-jack'] = L['hap-jack'];
+L['hap-jack-poshte'] = { k: [PARA(), PARA({ fL: [66, G], aL: [40, 60], aR: [140, 120] }), PARA(), PARA({ fR: [34, G], aL: [40, 60], aR: [140, 120] })], r: 0.6 };
+L['skater-pa-kercim'] = { k: [
+  PARA({ p: [34, 58], t: -74, fL: [26, G], fR: [42, 82], gL: -1, aL: [150, 120], aR: [40, 60] }),
+  PARA({ p: [50, 54], t: -90, fL: [58, G], fR: [42, G], aL: [100, 100], aR: [80, 80] }),
+  PARA({ p: [66, 58], t: -106, fL: [58, 82], fR: [74, G], gR: 1, aL: [140, 120], aR: [30, 60] }),
+  PARA({ p: [50, 54], t: -90, fL: [58, G], fR: [42, G], aL: [100, 100], aR: [80, 80] }),
+], r: 0.6 };
+const BOKS = (dora) => KEMBE({ p: [48, 52], fL: [58, G], fR: [36, G - 1], mR: 40, wL: dora === 'L' ? [86, 22] : [60, 18], wR: dora === 'R' ? [84, 23] : [58, 20] });
+L['boks-ne-vend'] = { k: [BOKS('L'), BOKS(''), BOKS('R'), BOKS('')], r: 0.22 };
+L['ng-kercime-lehta'] = { k: [PARA(), ajer(PARA({ mL: 50, mR: 50 }), 4)], r: 0.3 };
+
+// Ngrohja
+L['ng-rrathe-te-vegjel'] = { k: [
+  PARA({ aL: [0, 0], aR: [180, 180] }), PARA({ aL: [-6, -6], aR: [186, 186] }),
+  PARA({ aL: [0, -4], aR: [180, 184] }), PARA({ aL: [6, 6], aR: [174, 174] }),
+], r: 0.3 };
+L['ng-rrathe-te-medhenj'] = { k: [
+  KEMBE({ aL: [90, 90], aR: [92, 92] }), KEMBE({ aL: [0, 0], aR: [2, 2] }), KEMBE({ aL: [-90, -90], aR: [-88, -88] }), KEMBE({ aL: [180, 180], aR: [182, 182] }),
+], r: 0.7 };
+L['ng-rrotullim-trupi'] = { k: [
+  PARA({ aL: [150, 180], aR: [170, 200] }), PARA({ aL: [-20, 0], aR: [10, 30] }),
+], r: 0.9 };
+L['ng-rrathe-ijesh'] = { k: [
+  PARA({ p: [46, 49.5], t: -84, wL: [58, 48], wR: [42, 48] }), PARA({ p: [50, 50.5], t: -90, wL: [58, 48], wR: [42, 48] }),
+  PARA({ p: [54, 49.5], t: -96, wL: [58, 48], wR: [42, 48] }), PARA({ p: [50, 48.5], t: -90, wL: [58, 48], wR: [42, 48] }),
+], r: 0.6 };
+L['ng-lekundje-perpara'] = { k: [
+  KEMBE({ fL: [52, G], fR: undefined, lR: [30, 40], wL: undefined, aL: [100, 90], wR: [26, 34], aR: undefined }),
+  KEMBE({ fL: [52, G], fR: undefined, lR: [130, 120], wL: undefined, aL: [100, 90], wR: [26, 34], aR: undefined }),
+], r: 0.8, o: [MUR(24)] };
+L['ng-lekundje-anash'] = { k: [
+  PARA({ fR: undefined, lR: [60, 60], aL: [-10, -10], aR: [190, 190] }),
+  PARA({ fR: undefined, lR: [120, 120], aL: [-10, -10], aR: [190, 190] }),
+], r: 0.8 };
+L['ng-squat-ngadale'] = { ...squat(), kohet: [2, 2] };
+L['ng-lunge-rrotullim'] = { k: [
+  KEMBE({ aL: [95, 90], aR: [85, 88] }),
+  KEMBE({ p: [56, 66], fL: [72, G], fR: [42, G - 1.5], mR: 55, aL: [0, 0], aR: [2, 2] }),
+  KEMBE({ p: [56, 66], fL: [72, G], fR: [42, G - 1.5], mR: 55, aL: [10, 10], aR: [170, 170] }),
+], kohet: [1.2, 1, 1.2] };
+L['ng-mace-lope'] = { k: [KATER({ kurriz: -7, k: 40 }), KATER({ kurriz: 6, k: -25 })], r: 2 };
+L['lv-mace-lope'] = { k: [KATER({ kurriz: -7, k: 40 }), KATER({ kurriz: 6, k: -25 })], r: 5 };
+
+// Shtrirjet
+L['sh-kuadricepsi'] = { k: [
+  KEMBE({ fL: [52, G], fR: [36, 52], gR: -1, wR: [36, 52], aR: undefined, wL: [80, 30], aL: undefined }),
+  KEMBE({ fL: [52, G], fR: [35, 51], gR: -1, wR: [35, 51], aR: undefined, wL: [80, 30], aL: undefined }),
+], r: 2, o: [MUR(82)] };
+L['sh-pas-kofshes'] = { k: [
+  { p: [30, SH], t: -80, k: 0, lL: [2, 2], lR: [1, 1], aL: [60, 30], aR: [58, 28] },
+  { p: [30, SH], t: -28, k: 20, kurriz: -2, lL: [2, 2], lR: [1, 1], aL: [10, 10], aR: [12, 12] },
+], kohet: [2.5, 2.5] };
+L['sh-gluteusi-4'] = { k: [
+  SHPINE({ fL: [74, G], fR: undefined, lR: [-60, 10], aL: [-40, -10], aR: [-36, -6] }),
+  SHPINE({ fL: [72, G], fR: undefined, lR: [-64, 8], aL: [-44, -12], aR: [-40, -8] }),
+], r: 2 };
+L['sh-pulpat'] = { k: [
+  KEMBE({ p: [50, 51], t: -72, fL: [62, G], fR: [26, G], wL: [86, 30], wR: [86, 32] }),
+  KEMBE({ p: [54, 52], t: -66, fL: [62, G], fR: [26, G], wL: [86, 30], wR: [86, 32] }),
+], r: 2, o: [MUR(88)] };
+L['sh-fleksoret'] = { k: [
+  { p: [46, 70], t: -90, k: 0, fL: [66, G], lR: [112.9, 180], mR: 90, aL: [80, 70], aR: [100, 70] },
+  { p: [48, 71], t: -92, k: 0, fL: [66, G], lR: [119.7, 180], mR: 90, aL: [80, 70], aR: [100, 70] },
+], r: 2 };
+L['sh-aduktoret'] = { k: [
+  PARA({ p: [50, 80], t: -90, fL: [53, G], fR: [47, G], gL: -1, gR: 1, wL: [53, 86], wR: [47, 86] }),
+  PARA({ p: [50, 80], t: -90, fL: [53, G], fR: [47, G], gL: -1, gR: 1, wL: [53, 86], wR: [47, 86], k: 0 }),
+], r: 2 };
+L['sh-femija'] = { k: [
+  { p: [33, 73], t: 13.5, k: 20, kurriz: -3, lL: [43, 180], lR: [44, 181], mL: 90, mR: 90, wL: [90, G], wR: [88, G] },
+  { p: [33, 72.4], t: 13.5, k: 20, kurriz: -4, lL: [43, 180], lR: [44, 181], mL: 90, mR: 90, wL: [90, G], wR: [88, G] },
+], r: 2.5 };
+L['sh-kobra'] = { k: [
+  BARKAS({ wL: [68, G], wR: [66, G], aL: undefined, aR: undefined }),
+  BARKAS({ n: [72, 64], k: -10, kurriz: 3, wL: [68, G], wR: [66, G], aL: undefined, aR: undefined }),
+], kohet: [2, 2] };
+L['sh-gjoksi-dere'] = { k: [
+  KEMBE({ p: [50, 50], aL: [180, -90], aR: [88, 90] }),
+  KEMBE({ p: [54, 50], t: -84, fL: [60, G], fR: [44, G], aL: [180, -90], aR: [88, 90] }),
+], r: 2.5, o: [[[34, -6], [34, 89]]] };
+L['sh-tricepsi'] = { k: [
+  PARA({ aL: [-100, 120], aR: [-40, -140] }),
+  PARA({ aL: [-104, 118], aR: [-44, -142] }),
+], r: 2.5 };
+L['sh-shpatulla-perpara'] = { k: [
+  PARA({ aL: [175, 180], aR: [60, 160] }),
+  PARA({ aL: [178, 182], aR: [62, 162] }),
+], r: 2.5 };
+L['sh-qafa'] = { k: [PARA({ k: -20 }), PARA({ k: -24 })], r: 2.5 };
+L['sh-rrotullim-shtrire'] = { k: [
+  SHPINE({ lL: [-45, 45], lR: [-46, 44], aL: [180, 180], aR: [181, 181] }),
+  SHPINE({ lL: [-14, 12], lR: [-16, 10], aL: [180, 180], aR: [181, 181] }),
+], kohet: [3, 3] };
+L['sh-parakrahu'] = { k: [
+  KEMBE({ aL: [0, 0], wR: [80, 26], aR: undefined }),
+  KEMBE({ aL: [0, 2], wR: [80, 28], aR: undefined }),
+], r: 2.5 };
+L['lv-kraharori-karrige'] = { k: [
+  { p: [44, 64], t: -90, k: 0, fL: [68, G], fR: [66, G], aL: [-60, 160], aR: [-62, 158] },
+  { p: [44, 64], t: -110, k: -20, kurriz: 3, fL: [68, G], fR: [66, G], aL: [-80, 150], aR: [-82, 148] },
+], kohet: [2, 2], o: KARRIGE(30, 52, 66, 'majtas') };
+L['lv-liber-hapur'] = { k: [
+  { pamje: 'para', p: [48, SH - 1], n: [20, SH - 2], k: 0, fL: [66, G], fR: [64, G], aL: [80, 90], aR: [70, 90] },
+  { pamje: 'para', p: [48, SH - 1], n: [20, SH - 2], k: -30, fL: [66, G], fR: [64, G], aL: [-90, -90], aR: [70, 90] },
+  { pamje: 'para', p: [48, SH - 1], n: [20, SH - 2], k: -60, fL: [66, G], fR: [64, G], aL: [-140, -150], aR: [70, 90] },
+], kohet: [3, 2, 3] };
+L['lv-rreshqitje-mur'] = { k: [
+  KEMBE({ p: [66, 49.5], t: -88, fL: [68, G], fR: [66, G], wL: [82, 15], wR: [82, 16], bL: 1, bR: 1 }),
+  KEMBE({ p: [66, 49.5], t: -88, fL: [68, G], fR: [66, G], wL: [82, -2], wR: [82, -1], bL: 1, bR: 1 }),
+], kohet: [3, 2], o: [MUR(84)] };
+L['rh-rreshqitje-mur-llastik'] = { ...L['lv-rreshqitje-mur'], k: L['lv-rreshqitje-mur'].k.map((x) => ({ ...x, ...llastik(['wL', 'wR']) })) };
+L['lv-90-90'] = { k: [
+  PARA({ p: [50, 82], t: -86, fL: [72, G], fR: [36, 80], gL: -1, gR: -1, aL: [60, 80], aR: [120, 100] }),
+  PARA({ p: [50, 82], t: -94, fL: [64, 80], fR: [28, G], gL: 1, gR: 1, aL: [60, 80], aR: [120, 100] }),
+], kohet: [2.5, 2.5] };
+L['lv-squat-thelle'] = { k: [
+  KEMBE({ p: [42, 76], t: -72, fL: [52, G], fR: [50, G], wL: [60, 50], wR: [58, 51] }),
+  KEMBE({ p: [42, 76.6], t: -72, fL: [52, G], fR: [50, G], wL: [60, 50], wR: [58, 51] }),
+], r: 2 };
+L['lv-hapje-e-madhe'] = { k: [
+  KEMBE({ p: [50, 68], t: -40, fL: [72, G], fR: [24, G - 1.5], mR: 55, wL: [66, G], wR: [64, G] }),
+  KEMBE({ p: [50, 70], t: -20, k: 10, fL: [72, G], fR: [24, G - 1.5], mR: 55, wL: [66, G], wR: [70, 84] }),
+  KEMBE({ p: [50, 68], t: -40, fL: [72, G], fR: [24, G - 1.5], mR: 55, wL: [66, G], wR: [72, 8] }),
+], kohet: [2, 2, 2] };
+L['lv-kycet'] = { k: [
+  KEMBE({ p: [56, 50], fL: [70, G], fR: [40, G], wL: [84, 30], wR: [84, 32] }),
+  KEMBE({ p: [60, 52], fL: [70, G], fR: [40, G], wL: [84, 30], wR: [84, 32] }),
+], r: 1.5, o: [MUR(86)] };
+
+// Rehabilitimi i shpatullës (pamja përpara: krahu i djathtë i AB-së është majtas në ekran)
+const BERRYL = (kendi, o = {}) => PARA({ aR: [92, kendi], ...o });
+L['rh-izo-jashte'] = { k: [BERRYL(180, { p: [52, 49.5] }), BERRYL(181, { p: [52, 49.5] })], r: 0.6, o: [MUR(35.7)] };
+L['rh-izo-brenda'] = { k: [BERRYL(10, { p: [52, 49.5] }), BERRYL(11, { p: [52, 49.5] })], r: 0.6, o: [MUR(67.3)] };
+L['rh-izo-anash'] = { k: [PARA({ p: [46, 49.5], aR: [97, 90] }), PARA({ p: [46, 49.5], aR: [98, 90] })], r: 0.6, o: [MUR(41.2)] };
+L['rh-jashte-llastik'] = { k: [BERRYL(20, llastik(['wR', [100, 38]])), BERRYL(175, llastik(['wR', [100, 38]]))], kohet: [2, 1.5], o: DERA(100) };
+L['rh-jashte-ekscentrik'] = { k: [BERRYL(175, llastik(['wR', [100, 38]])), BERRYL(20, llastik(['wR', [100, 38]]))], kohet: [4, 2], o: DERA(100) };
+L['rh-brenda-llastik'] = { k: [BERRYL(170, llastik(['wR', [2, 38]])), BERRYL(15, llastik(['wR', [2, 38]]))], kohet: [2, 1.5], o: DERA(4) };
+L['rh-jashte-90'] = { k: [PARA({ aR: [180, 180] }), PARA({ aR: [180, -90] })], kohet: [2, 1.5] };
+L['rh-scaption'] = { k: [
+  PARA({ aL: [80, 84], aR: [100, 96], ...llastik(['fL', 'wL'], ['fR', 'wR']) }),
+  PARA({ aL: [-20, -22], aR: [200, 202], ...llastik(['fL', 'wL'], ['fR', 'wR']) }),
+], kohet: [2, 2] };
+L['rh-mbledhje-tehesh'] = { k: [KEMBE({ aL: [92, 90], aR: [90, 88] }), KEMBE({ t: -92, k: -2, aL: [100, 92], aR: [98, 90] })], kohet: [1, 3] };
+L['rh-mjekra-brenda'] = { k: [KEMBE({ h: [50, 11.5] }), KEMBE({ h: [46.5, 12] })], kohet: [1, 2] };
+L['rh-w-llastik'] = { k: [
+  PARA({ aL: [92, 140], aR: [88, 40], ...llastik(['wL', 'wR']) }),
+  PARA({ aL: [88, 10], aR: [92, 170], ...llastik(['wL', 'wR']) }),
+], kohet: [2, 1.5] };
+L['rh-lavjerresi'] = { k: [
+  { p: [44, 50], t: -20, k: 10, fL: [46, G], fR: [42, G], wL: [80, 52], aR: [80, 80] },
+  { p: [44, 50], t: -20, k: 10, fL: [46, G], fR: [42, G], wL: [80, 52], aR: [100, 100] },
+], r: 1.2, o: KARRIGE(76, 94, 52, null) };
+L['rh-jashte-anash-shtrire'] = { k: [
+  { pamje: 'para', p: [48, 76], n: [20, 74], k: 0, fL: [66, G], fR: [64, G], aL: [180, -70], aR: [4, 40] },
+  { pamje: 'para', p: [48, 76], n: [20, 74], k: 0, fL: [66, G], fR: [64, G], aL: [180, -70], aR: [4, -70] },
+], kohet: [2, 1.5] };
+
+// ── Kur një ushtrim (p.sh. i AB-së) s'ka lëvizje të vetën: sipas figurës së vjetër ──────────────────
+const SIPAS_FIGURES = {
+  squat: 'squat', lunge: 'lunge-mbrapa', pushup: 'shtytje', plank: 'darrasa', bridge: 'ura',
+  jack: 'jumping-jack', stretch: 'rh-mjekra-brenda', erband: 'rh-jashte-llastik', row: 'terheqje-llastik',
+};
+
+/** Lëvizja e një ushtrimi: { k: kuadrot, kohet|r, o: objektet }. */
+function levizjaPer(u) {
+  const id = typeof u === 'string' ? u : u?.id;
+  return L[id] || L[SIPAS_FIGURES[typeof u === 'string' ? u : u?.figura]] || L.squat;
+}
+const LEVIZJET = L;
+
+const USHTRIMET = [{"id":"ulje-ne-karrige","emri":"Ulje në karrige","lloji":"pune","levizja":"Shtyji ijët mbrapa sikur të kërkoje karrigen me të ndenjurat, dhe ulu ngadalë (3 s)."},{"id":"squat","emri":"Squat","lloji":"pune","levizja":"Nis duke shtyrë ijët mbrapa e poshtë njëkohësisht, si në një karrige të padukshme (2 s)."},{"id":"squat-tempo","emri":"Squat i ngadaltë (4 s poshtë)","lloji":"pune","levizja":"Zbrit duke numëruar ngadalë deri në 4: «një-mijë, dy-mijë…» (4 s)."},{"id":"squat-pauze","emri":"Squat me pauzë poshtë","lloji":"pune","levizja":"Zbrit (2 s)."},{"id":"squat-llastik","emri":"Squat me llastik nën këmbë","lloji":"pune","levizja":"Squat normal: ijët mbrapa e poshtë (2 s)."},{"id":"pistol-ne-karrige","emri":"Squat me një këmbë në karrige","lloji":"pune","levizja":"Ulu ngadalë mbi një këmbë duke shtyrë ijët mbrapa, deri sa të prekësh karrigen (3 s)."},{"id":"pistol","emri":"Pistol squat","lloji":"pune","levizja":"Zbrit deri poshtë plotësisht, ijët mbrapa, këmba tjetër nuk prek dyshemenë (3 s)."},{"id":"hap-mbrapa-mbeshtetje","emri":"Hap mbrapa me mbështetje","lloji":"pune","levizja":"Bëj një hap të gjatë mbrapa dhe zbrit gjurin e pasmë drejt dyshemesë, sa të mundesh pa dhimbje (2 s)."},{"id":"split-squat","emri":"Split squat (në vend)","lloji":"pune","levizja":"Zbrit drejt poshtë, si në ashensor, derisa gjuri i pasmë të jetë afër dyshemesë (2 s)."},{"id":"lunge-mbrapa","emri":"Lunge mbrapa, me radhë","lloji":"pune","levizja":"Bëj një hap të gjatë mbrapa dhe zbrit derisa gjuri i pasmë të jetë afër dyshemesë (2 s)."},{"id":"lunge-perpara","emri":"Lunge përpara","lloji":"pune","levizja":"Bëj një hap të gjatë përpara dhe zbrit, të dy gjunjët rreth 90° (2 s)."},{"id":"bullgare","emri":"Split squat bullgar (këmba mbrapa në karrige)","lloji":"pune","levizja":"Zbrit drejt poshtë derisa kofsha përpara të jetë pothuaj paralel me dyshemenë (2 s)."},{"id":"lunge-kercim","emri":"Lunge me kërcim","lloji":"pune","levizja":"Kërce lart duke shtyrë me të dy këmbët."},{"id":"ura","emri":"Ura e gluteusit","lloji":"pune","levizja":"Shtrëngo të ndenjurat dhe ngrije legenin derisa supet, ijët dhe gjunjët të bëjnë një vijë (1 s)."},{"id":"ura-llastik","emri":"Ura me llastik mbi gjunjë","lloji":"pune","levizja":"Shtyji gjunjët pak jashtë kundër llastikut dhe mbaji ashtu."},{"id":"hip-thrust","emri":"Hip thrust me shpinë në karrige","lloji":"pune","levizja":"Ngrije legenin deri në vijë me trupin; në krye gjunjët 90° (1 s)."},{"id":"ura-njekembe","emri":"Ura e gluteusit me një këmbë","lloji":"pune","levizja":"Ngrije legenin me këmbën në dysheme, pa e rrotulluar (1 s)."},{"id":"hip-thrust-njekembe","emri":"Hip thrust me një këmbë","lloji":"pune","levizja":"Ngrije legenin me një këmbë (1 s)."},{"id":"good-morning-llastik","emri":"Përkulje përpara me llastik (good morning)","lloji":"pune","levizja":"Shtyji ijët mbrapa, shpina drejt, derisa trupi të jetë pothuaj paralel me dyshemenë (2 s)."},{"id":"rdl-njekembe","emri":"Përkulje me një këmbë (pa peshë)","lloji":"pune","levizja":"Përkulu përpara nga ijet ndërsa këmba tjetër shkon mbrapa e drejtë, si peshore (2 s)."},{"id":"ngritje-anash-shtrire","emri":"Ngritje këmbe anash, shtrirë","lloji":"pune","levizja":"Ngrije këmbën e sipërme rreth 30–40°, thembra pak mbrapa dhe maja pak poshtë (1 s)."},{"id":"ecje-anash-llastik","emri":"Ecje anash me llastik","lloji":"pune","levizja":"Hap anash me njërën këmbë."},{"id":"lunge-anash","emri":"Lunge anash","lloji":"pune","levizja":"Ulu mbi njërën këmbë duke shtyrë ijët mbrapa; tjetra mbetet e drejtë (2 s)."},{"id":"squat-kozak","emri":"Squat kozak","lloji":"pune","levizja":"Ulu thellë mbi njërën këmbë; këmba tjetër e drejtë, gishtat lart nga tavani (2 s)."},{"id":"ngritje-pulpash","emri":"Ngritje në majë të gishtave","lloji":"pune","levizja":"Ngrihu sa më lart në majë të gishtave (1 s)."},{"id":"ngritje-pulpash-njekembe","emri":"Ngritje në majë me një këmbë","lloji":"pune","levizja":"Ngrihu sa më lart (1 s)."},{"id":"ulje-pas-murit","emri":"Ulje pas murit","lloji":"pune","levizja":"Rrëshqit poshtë derisa gjunjët të jenë rreth 90°."},{"id":"ulje-pas-murit-njekembe","emri":"Ulje pas murit me një këmbë","lloji":"pune","levizja":"Qëndro me një këmbë gjysmën e kohës."},{"id":"skater","emri":"Kërcime anash (skater)","lloji":"pune","levizja":"Kërce anash mbi këmbën tjetër."},{"id":"squat-kercim","emri":"Squat me kërcim","lloji":"pune","levizja":"Zbrit në squat."},{"id":"shtytje-mur","emri":"Shtytje në mur","lloji":"pune","levizja":"Afroje gjoksin te muri duke përkulur bërrylat rreth 45° nga trupi (2 s)."},{"id":"shtytje-karrige","emri":"Shtytje me duar në karrige","lloji":"pune","levizja":"Zbrit gjoksin drejt skajit të karriges (2 s), bërrylat rreth 45°."},{"id":"shtytje-gjunje","emri":"Shtytje në gjunjë","lloji":"pune","levizja":"Zbrit gjoksin drejt dyshemesë (2 s), bërrylat rreth 45° nga trupi."},{"id":"shtytje","emri":"Shtytje (push-up)","lloji":"pune","levizja":"Zbrit gjoksin derisa të jetë një grusht larg dyshemesë, bërrylat rreth 45° nga trupi (2 s)."},{"id":"shtytje-tempo","emri":"Shtytje e ngadaltë (3 s poshtë)","lloji":"pune","levizja":"Zbrit duke numëruar 3 sekonda (3 s)."},{"id":"shtytje-kembet-lart","emri":"Shtytje me këmbët në karrige","lloji":"pune","levizja":"Zbrit gjoksin drejt dyshemesë (2 s)."},{"id":"shtytje-archer","emri":"Shtytje «harkëtar»","lloji":"pune","levizja":"Zbrit drejt njërës dorë ndërsa krahu tjetër zgjatet i drejtë (2 s)."},{"id":"shtytje-diamant","emri":"Shtytje e ngushtë","lloji":"pune","levizja":"Zbrit me bërrylat ngjitur me brinjët, të drejtuar mbrapa (2 s)."},{"id":"shtytje-ngushte-karrige","emri":"Shtytje e ngushtë në karrige","lloji":"pune","levizja":"Zbrit me bërrylat ngjitur me trupin (2 s)."},{"id":"shtyrje-gjoksi-llastik","emri":"Shtyrje gjoksi me llastik","lloji":"pune","levizja":"Shtyji duart përpara derisa krahët të drejtohen (1 s)."},{"id":"pike","emri":"Shtytje «pike»","lloji":"pune","levizja":"Zbrit kokën drejt dyshemesë midis duarve dhe pak përpara tyre (2 s)."},{"id":"pike-kembet-lart","emri":"Pike me këmbët në karrige","lloji":"pune","levizja":"Zbrit kokën drejt dyshemesë (2 s)."},{"id":"shtyrje-mbi-koke-llastik","emri":"Shtyrje mbi kokë me llastik","lloji":"pune","levizja":"Shtyji duart lart deri pothuaj drejt, pak përpara kokës (1 s)."},{"id":"triceps-llastik","emri":"Triceps me llastik (shtyrje poshtë)","lloji":"pune","levizja":"Shtyji duart poshtë derisa krahët të drejtohen (1 s)."},{"id":"dips-karrige","emri":"Dips në karrige","lloji":"pune","levizja":"Zbrit duke përkulur bërrylat deri rreth 90°, jo më shumë (2 s)."},{"id":"kurl-llastik","emri":"Përkulje krahu me llastik (biceps)","lloji":"pune","levizja":"Përkul bërrylat dhe ngriji duart drejt shpatullave (1 s)."},{"id":"kurl-llastik-rende","emri":"Biceps me llastikun e rëndë","lloji":"pune","levizja":"Ngriji duart (1 s)."},{"id":"ngritje-anash-llastik","emri":"Ngritje anash me llastik","lloji":"pune","levizja":"Ngriji krahët anash (ose 30° përpara) deri në lartësinë e shpatullave (1 s)."},{"id":"hapje-llastiku","emri":"Hapje llastiku, krahët poshtë","lloji":"pune","levizja":"Hapi duart anash e pak mbrapa, krahët pothuaj të drejtë, duke afruar tehet (1 s)."},{"id":"hapje-llastiku-perpara","emri":"Hapje llastiku para gjoksit","lloji":"pune","levizja":"Hape llastikun duke i çuar duart anash deri në vijë me trupin (1 s)."},{"id":"terheqje-llastik","emri":"Tërheqje me llastik (row)","lloji":"pune","levizja":"Nis lëvizjen duke afruar tehet e shpatullave, pastaj tërhiqi bërrylat mbrapa pranë trupit (1 s)."},{"id":"terheqje-llastik-njedore","emri":"Tërheqje me një dorë","lloji":"pune","levizja":"Afro tehun e djathtë drejt shtyllës kurrizore, pastaj tërhiqe bërrylin mbrapa pranë trupit (1 s)."},{"id":"terheqje-llastik-pauze","emri":"Tërheqje me pauzë 3 s","lloji":"pune","levizja":"Afro tehet dhe tërhiqi bërrylat mbrapa pranë trupit (1 s)."},{"id":"face-pull","emri":"«Face pull» me llastik","lloji":"pune","levizja":"Tërhiqe drejt fytyrës duke hapur bërrylat anash dhe lart (1 s)."},{"id":"superman-ytw","emri":"Y-T-W përmbys","lloji":"pune","levizja":"Y: krahët lart si Y, gishtat e mëdhenj lart; ngriji disa cm nga dyshemeja (2 s)."},{"id":"superman","emri":"Superman","lloji":"pune","levizja":"Ngrije pak gjoksin dhe këmbët nga dyshemeja (1 s)."},{"id":"qen-zog","emri":"Qen–zog (bird dog)","lloji":"pune","levizja":"Zgjat krahun e djathtë përpara dhe këmbën e majtë mbrapa njëkohësisht (2 s)."},{"id":"darrasa-gjunje","emri":"Dërrasë në gjunjë","lloji":"pune","levizja":"Shtrëngo barkun sikur të prisje një goditje të lehtë, dhe gluteusin."},{"id":"dead-bug","emri":"Bubullima e ngordhur (dead bug)","lloji":"pune","levizja":"Zgjat krahun e djathtë mbrapa mbi kokë dhe këmbën e majtë përpara, ngadalë (2 s)."},{"id":"darrasa","emri":"Dërrasë","lloji":"pune","levizja":"Shtrëngo barkun dhe gluteusin."},{"id":"darrasa-prekje","emri":"Dërrasë me prekje shpatullash","lloji":"pune","levizja":"Prek shpatullën e majtë me dorën e djathtë, ngadalë."},{"id":"hollow","emri":"Mbajtje «varkë» (hollow hold)","lloji":"pune","levizja":"Ngrije kokën dhe shpatullat pak nga dyshemeja."},{"id":"crunch","emri":"Crunch","lloji":"pune","levizja":"Ngriji kokën dhe shpatullat duke afruar brinjët te legeni (1 s)."},{"id":"crunch-kembet-lart","emri":"Crunch me këmbët lart","lloji":"pune","levizja":"Ngriji shpatullat (1 s)."},{"id":"v-up","emri":"V-up","lloji":"pune","levizja":"Ngrije trupin dhe këmbët njëkohësisht, duart drejt këmbëve (1 s)."},{"id":"bicikleta","emri":"Biçikleta","lloji":"pune","levizja":"Afro bërrylin e djathtë te gjuri i majtë ndërsa këmba e djathtë zgjatet."},{"id":"pallof","emri":"Shtyrje kundër rrotullimit (Pallof) me llastik","lloji":"pune","levizja":"Shtyji duart drejt përpara pa e lënë trupin të rrotullohet (1 s)."},{"id":"rrotullim-rus","emri":"Rrotullim rus","lloji":"pune","levizja":"Rrotullo trupin djathtas dhe çoji duart pranë ijes."},{"id":"darrasa-anash-gjunje","emri":"Dërrasë anash në gjunjë","lloji":"pune","levizja":"Ngrije legenin derisa koka, ijët dhe gjunjët të bëjnë vijë."},{"id":"darrasa-anash","emri":"Dërrasë anash","lloji":"pune","levizja":"Ngrije legenin në vijë të drejtë."},{"id":"darrasa-anash-ngritje","emri":"Dërrasë anash me ngritje legeni","lloji":"pune","levizja":"Ule legenin pothuaj te dyshemeja (1 s)."},{"id":"gjunjet-ne-gjoks","emri":"Gjunjët në gjoks (reverse crunch)","lloji":"pune","levizja":"Rrokullise legenin lart duke afruar gjunjët te gjoksi (1 s)."},{"id":"ngritje-kembesh","emri":"Ngritje këmbësh, shtrirë","lloji":"pune","levizja":"Ngriji këmbët deri vertikalisht (1 s)."},{"id":"gershere","emri":"Gërshërë (flutter kicks)","lloji":"pune","levizja":"Lëviz këmbët lart–poshtë me radhë."},{"id":"alpinisti-ngadale","emri":"Alpinisti i ngadaltë","lloji":"pune","levizja":"Sill një gju te gjoksi (1 s)."},{"id":"alpinisti","emri":"Alpinisti","lloji":"pune","levizja":"Ndërro gjunjët drejt gjoksit me ritëm të shpejtë, si vrapim."},{"id":"marshim","emri":"Marshim në vend","lloji":"pune","levizja":"Ec në vend."},{"id":"gjunje-lart-ecje","emri":"Gjunjë lart, duke ecur","lloji":"pune","levizja":"Ngrije gjurin deri në lartësinë e ijes."},{"id":"litari-me-hapa","emri":"Litari me hapa (pa kërcim)","lloji":"pune","levizja":"Rrotullo kyçet si me litar."},{"id":"hap-jack","emri":"Hap anash me krahë (pa kërcim)","lloji":"pune","levizja":"Hap një këmbë anash dhe ngriji krahët mbi kokë."},{"id":"hap-jack-poshte","emri":"Hap anash, krahët poshtë","lloji":"pune","levizja":"Hap një këmbë anash."},{"id":"skater-pa-kercim","emri":"Skater pa kërcim","lloji":"pune","levizja":"Hap i gjatë anash."},{"id":"boks-ne-vend","emri":"Boks në vend","lloji":"pune","levizja":"Grushta të shpejtë përpara me radhë."},{"id":"burpee-pa-kercim","emri":"Burpee pa kërcim","lloji":"pune","levizja":"Ulu dhe vëri duart në dysheme."},{"id":"jumping-jack","emri":"Kërcime me hapje (jumping jack)","lloji":"pune","levizja":"Kërce duke hapur këmbët dhe duke ngritur krahët mbi kokë."},{"id":"vrapim-ne-vend","emri":"Vrapim në vend","lloji":"pune","levizja":"Vrapo në vend mbi majat e gishtave."},{"id":"gjunje-lart-vrapim","emri":"Gjunjë lart, me vrap","lloji":"pune","levizja":"Vrapo në vend duke ngritur gjunjët deri te ijet."},{"id":"burpee","emri":"Burpee","lloji":"pune","levizja":"Ulu, duart në dysheme, kërce me këmbë mbrapa në dërrasë."},{"id":"litar-baze","emri":"Litar: kërcim bazë","lloji":"pune","levizja":"Rrotulloje litarin me kyçe, jo me krahë."},{"id":"litar-vrapim","emri":"Litar: me hapa vrapimi","lloji":"pune","levizja":"Kalo litarin me hapa vrapimi në vend."},{"id":"litar-anash","emri":"Litar: kërcime anash","lloji":"pune","levizja":"Kërce me të dy këmbët pak majtas."},{"id":"litar-dyfish","emri":"Litar: rrotullim dyfish","lloji":"pune","levizja":"Një kërcim pak më i lartë."},{"id":"ng-marshim","emri":"Marshim në vend","lloji":"ngrohje","levizja":"Ec në vend me krahë që lëvizin."},{"id":"ng-rrathe-te-vegjel","emri":"Rrathë të vegjël krahësh","lloji":"ngrohje","levizja":"Rrathë të vegjël përpara 15 s."},{"id":"ng-rrathe-te-medhenj","emri":"Rrathë të mëdhenj krahësh","lloji":"ngrohje","levizja":"Rrathë të plotë me krahë të drejtë, përpara, ngadalë."},{"id":"ng-hapje-gjoksi","emri":"Hapje–mbyllje e krahëve","lloji":"ngrohje","levizja":"Hapi anash duke afruar tehet e shpatullave."},{"id":"ng-hapje-llastiku","emri":"Hapje llastiku e lehtë","lloji":"ngrohje","levizja":"Hape llastikun anash me krahë poshtë, ngadalë."},{"id":"ng-shtytje-mur","emri":"Shtytje të lehta në mur","lloji":"ngrohje","levizja":"Shtytje të ngadalta, gjysmë lëvizje."},{"id":"ng-mace-lope","emri":"Mace–lopë","lloji":"ngrohje","levizja":"Rrumbullako shpinën lart, koka poshtë (mace)."},{"id":"ng-rrotullim-trupi","emri":"Rrotullime trupi","lloji":"ngrohje","levizja":"Rrotullo trupin djathtas–majtas."},{"id":"ng-rrathe-ijesh","emri":"Rrathë ijësh","lloji":"ngrohje","levizja":"Rrathë të mëdhenj me legen, 15 s në një anë."},{"id":"ng-lekundje-perpara","emri":"Lëkundje këmbe përpara–mbrapa","lloji":"ngrohje","levizja":"Lëkund këmbën përpara–mbrapa."},{"id":"ng-lekundje-anash","emri":"Lëkundje këmbe anash","lloji":"ngrohje","levizja":"Lëkund këmbën anash para trupit, majtas–djathtas."},{"id":"ng-squat-ngadale","emri":"Squat i ngadaltë","lloji":"ngrohje","levizja":"Squat-e të ngadalta."},{"id":"ng-lunge-rrotullim","emri":"Lunge me rrotullim","lloji":"ngrohje","levizja":"Lunge përpara, rrotulloje trupin nga këmba përpara."},{"id":"ng-hap-jack","emri":"Hap anash me krahë","lloji":"ngrohje","levizja":"Hap anash me njërën këmbë dhe ngri krahët; kthehu."},{"id":"ng-gjunje-lart","emri":"Gjunjë lart, duke ecur","lloji":"ngrohje","levizja":"Ngri gjunjët me radhë deri te ijet."},{"id":"ng-kercime-lehta","emri":"Kërcime të lehta në vend","lloji":"ngrohje","levizja":"Kërcime të vogla mbi majat e gishtave."},{"id":"sh-kuadricepsi","emri":"Kuadricepsi në këmbë","lloji":"shtrirje","levizja":"Kap kyçin e këmbës pas teje dhe afro thembrën te të ndenjurat."},{"id":"sh-pas-kofshes","emri":"Pas kofshës, ulur","lloji":"shtrirje","levizja":"Përkulu përpara nga ijet me shpinë të gjatë."},{"id":"sh-gluteusi-4","emri":"Gluteusi «4», shtrirë","lloji":"shtrirje","levizja":"Vëre kyçin e djathtë mbi gjurin e majtë («4»)."},{"id":"sh-pulpat","emri":"Pulpat në mur","lloji":"shtrirje","levizja":"Afroje legenin drejt murit."},{"id":"sh-fleksoret","emri":"Para ijës, në gju","lloji":"shtrirje","levizja":"Shtrëngo të ndenjurat."},{"id":"sh-aduktoret","emri":"Flutura (brenda kofshës)","lloji":"shtrirje","levizja":"Mbaj këmbët me duar."},{"id":"sh-femija","emri":"Fëmija","lloji":"shtrirje","levizja":"Ule trupin përpara, balli në dysheme."},{"id":"sh-kobra","emri":"Kobra e butë","lloji":"shtrirje","levizja":"Ngrije gjoksin butë duke shtyrë me duar."},{"id":"sh-gjoksi-dere","emri":"Gjoksi te dera, krahu poshtë 90°","lloji":"shtrirje","levizja":"Kalo peshën ngadalë te këmba e përparme derisa ndjen tërheqje të butë përpara gjoksit."},{"id":"sh-tricepsi","emri":"Tricepsi mbi kokë","lloji":"shtrirje","levizja":"Shtyje bërrylin butë pas kokës me dorën e majtë."},{"id":"sh-shpatulla-perpara","emri":"Shpatulla, krahu para gjoksit","lloji":"shtrirje","levizja":"Afroje butë krahun drejt gjoksit me dorën e majtë."},{"id":"sh-qafa","emri":"Qafa anash","lloji":"shtrirje","levizja":"Anoje veshin drejt shpatullës."},{"id":"sh-rrotullim-shtrire","emri":"Rrotullim i shpinës, shtrirë","lloji":"shtrirje","levizja":"Lëshoji gjunjët bashkë në njërën anë."},{"id":"sh-parakrahu","emri":"Parakrahu dhe kyçi","lloji":"shtrirje","levizja":"Me dorën tjetër tërhiq gishtat butë poshtë."},{"id":"lv-kraharori-karrige","emri":"Hapje e kurrizit të sipërm mbi karrige","lloji":"shtrirje","levizja":"Anoje kurrizin e sipërm mbrapa mbi buzën e shpinores (2 s), sikur të shikoje tavanin para teje."},{"id":"lv-liber-hapur","emri":"Libri i hapur","lloji":"shtrirje","levizja":"Hape krahun e sipërm në hark lart dhe mbrapa, si faqe libri, duke e ndjekur dorën me sy (3 s)."},{"id":"lv-rreshqitje-mur","emri":"Rrëshqitje në mur","lloji":"shtrirje","levizja":"Rrëshqiti parakrahët lart në mur (3 s), duke vazhduar ta shtysh murin lehtë."},{"id":"lv-90-90","emri":"Ijët 90–90","lloji":"shtrirje","levizja":"Rrotullo gjunjët në anën tjetër, ngadalë."},{"id":"lv-squat-thelle","emri":"Mbajtje në squat të thellë","lloji":"shtrirje","levizja":"Zbrit në squat-in më të thellë që të lejon trupi."},{"id":"lv-hapje-e-madhe","emri":"Hapja e madhe (lunge + rrotullim)","lloji":"shtrirje","levizja":"Uli bërrylin drejt kyçit të këmbës."},{"id":"lv-kycet","emri":"Kyçi i këmbës drejt murit","lloji":"shtrirje","levizja":"Çoje gjurin drejt murit pa ngritur thembrën."},{"id":"lv-mace-lope","emri":"Mace–lopë e ngadaltë","lloji":"shtrirje","levizja":"5 s rrumbullakim (mace)."},{"id":"rh-izo-jashte","emri":"Rrotullim i jashtëm izometrik te muri","lloji":"rehab","levizja":"Shtyje murin me kurrizin e dorës JASHTË, sikur të doje të hapje një derë me të. Dora nuk lëviz."},{"id":"rh-izo-brenda","emri":"Rrotullim i brendshëm izometrik te korniza","lloji":"rehab","levizja":"Shtyje kornizën BRENDA, drejt barkut, sikur të mbyllje një derë. Dora nuk lëviz."},{"id":"rh-izo-anash","emri":"Ngritje anash izometrike te muri","lloji":"rehab","levizja":"Shtyje murin me bërryl anash, sikur të doje ta ngrije krahun. Krahu nuk lëviz."},{"id":"rh-mbledhje-tehesh","emri":"Mbledhja e teheve të shpatullave","lloji":"rehab","levizja":"Afroji tehet e shpatullave drejt njëri-tjetrit dhe pak POSHTË, si t'i fusje në xhepat e pasmë të pantallonave (1 s)."},{"id":"rh-mjekra-brenda","emri":"Mjekra brenda","lloji":"rehab","levizja":"Rrëshqite kokën drejt mbrapa, horizontalisht, si të largoheshe nga një erë e keqe (1 s). Sytë mbeten drejt."},{"id":"rh-jashte-llastik","emri":"Rrotullim i jashtëm me llastik","lloji":"rehab","levizja":"Rrotulloje parakrahun JASHTË, si derë që hapet, bërryli në vend te peshqiri (2 s)."},{"id":"rh-brenda-llastik","emri":"Rrotullim i brendshëm me llastik","lloji":"rehab","levizja":"Sille dorën drejt barkut, bërryli në vend (2 s)."},{"id":"rh-shtytje-plus-mur","emri":"Shtytje plus në mur","lloji":"rehab","levizja":"Pa i përkulur bërrylat, lëri tehet të afrohen mes tyre: gjoksi afrohet 2–3 cm te muri (1 s)."},{"id":"rh-y-shtrire","emri":"«Y» barkas","lloji":"rehab","levizja":"Tërhiqi tehet poshtë drejt xhepave të pasmë (1 s)."},{"id":"rh-jashte-90","emri":"Rrotullim i jashtëm me krahun në 90°","lloji":"rehab","levizja":"Rrotulloje parakrahun lart, si derë që ngrihet, bërryli në vend (2 s)."},{"id":"rh-scaption","emri":"Ngritje në rrafshin e shpatullës","lloji":"rehab","levizja":"Ngriji krahët të drejtë, rreth 30° përpara nga anash (si «V»), gishtat lart (2 s)."},{"id":"rh-shtytje-plus-karrige","emri":"Shtytje plus në karrige","lloji":"rehab","levizja":"Zbrit gjoksin drejt karriges (2 s), bërrylat rreth 45° nga trupi."},{"id":"rh-lavjerresi","emri":"Lavjerrësi (krahu varur)","lloji":"rehab","levizja":"Lëkunde trupin butë përpara-mbrapa: krahu lëkundet vetë, si lavjerrës (15 s)."},{"id":"rh-jashte-anash-shtrire","emri":"Rrotullim i jashtëm shtrirë anash","lloji":"rehab","levizja":"Ngrije parakrahun lart, si derë që hapet, bërryli ngjitur te peshqiri (2 s)."},{"id":"rh-t-shtrire","emri":"«T» barkas","lloji":"rehab","levizja":"Mblidh tehet e shpatullave (1 s), pastaj ngriji krahët 3–5 cm nga dyshemeja (1 s)."},{"id":"rh-w-llastik","emri":"«W» me llastik","lloji":"rehab","levizja":"Hapi të dy parakrahët jashtë, bërrylat te trupi, duke mbledhur tehet poshtë e mbrapa (2 s). Krahët bëjnë një «W»."},{"id":"rh-rreshqitje-mur-llastik","emri":"Rrëshqitje në mur me llastik","lloji":"rehab","levizja":"Shtyje llastikun lehtë jashtë dhe murin lehtë përpara."},{"id":"rh-jashte-ekscentrik","emri":"Rrotullim i jashtëm, kthim shumë i ngadaltë","lloji":"rehab","levizja":"Hape parakrahun e djathtë jashtë me ndihmën e dorës së majtë (2 s): ngritja nuk ngarkon."},{"id":"rh-darrase-plus","emri":"Dërrasë me «plus»","lloji":"rehab","levizja":"Pa i përkulur bërrylat, shtyje dyshemenë me parakrahë që kurrizi i sipërm të ngrihet 2–3 cm dhe tehet të hapen (2 s)."}];
+const STATIKE = false;
+const NGJ = '#e8ebf0';
+function svgFig(id, m) {
+  return '<svg width="' + m + '" height="' + Math.round(m * 104 / 110) + '" viewBox="-5 -10 110 104" data-id="' + id + '"></svg>';
+}
+function vizato(svg, lev, kuadri) {
+  const q = vizatimi(kuadri);
+  const v = (pts, w, ngj, extra = '') => '<polyline points="' + pts.map((p) => p.join(',')).join(' ') + '" stroke="' + ngj + '" stroke-width="' + w + '" ' + extra + '/>';
+  let s = '<g fill="none" stroke-linecap="round" stroke-linejoin="round">';
+  if (q.pamje !== 'lart') s += v([[-5, 90], [105, 90]], 1.5, '#2a303b');
+  for (const o of lev.o || []) s += v(o, 2, '#4a5463');
+  for (const d of q.din) s += v(d, q.llojiDin === 'litar' ? 1.4 : 2, q.llojiDin === 'litar' ? '#9aa3ae' : '#ffd166', q.llojiDin === 'litar' ? '' : 'stroke-dasharray="1 2.2"');
+  s += v([q.p, q.kR, q.fR, q.tR], 5.5, NGJ) + v([q.n, q.eR, q.wR], 4.6, NGJ);
+  s += v([q.n, q.m, q.p], 6, NGJ);
+  s += v([q.p, q.kL, q.fL, q.tL], 5.5, NGJ) + v([q.n, q.eL, q.wL], 4.6, NGJ);
+  s += '<circle cx="' + q.h[0] + '" cy="' + q.h[1] + '" r="6.2" fill="' + NGJ + '" stroke="none"/></g>';
+  svg.innerHTML = s;
+}
+const rr = document.getElementById('rrjeta');
+rr.innerHTML = USHTRIMET.map((u) => '<div class="k"><b>' + u.emri + '</b><small>' + u.levizja + '</small>' +
+  (STATIKE ? '<div class="kuadrot">' + [0, 1, 2, 3].map(() => svgFig(u.id, 170)).join('') + '</div>' : svgFig(u.id, 200)) +
+  '<span class="id">' + u.id + '</span></div>').join('');
+const figurat = [...document.querySelectorAll('svg[data-id]')];
+if (STATIKE) {
+  const sipas = {};
+  for (const s of figurat) { const id = s.dataset.id; sipas[id] = (sipas[id] || 0) + 1; const lev = levizjaPer(id); vizato(s, lev, kuadriNePjese(lev, (sipas[id] - 1) / 4)); }
+} else {
+  const t0 = performance.now();
+  const tik = () => { const sek = (performance.now() - t0) / 1000; for (const s of figurat) { const lev = levizjaPer(s.dataset.id); vizato(s, lev, kuadriNe(lev, sek)); } requestAnimationFrame(tik); };
+  requestAnimationFrame(tik);
+  // «Përgatitu»: 5 s me figurën ngadalë, pastaj 4 s ushtrimi në ritëm normal.
+  const pg = [...document.querySelectorAll('svg[data-pg]')], levPg = levizjaPer('shtytje-mur');
+  const set = (sel, f) => document.querySelectorAll(sel).forEach(f);
+  const tikPg = () => {
+    const sek = (performance.now() - t0) / 1000, c = sek % 9, gati = c < 5;
+    for (const s of pg) vizato(s, levPg, kuadriNe(levPg, gati ? c * 0.45 : c));
+    set('[data-num]', (e) => { e.textContent = gati ? String(Math.ceil(5 - c)) : String(Math.ceil(40 - (c - 5))); });
+    set('[data-shiriti]', (e) => { e.textContent = gati ? (e.closest('.tel') ? 'PËRGATITU' : 'PËRGATITU · NGROHJA → PUNA') : 'PUNA · 1 / 6'; e.classList.toggle('puna', !gati); });
+    set('[data-nent]', (e) => { e.textContent = gati ? (e.closest('.tel') ? 'Tjetri · 40 s' : 'Tjetri · 40 s · nis pas 5 sekondash') : 'Afroje gjoksin te muri'; });
+    set('[data-unaza]', (e) => { e.setAttribute('stroke', gati ? '#5aa9ff' : '#ff7a50'); e.setAttribute('stroke-dashoffset', String(282.7 * (gati ? c / 5 : (c - 5) / 40))); });
+    requestAnimationFrame(tikPg);
+  };
+  requestAnimationFrame(tikPg);
+}
+</script></body></html>

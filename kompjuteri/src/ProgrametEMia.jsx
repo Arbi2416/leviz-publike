@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import Figura from './Figura.jsx';
 import { IDX, u, koha, emratEMuskujve } from './teksti.js';
 import { programIRi, rreshtIRi, kohet, pastro, pershtate, siProgram, KUFIJTE, arsyejaEPengeses } from './gjen.js';
+import { sekondatEPergatitjes } from '../../perbashket/pergatitja.js';
 
 const FILTRAT = [
   ['', 'Të gjitha'], ['kembet', 'Këmbët'], ['krahet', 'Krahët'], ['gjoksi-shpina', 'Gjoksi/shpina'],
@@ -102,7 +103,7 @@ export default function ProgrametEMia({ programet, ruajProgramet, zgjedhjet, fil
             const pengesa = arsyejaEPengeses(x, opsionetPlota);
             return (
               <div className="row" key={x.id} style={pengesa ? { opacity: 0.45 } : undefined} title={pengesa ? `S'del te gjeneratori: ${pengesa}` : undefined}>
-                <Figura lloji={x.figura} statike />
+                <Figura ushtrimi={x} statike />
                 <div className="nm">{x.emri}<small>shkalla {x.shkalla} · {emratEMuskujve(x.muskujt)}</small></div>
                 <button className="ii" onClick={() => info(x.id)}>i</button>
                 <button className="ii" onClick={() => shto(x)} aria-label={`Shto ${x.emri}`}>+</button>
@@ -134,6 +135,12 @@ export default function ProgrametEMia({ programet, ruajProgramet, zgjedhjet, fil
               Pushim njësoj pas çdo ushtrimi
               {draft.pushimNjesoj !== null && <Numri vlera={draft.pushimNjesoj} hapi={5} prapa=" s" kufijte={KUFIJTE.pushim} ndrysho={(v) => ndrysho((d) => ({ ...d, pushimNjesoj: v }))} />}
             </label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 6 }} title="Para çdo ushtrimi që s'ka pushim përpara">
+              <button className={`sw${sekondatEPergatitjes(draft) > 0 ? ' on' : ''}`} aria-pressed={sekondatEPergatitjes(draft) > 0}
+                onClick={() => ndrysho((d) => ({ ...d, pergatitu: sekondatEPergatitjes(d) > 0 ? 0 : 5 }))} aria-label="Përgatitu" />
+              «Përgatitu» kur s'ka pushim
+              {sekondatEPergatitjes(draft) > 0 && <Numri vlera={sekondatEPergatitjes(draft)} hapi={5} prapa=" s" kufijte={[5, KUFIJTE.pergatitu[1]]} ndrysho={(v) => ndrysho((d) => ({ ...d, pergatitu: v }))} />}
+            </label>
             <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <button className={`sw${draft.ngrohja ? ' on' : ''}`} aria-pressed={draft.ngrohja} onClick={() => ndrysho((d) => ({ ...d, ngrohja: !d.ngrohja }))} aria-label="Ngrohja" />Ngrohja
             </label>
@@ -153,7 +160,7 @@ export default function ProgrametEMia({ programet, ruajProgramet, zgjedhjet, fil
                   onDragOver={(e) => { e.preventDefault(); setMbi(i); }} onDrop={() => { leviz(terhequr.current, i); setMbi(null); }}>
                   <div className="row" style={mbi === i ? { boxShadow: 'inset 0 2px 0 var(--ac)' } : undefined}>
                     <span className="doreza" draggable onDragStart={() => { terhequr.current = i; }} onDragEnd={() => setMbi(null)} title="Tërhiqe për ta lëvizur">⠿</span>
-                    <Figura lloji={x.figura} statike />
+                    <Figura ushtrimi={x} statike />
                     <div className="nm">{x.emri}<small>{emratEMuskujve(x.muskujt)}{x.njeanshem ? ' · sasia për çdo anë' : ''}</small></div>
                     {r.perseritje !== undefined
                       ? <Numri vlera={r.perseritje} kufijte={KUFIJTE.perseritje} prapa=" përs." ndrysho={(v) => ndryshoRreshtin(i, { perseritje: v })} />

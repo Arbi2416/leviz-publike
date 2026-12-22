@@ -12,6 +12,7 @@ import { zeri } from './zeri';
 import { N, s, u, koha } from './tema';
 import { ecen, mbetenGjithsej, etiketaEHapit, nentitulliIHapit, kontrolliShkurt, GATI_MS } from '../../perbashket/ecuria.js';
 import { vendimiIDhimbjes } from '../../perbashket/shpatulla.js';
+import { zgjatHapin, PERGATITJA_SHTESE } from '../../perbashket/pergatitja.js';
 import { videoE, sasiaNeBllok, nderro, meLehte, meVeshtire, titulliILojes } from '../../perbashket/pamja.js';
 
 const NGJYRA = { ngrohja: N.ng, puna: N.ac, shtrirja: N.sh };
@@ -87,7 +88,7 @@ export default function Lojtari({ program, vendosProgram, opsionet = {}, mbaro, 
     if (i < 0) return;
     const kohezgjatja = hapat[i].sek * 1000;
     const sek = Math.ceil((kohezgjatja - kaluar) / 1000);
-    if (kohezgjatja >= 8000 && sek <= 3 && sek >= 1 && !njoftuar.current.has(sek)) { njoftuar.current.add(sek); zeri.numero(); }
+    if ((kohezgjatja >= 8000 || hapat[i].pergatitu) && sek <= 3 && sek >= 1 && !njoftuar.current.has(sek)) { njoftuar.current.add(sek); zeri.numero(); }
     const h = hapat[i];
     if (h.njeanshem && h.lloji === 'ushtrim' && !h.perseritje && kaluar >= kohezgjatja / 2 && !njoftuar.current.has('ana')) { njoftuar.current.add('ana'); zeri.ana(); }
   }, [tani]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -144,7 +145,8 @@ export default function Lojtari({ program, vendosProgram, opsionet = {}, mbaro, 
   const iDukshmi = pushim || i < 0 ? tjetri : hapi;
   const idEDukshme = iDukshmi?.lloji === 'blloku' ? iDukshmi.ushtrimet[0].ushtrimi : iDukshmi?.ushtrimi;
   const x = idEDukshme ? u(idEDukshme) : null;
-  const ngjyra = i < 0 ? N.mu : pushim ? N.ps : NGJYRA[hapi.pjesa] || N.ac;
+  const pergatitu = !!hapi?.pergatitu;
+  const ngjyra = i < 0 ? N.mu : pergatitu ? N.ng : pushim ? N.ps : NGJYRA[hapi.pjesa] || N.ac;
   const kontrolli = hapi?.lloji === 'ushtrim' && !pushim ? kontrolliShkurt(u(hapi.ushtrimi)?.info) : null;
   const blloku = hapi?.lloji === 'blloku' ? hapi : null;
   const perKohe = blloku?.menyra === 'perkohe';
@@ -166,7 +168,7 @@ export default function Lojtari({ program, vendosProgram, opsionet = {}, mbaro, 
         <View style={{ height: 230, borderRadius: 16, backgroundColor: N.p1, alignItems: 'center', justifyContent: 'center' }}>
           {video
             ? <VideoLoop key={idEDukshme} v={video} luan={luan && !pushim && i >= 0} style={{ width: '100%', height: '100%', borderRadius: 16 }} />
-            : x && <Figura lloji={x.figura} madhesia={220} ndalur={!luan || pushim || i < 0} />}
+            : x && <Figura ushtrimi={x} madhesia={220} ndalur={!luan} shpejtesia={pushim || i < 0 ? 0.45 : 1} />}
           {(pushim || i < 0) && tjetri && <Text style={{ position: 'absolute', top: 10, left: 14, color: N.ps, fontSize: 12, fontWeight: '700', letterSpacing: 1 }}>PASTAJ</Text>}
         </View>
         <Text style={{ color: ngjyra, fontSize: 12, fontWeight: '700', letterSpacing: 1, marginTop: 12, textTransform: 'uppercase' }}>{etiketaEHapit(hapat, i)}</Text>
@@ -206,6 +208,9 @@ export default function Lojtari({ program, vendosProgram, opsionet = {}, mbaro, 
             </View>
           )}
           {kontrolli && <Text style={[s.okej, { flex: 1, marginTop: 0 }]}>✓ {kontrolli}</Text>}
+          {pergatitu && vendosProgram && (
+            <Butoni style={{ marginLeft: 'auto', paddingHorizontal: 22 }} teksti={`+${PERGATITJA_SHTESE} s`} onPress={() => vendosProgram(zgjatHapin(program, i))} />
+          )}
         </View>
 
         {rehab && (

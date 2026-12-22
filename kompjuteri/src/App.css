@@ -3,7 +3,7 @@
   --bg: #0a0c10; --app: #101318; --p1: #171b22; --p2: #1e232c; --line: #2a303b;
   --tx: #e8ebf0; --mu: #8a93a2; --mu2: #626b7a;
   --ac: #ff7a50; --acs: rgba(255, 122, 80, .14);
-  --ng: #5aa9ff; --pu: #ff7a50; --ps: #3fcf8e; --sh: #b68cff; --ku: #ffd166; --ku2: #ff6b6b;
+  --ng: #5aa9ff; --pu: #ff7a50; --ps: #3fcf8e; --pg: #5aa9ff; --sh: #b68cff; --ku: #ffd166; --ku2: #ff6b6b;
 }
 * { box-sizing: border-box; }
 html, body, #rrenja { height: 100%; margin: 0; }

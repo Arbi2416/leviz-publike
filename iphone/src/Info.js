@@ -39,7 +39,7 @@ export default function Info({ id, mbyll }) {
       {x && (
         <>
           <View style={{ alignItems: 'center', backgroundColor: '#12161c', borderRadius: 12, paddingVertical: 10 }}>
-            <Figura lloji={x.figura} madhesia={200} />
+            <Figura ushtrimi={x} madhesia={200} />
           </View>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
             {[...x.pajisja.map((p) => PAJISJA[p] || p), x.njeanshem && 'çdo anë', x.matja === 'perseritje' && `≈ ${x.tempo} s për përsëritje`].filter(Boolean).map((t) => (

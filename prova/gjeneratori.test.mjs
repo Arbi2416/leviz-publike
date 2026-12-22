@@ -222,10 +222,10 @@ test('ushtrimet e AB-së (burimi «imi») hyjnë te gjeneratori', () => {
 test('ngrohja ngjitet nga e qeta te e gjalla; shtrirja synon muskujt e punuar', () => {
   for (let fara = 1; fara <= 10; fara++) {
     const p = ndertoProgramin({ fokusi: 'kembet', niveli: 3, minutat: 40, fara });
-    const ng = p.hapat.filter((h) => h.pjesa === 'ngrohja').map((h) => idx.get(h.ushtrimi).intensiteti);
+    const ng = p.hapat.filter((h) => h.pjesa === 'ngrohja' && h.lloji === 'ushtrim').map((h) => idx.get(h.ushtrimi).intensiteti);
     for (let i = 1; i < ng.length; i++) assert.ok(ng[i] >= ng[i - 1], ng);
     const muskujt = new Set(p.ushtrimet.flatMap((id) => idx.get(id).muskujt));
-    const sh = p.hapat.filter((h) => h.pjesa === 'shtrirja').map((h) => idx.get(h.ushtrimi));
+    const sh = p.hapat.filter((h) => h.pjesa === 'shtrirja' && h.lloji === 'ushtrim').map((h) => idx.get(h.ushtrimi));
     assert.ok(sh[0].muskujt.some((m) => muskujt.has(m)), sh[0].id);
   }
 });

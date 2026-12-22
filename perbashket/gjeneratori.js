@@ -1,5 +1,6 @@
 // Gjeneratori: ndërton programin NË ÇAST nga fokusi, vështirësia dhe minutat (ANALIZA.md §2).
 // JS i pastër: pa Node, pa React. E njëjta farë → i njëjti program.
+import { shtoPergatitjet, PERGATITJA_SEK } from './pergatitja.js';
 import { MODELET, NIVELET, NIVELI_I_KERCIMEVE, PAJISJA_E_AB } from './modelet.js';
 import { meFare, fareERe } from './rastesia.js';
 import { BIBLIOTEKA, indeksi } from './biblioteka/index.js';
@@ -491,7 +492,8 @@ export function ndertoProgramin(hyrja = {}, biblioteka = BIBLIOTEKA) {
   else if (mbetja > 0) hapatPune = shperndajTePushimet(hapatPune, mbetja);
   const hapatShtrirje = shtrirja(S, o, idx, rng, muskujt);
 
-  const hapat = [...hapatNgrohje, ...hapatPune, ...hapatShtrirje];
+  const hapat = shtoPergatitjet([...hapatNgrohje, ...hapatPune, ...hapatShtrirje], PERGATITJA_SEK);
+  const sipasPjeses = (pj) => shuma(hapat.filter((h) => h.pjesa === pj));
   const paralajmerimet = [];
   const lodhur = [...muskujt].filter((m) => (ctx.lodhja[m] || 0) >= 0.5);
   if (lodhur.length) paralajmerimet.push({ lloji: 'lodhja', muskujt: lodhur });
@@ -503,7 +505,7 @@ export function ndertoProgramin(hyrja = {}, biblioteka = BIBLIOTEKA) {
     ...(o.vetemMeVideo ? { vetemMeVideo: o.vetemMeVideo } : {}),
     ...(o.ritmi ? { ritmi: o.ritmi } : {}),
     hapat,
-    pjeset: { ngrohja: shuma(hapatNgrohje), puna: shuma(hapatPune), shtrirja: shuma(hapatShtrirje) },
+    pjeset: { ngrohja: sipasPjeses('ngrohja'), puna: sipasPjeses('puna'), shtrirja: sipasPjeses('shtrirja') },
     gjithsej: shuma(hapat),
     ushtrimet: idteEHapave(hapatPune),
     pershkrimi: puna.pershkrimi,
